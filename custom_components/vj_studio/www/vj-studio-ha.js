@@ -1,6 +1,6 @@
 /**
  * VJ Studio — Home Assistant Flat Borderless Theme & Multi-Hue Engine
- * Versie: 1.2.0
+ * Versie: 1.3.0
  *
  * Zelfstandige Home Assistant frontend-module (geen userscript).
  * Werkt automatisch op desktop, wandtablet én iOS/Android Companion App.
@@ -246,8 +246,8 @@
         scrollbar-width: thin;
         scrollbar-color: #3e3c39 #191817;
       }
-      :host, div, span:not(.mdi), p, a, button, label, h1, h2, h3, h4, td, th, li, input, select, textarea {
-        font-family: ${sans};
+      :host, div, span:not(.mdi):not([class*="icon"]), p, a, button, label, h1, h2, h3, h4, td, th, li, input, select, textarea {
+        font-family: ${sans} !important;
       }
       *::-webkit-scrollbar { width: 6px; height: 6px; }
       *::-webkit-scrollbar-track { background: #191817; }
@@ -263,6 +263,8 @@
           --ha-sidebar-selected-background-color: transparent !important;
           --sidebar-selected-background-color: transparent !important;
           --md-list-item-container-color: transparent !important;
+          --ha-color-fill-primary-normal-resting: transparent !important;
+          --ha-color-fill-primary-quiet-resting: transparent !important;
         }
         .menu, ha-md-list {
           background-color: #191817 !important;
@@ -276,9 +278,13 @@
           min-height: 36px !important;
           border-left: 2px solid transparent !important;
         }
-        ha-md-list-item::before, a[role="option"]::before, md-ripple {
+        ha-md-list-item::before, ha-md-list-item::after,
+        a::before, a::after,
+        .selected::before, .iron-selected::before,
+        md-ripple, md-focus-ring {
           opacity: 0 !important;
           background: transparent !important;
+          display: none !important;
         }
         ha-md-list-item .item-text, a[role="option"] span, .item-text {
           font-family: ${mono} !important;
@@ -344,7 +350,7 @@
           column-gap: ${secGap} !important;
           row-gap: ${secGap} !important;
           background-color: #191817 !important;
-          padding: 24px 28px !important;
+          padding: 28px 34px !important;
         }
       `;
     }
@@ -367,18 +373,18 @@
           font-weight: 800 !important;
           letter-spacing: 0.09em !important;
           text-transform: uppercase !important;
-          padding: 6px 0 8px 0 !important;
+          padding: 8px 0 8px 0 !important;
           margin: 0 !important;
           border: none !important;
         }
-        .grid, .cards, .container {
+        .grid, .cards, .container, ha-sortable > div {
           gap: ${gap} !important;
           row-gap: ${gap} !important;
           column-gap: ${gap} !important;
           background-color: transparent !important;
         }
-        .container > hui-card:has(> hui-heading-card):not(:first-child) {
-          margin-top: 14px !important;
+        .container > *:has(hui-heading-card):not(:first-child) {
+          margin-top: 18px !important;
         }
       `;
     }
@@ -396,7 +402,7 @@
           background: transparent !important;
           background-color: transparent !important;
           border: none !important;
-          padding: 6px 0 2px 0 !important;
+          padding: 12px 0 4px 0 !important;
           min-height: 0 !important;
         }
         .container, .content, .header {
@@ -452,6 +458,7 @@
     if (tagName === 'HA-CARD') {
       const parentHost = host && host.getRootNode && host.getRootNode().host;
       const insideHeading = parentHost && parentHost.tagName === 'HUI-HEADING-CARD';
+      const insideButtonCard = parentHost && parentHost.tagName === 'BUTTON-CARD';
       if (insideHeading) {
         css += `
           :host, :host(:hover) {
@@ -462,10 +469,27 @@
             box-shadow: none !important;
           }
         `;
+      } else if (insideButtonCard) {
+        // Behoud eventuele inline active kleur van custom:button-card (bijv. Kerst On, 100%, Deur Kamer)
+        css += `
+          :host {
+            background-color: var(--ha-card-background, #232220);
+            border: none !important;
+            outline: none !important;
+            border-width: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            color: #eae7e3;
+            transition: background-color 90ms linear;
+          }
+          :host(:hover) {
+            filter: brightness(1.08);
+          }
+        `;
       } else {
         css += `
           :host {
-            background: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
+            background-color: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
             border: none !important;
             outline: none !important;
             border-width: 0 !important;
@@ -475,7 +499,7 @@
             transition: background-color 90ms linear;
           }
           :host(:hover) {
-            background: #2b2a27 !important;
+            background-color: #2b2a27 !important;
           }
           .card-header {
             font-family: ${mono} !important;
@@ -490,26 +514,41 @@
       }
     }
 
-    if (tagName === 'HUI-TILE-CARD' || tagName === 'HUI-BUTTON-CARD' || tagName === 'HUI-ENTITY-CARD' || tagName === 'HUI-SENSOR-CARD' || tagName === 'BUTTON-CARD') {
+    if (tagName === 'BUTTON-CARD') {
       css += `
         ha-card, #card {
-          background: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
+          border: none !important;
+          outline: none !important;
+          border-radius: 0 !important;
+          box-shadow: none !important;
+        }
+        #name {
+          font-family: ${sans} !important;
+          font-weight: 600 !important;
+        }
+        #state, #label {
+          font-family: ${mono} !important;
+          font-variant-numeric: tabular-nums !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HUI-TILE-CARD' || tagName === 'HUI-BUTTON-CARD' || tagName === 'HUI-ENTITY-CARD') {
+      css += `
+        ha-card, #card {
+          background-color: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
           border: none !important;
           outline: none !important;
           color: #eae7e3;
         }
-        .info .primary, .name, .header .name, #name {
+        .info .primary, .name, .header .name {
           font-family: ${sans} !important;
           font-weight: 600 !important;
           color: #eae7e3;
         }
-        .info .secondary, .value, .measurement, .state, #state, #label {
+        .info .secondary, .value, .measurement, .state {
           font-family: ${mono} !important;
           font-variant-numeric: tabular-nums !important;
-        }
-        .value, .measurement {
-          color: #ffffff !important;
-          font-weight: 800 !important;
         }
         ha-tile-icon, .icon-container, .icon {
           border-radius: 0 !important;
@@ -517,25 +556,127 @@
       `;
     }
 
-    if (tagName === 'HA-CONTROL-SLIDER') {
+    if (tagName === 'HA-TILE-INFO') {
       css += `
-        :host {
-          --control-slider-border-radius: 0px !important;
-          --control-slider-thickness: ${isLine ? '2px' : '20px'} !important;
-          --control-slider-background: ${isLine ? '#3a3835' : '#2e2c29'} !important;
-          --control-slider-color: var(--vj-accent-1, #c8a21a) !important;
+        .primary {
+          font-family: ${sans} !important;
+          font-size: 13px !important;
+          font-weight: 600 !important;
+          color: #eae7e3 !important;
         }
-        .container, .slider, .slider-track-background, .slider-track-bar, .slider-track-cursor {
-          border-radius: 0 !important;
-          border: none !important;
-        }
-        .slider-track-cursor::after {
-          width: ${isLine ? '8px' : '6px'} !important;
-          height: ${isLine ? '10px' : '100%'} !important;
-          border-radius: 0 !important;
-          background: #eae7e3 !important;
+        .secondary {
+          font-family: ${mono} !important;
+          font-size: 10.5px !important;
+          font-weight: 700 !important;
+          font-variant-numeric: tabular-nums !important;
+          color: #8a8680 !important;
         }
       `;
+    }
+
+    if (tagName === 'HA-TILE-ICON') {
+      css += `
+        .container, .shape {
+          border-radius: 0 !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HUI-SENSOR-CARD' || tagName === 'HUI-GRAPH-HEADER-FOOTER' || tagName === 'MINI-GRAPH-CARD') {
+      css += `
+        ha-card {
+          background-color: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
+          border: none !important;
+        }
+        .header {
+          border-bottom: 1px solid #1b1a18 !important;
+          padding-bottom: 10px !important;
+        }
+        .header .name, .name {
+          font-family: ${mono} !important;
+          font-size: 10.5px !important;
+          font-weight: 800 !important;
+          letter-spacing: 0.07em !important;
+          text-transform: uppercase !important;
+          color: var(--vj-accent-1, #48c774) !important;
+        }
+        .info .value, .value {
+          font-family: ${mono} !important;
+          font-variant-numeric: tabular-nums !important;
+          font-weight: 800 !important;
+          color: #ffffff !important;
+        }
+        .info .measurement, .measurement {
+          font-family: ${mono} !important;
+          font-weight: 700 !important;
+          color: var(--vj-accent-1, #48c774) !important;
+        }
+        svg path {
+          stroke: var(--vj-accent-1, #48c774) !important;
+        }
+        svg path.fill, .fill {
+          fill: var(--vj-accent-1, #48c774) !important;
+        }
+        .line {
+          stroke: var(--vj-accent-1, #48c774) !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HA-CONTROL-SLIDER') {
+      const isVertical = host && host.hasAttribute && host.hasAttribute('vertical');
+      if (isVertical) {
+        css += `
+          :host {
+            --control-slider-border-radius: 0px !important;
+            --control-slider-background: #2e2c29 !important;
+            --control-slider-color: var(--vj-accent-1, #c8a21a) !important;
+          }
+          .container, .slider, .slider-track-background, .slider-track-bar, .slider-track-cursor {
+            border-radius: 0 !important;
+            border: none !important;
+          }
+        `;
+      } else {
+        css += `
+          :host {
+            --control-slider-border-radius: 0px !important;
+            --control-slider-thickness: ${isLine ? '2px' : '18px'} !important;
+            --control-slider-background: ${isLine ? '#494642' : '#2e2c29'} !important;
+            --control-slider-color: var(--vj-accent-4, #8a6f10) !important;
+            height: 22px !important;
+            align-self: center !important;
+          }
+          .container {
+            height: ${isLine ? '20px' : '18px'} !important;
+            background: ${isLine ? 'transparent' : '#2e2c29'} !important;
+            border-radius: 0 !important;
+            border: none !important;
+            overflow: visible !important;
+            display: flex !important;
+            align-items: center !important;
+          }
+          .slider {
+            height: ${isLine ? '2px' : '18px'} !important;
+            border-radius: 0 !important;
+            overflow: visible !important;
+          }
+          .slider-track-background {
+            background: ${isLine ? '#494642' : '#2e2c29'} !important;
+            border-radius: 0 !important;
+          }
+          .slider-track-bar {
+            background: ${isLine ? 'var(--vj-accent-1, #c8a21a)' : 'var(--vj-accent-4, #8a6f10)'} !important;
+            border-radius: 0 !important;
+          }
+          .slider-track-cursor::after {
+            width: ${isLine ? '8px' : '5px'} !important;
+            height: ${isLine ? '8px' : '18px'} !important;
+            border-radius: 0 !important;
+            background: ${isLine ? '#eae7e3' : 'var(--vj-accent-1, #c8a21a)'} !important;
+          }
+        `;
+      }
     }
 
     if (tagName === 'HA-CONTROL-BUTTON' || tagName === 'HA-BUTTON' || tagName === 'WA-BUTTON' || tagName === 'MD-OUTLINED-BUTTON' || tagName === 'HA-CHIP' || tagName === 'HA-ASSIST-CHIP') {
@@ -545,6 +686,7 @@
           --control-button-background-color: #2b2a28 !important;
           --ha-button-border-radius: 0px !important;
           --wa-border-radius-m: 0px !important;
+          color: #bab6b0 !important;
         }
         .button, button, .container {
           border-radius: 0 !important;
@@ -552,6 +694,9 @@
           outline: none !important;
           font-family: ${mono} !important;
           font-variant-numeric: tabular-nums !important;
+        }
+        .button:hover, button:hover {
+          color: #ffffff !important;
         }
       `;
     }
@@ -569,10 +714,12 @@
           border: none !important;
           outline: none !important;
           box-shadow: none !important;
+          padding: 6px 12px !important;
+        }
+        .badge, a, div.badge, span, p, .info {
           font-family: ${mono} !important;
           font-variant-numeric: tabular-nums !important;
-          font-size: 11px !important;
-          padding: 6px 12px !important;
+          font-size: 10.5px !important;
         }
       `;
     }
