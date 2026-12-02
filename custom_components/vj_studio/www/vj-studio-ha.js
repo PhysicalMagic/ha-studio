@@ -1,6 +1,6 @@
 /**
  * VJ Studio — Home Assistant Flat Borderless Theme & Multi-Hue Engine
- * Versie: 1.3.0
+ * Versie: 1.4.0
  *
  * Zelfstandige Home Assistant frontend-module (geen userscript).
  * Werkt automatisch op desktop, wandtablet én iOS/Android Companion App.
@@ -10,7 +10,7 @@
   window.__VJ_STUDIO_HA_LOADED__ = true;
 
   const DEFAULT_CONFIG = {
-  "baseHue": 84,
+  "baseHue": 47,
   "cardGap": 12,
   "multiSectionColors": true,
   "sliderStyle": "bar",
@@ -157,7 +157,7 @@
       const link = document.createElement('link');
       link.id = 'vj-studio-ha-fonts';
       link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap';
+      link.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap';
       document.head.appendChild(link);
     }
     if (!document.getElementById('vj-studio-ha-global-style')) {
@@ -166,7 +166,7 @@
       st.textContent = `
         html, body {
           background-color: #191817 !important;
-          font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+          font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
           -webkit-font-smoothing: antialiased;
         }
       `;
@@ -181,15 +181,15 @@
     const gap = Number(runtimeConfig.cardGap || 12) + 'px';
     const secGap = (Number(runtimeConfig.cardGap || 12) + 12) + 'px';
 
-    const sans = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     const mono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
-    root.style.setProperty('--primary-font-family', sans);
-    root.style.setProperty('--ha-font-family-body', sans);
-    root.style.setProperty('--ha-font-family-heading', sans);
-    root.style.setProperty('--ha-font-family-sans', sans);
+    root.style.setProperty('--primary-font-family', mono);
+    root.style.setProperty('--ha-font-family-body', mono);
+    root.style.setProperty('--ha-font-family-heading', mono);
+    root.style.setProperty('--ha-font-family-sans', mono);
     root.style.setProperty('--ha-font-family-code', mono);
-    root.style.setProperty('--wa-font-sans', sans);
+    root.style.setProperty('--ha-font-family-longform', mono);
+    root.style.setProperty('--wa-font-sans', mono);
     root.style.setProperty('--wa-font-mono', mono);
     root.style.setProperty('--vj-theme-hue', String(pal.hue));
     root.style.setProperty('--vj-card-gap', gap);
@@ -236,8 +236,8 @@
     const secGap = (Number(runtimeConfig.cardGap || 12) + 16) + 'px';
     const isLine = runtimeConfig.sliderStyle === 'line';
     const tinted = runtimeConfig.surfaceMode === 'tinted';
-    const sans = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     const mono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+    const sans = mono;
 
     let css = `
       *, *::before, *::after {
@@ -246,8 +246,8 @@
         scrollbar-width: thin;
         scrollbar-color: #3e3c39 #191817;
       }
-      :host, div, span:not(.mdi):not([class*="icon"]), p, a, button, label, h1, h2, h3, h4, td, th, li, input, select, textarea {
-        font-family: ${sans} !important;
+      :host, div, span:not(.mdi):not([class*="icon"]), p, a, button, label, h1, h2, h3, h4, td, th, li, input, select, textarea, ::slotted(*) {
+        font-family: ${mono} !important;
       }
       *::-webkit-scrollbar { width: 6px; height: 6px; }
       *::-webkit-scrollbar-track { background: #191817; }
@@ -458,8 +458,17 @@
     if (tagName === 'HA-CARD') {
       const parentHost = host && host.getRootNode && host.getRootNode().host;
       const insideHeading = parentHost && parentHost.tagName === 'HUI-HEADING-CARD';
+      const insideConfigList = parentHost && [
+        'HA-CONFIG-DASHBOARD',
+        'HA-CONFIG-SYSTEM',
+        'HA-CONFIG-SECTIONS',
+        'HA-CONFIG-NAVIGATION',
+        'HA-NAVIGATION-LIST',
+        'HA-CONFIG-INTEGRATIONS',
+        'HA-CONFIG-CLOUD'
+      ].includes(parentHost.tagName);
       const insideButtonCard = parentHost && parentHost.tagName === 'BUTTON-CARD';
-      if (insideHeading) {
+      if (insideHeading || insideConfigList) {
         css += `
           :host, :host(:hover) {
             background: transparent !important;
@@ -559,15 +568,16 @@
     if (tagName === 'HA-TILE-INFO') {
       css += `
         .primary {
-          font-family: ${sans} !important;
-          font-size: 13px !important;
+          font-family: ${mono} !important;
+          font-size: 12.5px !important;
           font-weight: 600 !important;
           color: #eae7e3 !important;
+          letter-spacing: -0.01em !important;
         }
         .secondary {
           font-family: ${mono} !important;
-          font-size: 10.5px !important;
-          font-weight: 700 !important;
+          font-size: 10px !important;
+          font-weight: 600 !important;
           font-variant-numeric: tabular-nums !important;
           color: #8a8680 !important;
         }
@@ -576,7 +586,37 @@
 
     if (tagName === 'HA-TILE-ICON') {
       css += `
+        :host {
+          --tile-icon-border-radius: 0px !important;
+        }
         .container, .shape {
+          border-radius: 0 !important;
+        }
+        .badge {
+          border-radius: 0 !important;
+          background: #2b2020 !important;
+          color: #f08a82 !important;
+          width: 14px !important;
+          height: 14px !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HUI-LIGHT-BRIGHTNESS-CARD-FEATURE') {
+      css += `
+        :host {
+          --feature-color: var(--vj-accent-1, #c8a21a) !important;
+          --control-slider-color: var(--vj-accent-4, #8a6f10) !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HUI-LIGHT-COLOR-FAVORITES-CARD-FEATURE') {
+      css += `
+        .container {
+          gap: 6px !important;
+        }
+        .color {
           border-radius: 0 !important;
         }
       `;
@@ -620,6 +660,13 @@
         .line {
           stroke: var(--vj-accent-1, #48c774) !important;
         }
+        .min, .max {
+          font-family: ${mono} !important;
+          font-size: 9.5px !important;
+          background: #1b1a18 !important;
+          color: #8a8680 !important;
+          padding: 2px 5px !important;
+        }
       `;
     }
 
@@ -641,37 +688,43 @@
         css += `
           :host {
             --control-slider-border-radius: 0px !important;
-            --control-slider-thickness: ${isLine ? '2px' : '18px'} !important;
-            --control-slider-background: ${isLine ? '#494642' : '#2e2c29'} !important;
+            --control-slider-thickness: 18px !important;
+            --control-slider-background: ${isLine ? 'transparent' : '#2b2a28'} !important;
             --control-slider-color: var(--vj-accent-4, #8a6f10) !important;
-            height: 22px !important;
+            height: 18px !important;
             align-self: center !important;
           }
           .container {
-            height: ${isLine ? '20px' : '18px'} !important;
-            background: ${isLine ? 'transparent' : '#2e2c29'} !important;
+            position: relative !important;
+            height: 18px !important;
+            background: ${isLine ? 'transparent' : '#2b2a28'} !important;
             border-radius: 0 !important;
             border: none !important;
-            overflow: visible !important;
-            display: flex !important;
-            align-items: center !important;
+            overflow: hidden !important;
           }
           .slider {
-            height: ${isLine ? '2px' : '18px'} !important;
+            height: 18px !important;
             border-radius: 0 !important;
-            overflow: visible !important;
+            overflow: hidden !important;
+            --control-slider-color: ${isLine ? 'var(--vj-accent-1, #c8a21a)' : 'var(--vj-accent-4, #8a6f10)'} !important;
           }
           .slider-track-background {
-            background: ${isLine ? '#494642' : '#2e2c29'} !important;
+            height: ${isLine ? '2px' : '100%'} !important;
+            top: ${isLine ? '8px' : '0'} !important;
+            background: ${isLine ? '#494642' : '#2b2a28'} !important;
             border-radius: 0 !important;
           }
           .slider-track-bar {
+            height: ${isLine ? '2px' : '100%'} !important;
+            top: ${isLine ? '8px' : '0'} !important;
             background: ${isLine ? 'var(--vj-accent-1, #c8a21a)' : 'var(--vj-accent-4, #8a6f10)'} !important;
+            background-color: ${isLine ? 'var(--vj-accent-1, #c8a21a)' : 'var(--vj-accent-4, #8a6f10)'} !important;
             border-radius: 0 !important;
           }
           .slider-track-cursor::after {
-            width: ${isLine ? '8px' : '5px'} !important;
-            height: ${isLine ? '8px' : '18px'} !important;
+            width: ${isLine ? '6px' : '4px'} !important;
+            height: ${isLine ? '10px' : '18px'} !important;
+            top: ${isLine ? '4px' : '0'} !important;
             border-radius: 0 !important;
             background: ${isLine ? '#eae7e3' : 'var(--vj-accent-1, #c8a21a)'} !important;
           }
@@ -812,6 +865,167 @@
           border: 1px solid #2b2a28 !important;
           border-radius: 0 !important;
           box-shadow: none !important;
+          font-family: ${mono} !important;
+        }
+      `;
+    }
+
+    if (
+      tagName === 'HA-CONFIG-DASHBOARD' ||
+      tagName === 'HA-CONFIG-SYSTEM' ||
+      tagName === 'HA-CONFIG-SECTIONS' ||
+      tagName === 'HA-CONFIG-NAVIGATION' ||
+      tagName === 'HA-NAVIGATION-LIST' ||
+      tagName === 'HA-CONFIG-INTEGRATIONS' ||
+      tagName === 'HA-CONFIG-INFO' ||
+      tagName === 'HA-CONFIG-CLOUD'
+    ) {
+      css += `
+        :host {
+          --ha-card-background: transparent !important;
+          --card-background-color: transparent !important;
+          --md-list-container-color: transparent !important;
+          --md-list-item-container-color: #232220 !important;
+          --md-list-item-hover-state-layer-opacity: 0 !important;
+          --md-list-item-pressed-state-layer-opacity: 0 !important;
+        }
+        ha-card, .card-content, .content {
+          background: transparent !important;
+          background-color: transparent !important;
+          border: none !important;
+          padding: 0 !important;
+        }
+        ha-divider, hr, .divider {
+          display: none !important;
+        }
+        ha-md-list {
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 6px !important;
+          background: transparent !important;
+          background-color: transparent !important;
+          padding: 0 !important;
+        }
+        ha-md-list-item, a[role="listitem"] {
+          background: #232220 !important;
+          background-color: #232220 !important;
+          border: none !important;
+          border-radius: 0 !important;
+          margin: 0 !important;
+          min-height: 54px !important;
+          transition: background-color 90ms linear;
+        }
+        ha-md-list-item:hover, a[role="listitem"]:hover {
+          background: #2b2a27 !important;
+          background-color: #2b2a27 !important;
+        }
+        ha-md-list-item:hover .icon-background ha-svg-icon,
+        ha-md-list-item:hover .icon-background ha-icon {
+          color: var(--vj-accent-1, #c8a21a) !important;
+        }
+        .icon-background {
+          background: #2b2a28 !important;
+          background-color: #2b2a28 !important;
+          color: #bab6b0 !important;
+          border-radius: 0 !important;
+          width: 34px !important;
+          height: 34px !important;
+        }
+        .icon-background ha-svg-icon, .icon-background ha-icon {
+          color: #bab6b0 !important;
+          --mdc-icon-size: 18px !important;
+        }
+        md-ripple, md-focus-ring {
+          opacity: 0 !important;
+          display: none !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HA-MD-LIST-ITEM') {
+      const parentRootHost = host && host.getRootNode && host.getRootNode().host;
+      const insideSidebar = parentRootHost && parentRootHost.tagName === 'HA-SIDEBAR';
+      if (!insideSidebar) {
+        css += `
+          :host {
+            --md-list-item-container-shape: 0px !important;
+            --md-list-item-leading-icon-color: #bab6b0 !important;
+            --md-list-item-label-text-font: ${mono} !important;
+            --md-list-item-supporting-text-font: ${mono} !important;
+            border-radius: 0 !important;
+          }
+          .headline, [slot="headline"], ::slotted([slot="headline"]) {
+            font-family: ${mono} !important;
+            font-size: 12.5px !important;
+            font-weight: 600 !important;
+            color: #eae7e3 !important;
+            letter-spacing: -0.01em !important;
+          }
+          .supporting-text, [slot="supporting-text"], ::slotted([slot="supporting-text"]) {
+            font-family: ${mono} !important;
+            font-size: 10.5px !important;
+            font-weight: 400 !important;
+            color: #8a8680 !important;
+          }
+          md-ripple, md-focus-ring {
+            opacity: 0 !important;
+            display: none !important;
+          }
+        `;
+      }
+    }
+
+    if (tagName === 'HUI-HOME-VIEW' || tagName === 'HA-HOME-VIEW') {
+      css += `
+        :host, .container, .content, .sections {
+          background-color: #191817 !important;
+        }
+        .container, .content {
+          padding: 28px 34px !important;
+          gap: ${secGap} !important;
+        }
+        .areas, .grid {
+          gap: ${gap} !important;
+          row-gap: ${gap} !important;
+          column-gap: ${gap} !important;
+        }
+        .header, h1, h2 {
+          font-family: ${mono} !important;
+          font-size: 11px !important;
+          font-weight: 800 !important;
+          letter-spacing: 0.08em !important;
+          text-transform: uppercase !important;
+          color: #8a8680 !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HUI-AREA-CARD') {
+      css += `
+        ha-card, .container {
+          background-color: #232220 !important;
+          border: none !important;
+          border-radius: 0 !important;
+        }
+        ha-card:hover {
+          background-color: #2b2a27 !important;
+        }
+        .name {
+          font-family: ${mono} !important;
+          font-size: 12.5px !important;
+          font-weight: 700 !important;
+          color: #eae7e3 !important;
+        }
+        .secondary, .sensors, .state {
+          font-family: ${mono} !important;
+          font-size: 10px !important;
+          color: #8a8680 !important;
+          font-variant-numeric: tabular-nums !important;
+        }
+        .icon-container, ha-icon, ha-svg-icon {
+          color: #bab6b0 !important;
+          background: transparent !important;
+          border-radius: 0 !important;
         }
       `;
     }
@@ -1018,7 +1232,7 @@
     if (document.getElementById('vj-ha-theme-modal')) return;
     const overlay = document.createElement('div');
     overlay.id = 'vj-ha-theme-modal';
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(12,11,10,0.86);display:flex;align-items:center;justify-content:center;padding:20px;font-family:"Plus Jakarta Sans",sans-serif;';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(12,11,10,0.86);display:flex;align-items:center;justify-content:center;padding:20px;font-family:"JetBrains Mono",monospace;';
 
     const box = document.createElement('div');
     box.style.cssText = 'width:100%;max-width:520px;max-height:86vh;display:grid;grid-template-rows:44px 1fr 52px;background:#1f1e1d;color:#eae7e3;';
