@@ -1,15 +1,9 @@
 /**
  * VJ Studio — Home Assistant Flat Borderless Theme & Multi-Hue Engine
- * Versie: 1.1.0
+ * Versie: 1.2.0
  *
  * Zelfstandige Home Assistant frontend-module (geen userscript).
  * Werkt automatisch op desktop, wandtablet én iOS/Android Companion App.
- *
- * Installatie in /config/configuration.yaml:
- *   frontend:
- *     themes: !include_dir_merge_named themes
- *     extra_module_url:
- *       - /local/vj-studio-ha.js
  */
 (() => {
   if (window.__VJ_STUDIO_HA_LOADED__) return;
@@ -84,7 +78,7 @@
     }
   ]
 };
-  const STORAGE_KEY = 'vj_studio_ha_config_v2';
+  const STORAGE_KEY = 'vj_studio_ha_config_v3';
 
   function loadConfig() {
     try {
@@ -159,12 +153,25 @@
   }
 
   function ensureFonts() {
-    if (document.getElementById('vj-studio-ha-fonts')) return;
-    const link = document.createElement('link');
-    link.id = 'vj-studio-ha-fonts';
-    link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap';
-    document.head.appendChild(link);
+    if (!document.getElementById('vj-studio-ha-fonts')) {
+      const link = document.createElement('link');
+      link.id = 'vj-studio-ha-fonts';
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap';
+      document.head.appendChild(link);
+    }
+    if (!document.getElementById('vj-studio-ha-global-style')) {
+      const st = document.createElement('style');
+      st.id = 'vj-studio-ha-global-style';
+      st.textContent = `
+        html, body {
+          background-color: #191817 !important;
+          font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+          -webkit-font-smoothing: antialiased;
+        }
+      `;
+      document.head.appendChild(st);
+    }
   }
 
   function applyGlobalTokens() {
@@ -172,8 +179,18 @@
     const root = document.documentElement;
     const pal = paletteForHue(runtimeConfig.baseHue);
     const gap = Number(runtimeConfig.cardGap || 12) + 'px';
-    const secGap = (Number(runtimeConfig.cardGap || 12) + 8) + 'px';
+    const secGap = (Number(runtimeConfig.cardGap || 12) + 12) + 'px';
 
+    const sans = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    const mono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+
+    root.style.setProperty('--primary-font-family', sans);
+    root.style.setProperty('--ha-font-family-body', sans);
+    root.style.setProperty('--ha-font-family-heading', sans);
+    root.style.setProperty('--ha-font-family-sans', sans);
+    root.style.setProperty('--ha-font-family-code', mono);
+    root.style.setProperty('--wa-font-sans', sans);
+    root.style.setProperty('--wa-font-mono', mono);
     root.style.setProperty('--vj-theme-hue', String(pal.hue));
     root.style.setProperty('--vj-card-gap', gap);
     root.style.setProperty('--vj-accent-1', pal.a1);
@@ -182,9 +199,20 @@
     root.style.setProperty('--vj-accent-8', pal.a8);
     root.style.setProperty('--primary-color', pal.a1);
     root.style.setProperty('--accent-color', pal.a1);
+    root.style.setProperty('--mdc-theme-primary', pal.a1);
+    root.style.setProperty('--mdc-theme-secondary', pal.a1);
+    root.style.setProperty('--mdc-theme-on-primary', '#191817');
+    root.style.setProperty('--mdc-theme-on-secondary', '#191817');
+    root.style.setProperty('--md-sys-color-primary', pal.a1);
+    root.style.setProperty('--md-sys-color-on-primary', '#191817');
+    root.style.setProperty('--wa-color-brand-fill-loud', pal.a1);
+    root.style.setProperty('--wa-color-brand-on-loud', '#191817');
     root.style.setProperty('--state-active-color', pal.a1);
     root.style.setProperty('--state-light-active-color', pal.a1);
-    root.style.setProperty('--sidebar-selected-background-color', pal.a8);
+    root.style.setProperty('--state-switch-on-color', pal.a1);
+    root.style.setProperty('--text-primary-color', '#eae7e3');
+    root.style.setProperty('--sidebar-selected-background-color', 'transparent');
+    root.style.setProperty('--ha-sidebar-selected-background-color', 'transparent');
     root.style.setProperty('--sidebar-selected-icon-color', pal.a1);
     root.style.setProperty('--sidebar-selected-text-color', pal.a1);
     root.style.setProperty('--app-header-selection-bar-color', pal.a1);
@@ -196,19 +224,30 @@
     root.style.setProperty('--ha-view-sections-row-gap', secGap);
     root.style.setProperty('--ha-section-grid-row-gap', gap);
     root.style.setProperty('--ha-section-grid-column-gap', gap);
+    root.style.setProperty('--row-gap', gap);
+    root.style.setProperty('--column-gap', gap);
+    root.style.setProperty('--ha-card-border-width', '0px');
+    root.style.setProperty('--ha-card-border-radius', '0px');
+    root.style.setProperty('--ha-card-box-shadow', 'none');
   }
 
-  function buildShadowCss(tagName) {
+  function buildShadowCss(tagName, host) {
     const gap = Number(runtimeConfig.cardGap || 12) + 'px';
-    const secGap = (Number(runtimeConfig.cardGap || 12) + 10) + 'px';
+    const secGap = (Number(runtimeConfig.cardGap || 12) + 16) + 'px';
     const isLine = runtimeConfig.sliderStyle === 'line';
     const tinted = runtimeConfig.surfaceMode === 'tinted';
+    const sans = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    const mono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+
     let css = `
       *, *::before, *::after {
         border-radius: 0 !important;
         box-shadow: none !important;
         scrollbar-width: thin;
         scrollbar-color: #3e3c39 #191817;
+      }
+      :host, div, span:not(.mdi), p, a, button, label, h1, h2, h3, h4, td, th, li, input, select, textarea {
+        font-family: ${sans};
       }
       *::-webkit-scrollbar { width: 6px; height: 6px; }
       *::-webkit-scrollbar-track { background: #191817; }
@@ -221,32 +260,56 @@
         :host {
           background-color: #191817 !important;
           border-right: 1px solid #242321 !important;
+          --ha-sidebar-selected-background-color: transparent !important;
+          --sidebar-selected-background-color: transparent !important;
+          --md-list-item-container-color: transparent !important;
         }
         .menu, ha-md-list {
           background-color: #191817 !important;
-          padding: 8px !important;
+          padding: 10px 8px !important;
         }
         ha-md-list-item, a[role="option"] {
           background-color: transparent !important;
+          background: transparent !important;
           border: none !important;
           margin: 2px 0 !important;
           min-height: 36px !important;
-          font-family: 'JetBrains Mono', monospace !important;
+          border-left: 2px solid transparent !important;
+        }
+        ha-md-list-item::before, a[role="option"]::before, md-ripple {
+          opacity: 0 !important;
+          background: transparent !important;
+        }
+        ha-md-list-item .item-text, a[role="option"] span, .item-text {
+          font-family: ${mono} !important;
           font-size: 11px !important;
           font-weight: 700 !important;
-          letter-spacing: 0.04em;
-          text-transform: uppercase;
+          letter-spacing: 0.06em !important;
+          text-transform: uppercase !important;
         }
         ha-md-list-item.selected, a.iron-selected, .iron-selected {
           background-color: transparent !important;
+          background: transparent !important;
           color: var(--vj-accent-1, #c8a21a) !important;
           border-left: 2px solid var(--vj-accent-1, #c8a21a) !important;
           --mdc-theme-text-primary-on-background: var(--vj-accent-1, #c8a21a);
         }
-        .title {
-          font-family: 'JetBrains Mono', monospace !important;
+        .notifications, .notification-badge, .badge, span.badge {
+          background: #262523 !important;
+          background-color: #262523 !important;
+          color: #bab6b0 !important;
+          border: none !important;
+          font-family: ${mono} !important;
+          font-size: 10px !important;
           font-weight: 800 !important;
-          letter-spacing: -0.02em !important;
+          padding: 2px 6px !important;
+        }
+        .title {
+          font-family: ${mono} !important;
+          font-size: 12px !important;
+          font-weight: 800 !important;
+          letter-spacing: 0.02em !important;
+          text-transform: uppercase !important;
         }
       `;
     }
@@ -261,8 +324,8 @@
         #view {
           background-color: #191817 !important;
         }
-        ha-tab, paper-tab, sl-tab {
-          font-family: 'JetBrains Mono', monospace !important;
+        ha-tab, paper-tab, sl-tab, wa-tab {
+          font-family: ${mono} !important;
           font-size: 10.5px !important;
           font-weight: 800 !important;
           letter-spacing: 0.06em !important;
@@ -276,10 +339,12 @@
         :host {
           background-color: #191817 !important;
         }
-        .container {
+        .container, .wrapper {
           gap: ${secGap} !important;
+          column-gap: ${secGap} !important;
+          row-gap: ${secGap} !important;
           background-color: #191817 !important;
-          padding: 20px !important;
+          padding: 24px 28px !important;
         }
       `;
     }
@@ -289,22 +354,86 @@
         :host {
           background-color: transparent !important;
           padding: 0 !important;
+          --row-gap: ${gap} !important;
+          --column-gap: ${gap} !important;
+          --ha-section-grid-row-gap: ${gap} !important;
+          --ha-section-grid-column-gap: ${gap} !important;
         }
-        .section-header, h2, .header {
+        .section-header, .header {
           background-color: transparent !important;
           color: var(--vj-accent-1, #8a8680) !important;
-          font-family: 'JetBrains Mono', monospace !important;
+          font-family: ${mono} !important;
           font-size: 10.5px !important;
           font-weight: 800 !important;
-          letter-spacing: 0.08em !important;
+          letter-spacing: 0.09em !important;
           text-transform: uppercase !important;
-          padding: 0 0 10px 0 !important;
+          padding: 6px 0 8px 0 !important;
           margin: 0 !important;
           border: none !important;
         }
-        .cards, .container {
+        .grid, .cards, .container {
           gap: ${gap} !important;
+          row-gap: ${gap} !important;
+          column-gap: ${gap} !important;
           background-color: transparent !important;
+        }
+        .container > hui-card:has(> hui-heading-card):not(:first-child) {
+          margin-top: 14px !important;
+        }
+      `;
+    }
+
+    // HA 2024.10+ Heading Card (Buttons, Achter, Midden, Ramen, Deuren, etc.) -> Volledig transparant & los
+    if (tagName === 'HUI-HEADING-CARD') {
+      css += `
+        :host {
+          display: block !important;
+          background: transparent !important;
+          --ha-card-background: transparent !important;
+          --card-background-color: transparent !important;
+        }
+        ha-card, .card {
+          background: transparent !important;
+          background-color: transparent !important;
+          border: none !important;
+          padding: 6px 0 2px 0 !important;
+          min-height: 0 !important;
+        }
+        .container, .content, .header {
+          background: transparent !important;
+          background-color: transparent !important;
+          padding: 0 !important;
+          min-height: 0 !important;
+          border: none !important;
+          justify-content: flex-start !important;
+          gap: 8px !important;
+        }
+        .title, h1, h2, p {
+          font-family: ${mono} !important;
+          font-size: 10.5px !important;
+          font-weight: 800 !important;
+          letter-spacing: 0.09em !important;
+          text-transform: uppercase !important;
+          color: var(--vj-accent-1, #eae7e3) !important;
+          margin: 0 !important;
+        }
+        ha-icon, ha-state-icon {
+          color: var(--vj-accent-1, #eae7e3) !important;
+          --mdc-icon-size: 14px !important;
+        }
+        .badges {
+          gap: 8px !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HUI-CARD') {
+      css += `
+        :host {
+          border: none !important;
+          outline: none !important;
+          --ha-card-border-width: 0px !important;
+          --ha-card-border-radius: 0px !important;
         }
       `;
     }
@@ -313,49 +442,69 @@
       css += `
         #root {
           gap: ${gap} !important;
+          row-gap: ${gap} !important;
+          column-gap: ${gap} !important;
           background-color: transparent !important;
         }
       `;
     }
 
     if (tagName === 'HA-CARD') {
-      css += `
-        :host {
-          background: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
-          border: none !important;
-          border-radius: 0 !important;
-          box-shadow: none !important;
-          color: #eae7e3 !important;
-          transition: background-color 100ms linear;
-        }
-        :host(:hover) {
-          background: #2b2a27 !important;
-        }
-        .card-header {
-          font-family: 'JetBrains Mono', monospace !important;
-          font-size: 10.5px !important;
-          font-weight: 800 !important;
-          letter-spacing: 0.06em !important;
-          text-transform: uppercase !important;
-          color: #8a8680 !important;
-          padding: 14px 16px 6px !important;
-        }
-      `;
+      const parentHost = host && host.getRootNode && host.getRootNode().host;
+      const insideHeading = parentHost && parentHost.tagName === 'HUI-HEADING-CARD';
+      if (insideHeading) {
+        css += `
+          :host, :host(:hover) {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+          }
+        `;
+      } else {
+        css += `
+          :host {
+            background: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
+            border: none !important;
+            outline: none !important;
+            border-width: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            color: #eae7e3 !important;
+            transition: background-color 90ms linear;
+          }
+          :host(:hover) {
+            background: #2b2a27 !important;
+          }
+          .card-header {
+            font-family: ${mono} !important;
+            font-size: 10.5px !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.07em !important;
+            text-transform: uppercase !important;
+            color: var(--vj-accent-1, #bab6b0) !important;
+            padding: 14px 16px 6px !important;
+          }
+        `;
+      }
     }
 
-    if (tagName === 'HUI-TILE-CARD' || tagName === 'HUI-BUTTON-CARD' || tagName === 'HUI-ENTITY-CARD' || tagName === 'HUI-SENSOR-CARD') {
+    if (tagName === 'HUI-TILE-CARD' || tagName === 'HUI-BUTTON-CARD' || tagName === 'HUI-ENTITY-CARD' || tagName === 'HUI-SENSOR-CARD' || tagName === 'BUTTON-CARD') {
       css += `
-        ha-card {
+        ha-card, #card {
           background: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
           border: none !important;
+          outline: none !important;
+          color: #eae7e3;
         }
-        .info .primary, .name, .header .name {
-          font-family: 'Plus Jakarta Sans', sans-serif !important;
+        .info .primary, .name, .header .name, #name {
+          font-family: ${sans} !important;
           font-weight: 600 !important;
-          color: #eae7e3 !important;
+          color: #eae7e3;
         }
-        .info .secondary, .value, .measurement, .state {
-          font-family: 'JetBrains Mono', monospace !important;
+        .info .secondary, .value, .measurement, .state, #state, #label {
+          font-family: ${mono} !important;
           font-variant-numeric: tabular-nums !important;
         }
         .value, .measurement {
@@ -372,32 +521,36 @@
       css += `
         :host {
           --control-slider-border-radius: 0px !important;
-          --control-slider-thickness: ${isLine ? '2px' : '22px'} !important;
+          --control-slider-thickness: ${isLine ? '2px' : '20px'} !important;
           --control-slider-background: ${isLine ? '#3a3835' : '#2e2c29'} !important;
           --control-slider-color: var(--vj-accent-1, #c8a21a) !important;
         }
         .container, .slider, .slider-track-background, .slider-track-bar, .slider-track-cursor {
           border-radius: 0 !important;
+          border: none !important;
         }
         .slider-track-cursor::after {
-          width: ${isLine ? '8px' : '8px'} !important;
-          height: ${isLine ? '12px' : '100%'} !important;
+          width: ${isLine ? '8px' : '6px'} !important;
+          height: ${isLine ? '10px' : '100%'} !important;
           border-radius: 0 !important;
-          background: #ffffff !important;
+          background: #eae7e3 !important;
         }
       `;
     }
 
-    if (tagName === 'HA-CONTROL-BUTTON') {
+    if (tagName === 'HA-CONTROL-BUTTON' || tagName === 'HA-BUTTON' || tagName === 'WA-BUTTON' || tagName === 'MD-OUTLINED-BUTTON' || tagName === 'HA-CHIP' || tagName === 'HA-ASSIST-CHIP') {
       css += `
         :host {
           --control-button-border-radius: 0px !important;
           --control-button-background-color: #2b2a28 !important;
+          --ha-button-border-radius: 0px !important;
+          --wa-border-radius-m: 0px !important;
         }
-        .button {
+        .button, button, .container {
           border-radius: 0 !important;
           border: none !important;
-          font-family: 'JetBrains Mono', monospace !important;
+          outline: none !important;
+          font-family: ${mono} !important;
           font-variant-numeric: tabular-nums !important;
         }
       `;
@@ -407,15 +560,100 @@
       css += `
         :host {
           --ha-card-border-radius: 0px !important;
+          --ha-card-border-width: 0px !important;
+          border: none !important;
         }
-        .badge {
+        .badge, a, div.badge {
           border-radius: 0 !important;
           background: #232220 !important;
           border: none !important;
-          font-family: 'JetBrains Mono', monospace !important;
+          outline: none !important;
+          box-shadow: none !important;
+          font-family: ${mono} !important;
           font-variant-numeric: tabular-nums !important;
           font-size: 11px !important;
           padding: 6px 12px !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HA-SWITCH' || tagName === 'MD-SWITCH' || tagName === 'WA-SWITCH') {
+      css += `
+        :host {
+          --switch-checked-button-color: var(--vj-accent-1, #c8a21a) !important;
+          --switch-checked-track-color: var(--vj-accent-4, #8a6f10) !important;
+          --mdc-theme-secondary: var(--vj-accent-1, #c8a21a) !important;
+          --md-switch-selected-track-color: var(--vj-accent-4, #8a6f10) !important;
+          --md-switch-selected-handle-color: var(--vj-accent-1, #c8a21a) !important;
+          --md-switch-selected-hover-track-color: var(--vj-accent-2, #b59216) !important;
+          --md-switch-selected-focus-track-color: var(--vj-accent-4, #8a6f10) !important;
+          --wa-color-brand-fill-loud: var(--vj-accent-1, #c8a21a) !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HA-FAB' || tagName === 'MD-FAB') {
+      css += `
+        :host {
+          --mdc-theme-secondary: var(--vj-accent-1, #c8a21a) !important;
+          --mdc-theme-on-secondary: #191817 !important;
+          --md-fab-container-color: var(--vj-accent-1, #c8a21a) !important;
+          --md-sys-color-primary-container: var(--vj-accent-1, #c8a21a) !important;
+          --md-sys-color-on-primary-container: #191817 !important;
+        }
+        button, .mdc-fab {
+          background-color: var(--vj-accent-1, #c8a21a) !important;
+          color: #191817 !important;
+          font-family: ${mono} !important;
+          font-weight: 800 !important;
+          border-radius: 0 !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HA-DATA-TABLE') {
+      css += `
+        .mdc-data-table, .mdc-data-table__table-container {
+          background-color: #191817 !important;
+          border: none !important;
+        }
+        .mdc-data-table__header-row {
+          background-color: #1f1e1d !important;
+        }
+        .mdc-data-table__header-cell {
+          font-family: ${mono} !important;
+          font-size: 10.5px !important;
+          text-transform: uppercase !important;
+          letter-spacing: 0.06em !important;
+          color: #8a8680 !important;
+        }
+        .mdc-data-table__row {
+          background-color: #191817 !important;
+          border-bottom: 1px solid #242321 !important;
+        }
+        .mdc-data-table__row:hover {
+          background-color: #232220 !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HA-TEXTFIELD' || tagName === 'MD-OUTLINED-TEXT-FIELD' || tagName === 'HA-SEARCH-INPUT' || tagName === 'HA-INPUT-SEARCH' || tagName === 'HA-SELECT') {
+      css += `
+        :host {
+          --mdc-text-field-fill-color: #232220 !important;
+          --mdc-text-field-idle-line-color: transparent !important;
+          --mdc-text-field-hover-line-color: transparent !important;
+          --mdc-select-fill-color: #232220 !important;
+          --mdc-select-idle-line-color: transparent !important;
+          --md-outlined-field-outline-color: #2b2a28 !important;
+          --md-outlined-field-hover-outline-color: #3a3835 !important;
+          --md-outlined-field-focus-outline-color: var(--vj-accent-1, #c8a21a) !important;
+          --ha-border-radius-md: 0px !important;
+        }
+        .mdc-text-field, .mdc-select__anchor, input {
+          background-color: #232220 !important;
+          border-radius: 0 !important;
+          font-family: ${sans} !important;
         }
       `;
     }
@@ -434,6 +672,41 @@
     return css;
   }
 
+  function extractSectionTitle(sectionEl) {
+    const cfg = sectionEl._config || sectionEl.config;
+    if (cfg && cfg.title) return String(cfg.title);
+
+    // Check internal shadowRoot header
+    if (sectionEl.shadowRoot) {
+      const h = sectionEl.shadowRoot.querySelector('.section-header, h2, .header');
+      if (h && h.textContent && h.textContent.trim()) return h.textContent.trim();
+
+      // HA 2024.10+: section title lives inside a hui-heading-card!
+      const headingCards = sectionEl.shadowRoot.querySelectorAll('hui-heading-card');
+      for (const hc of headingCards) {
+        const hcCfg = hc._config || hc.config;
+        if (hcCfg && hcCfg.heading) return String(hcCfg.heading);
+        if (hc.shadowRoot) {
+          const t = hc.shadowRoot.querySelector('.title, h1, h2, p');
+          if (t && t.textContent && t.textContent.trim()) return t.textContent.trim();
+        }
+      }
+
+      // Fallback: check first card title/entity in section
+      const cards = sectionEl.shadowRoot.querySelectorAll('hui-card');
+      for (const c of cards) {
+        const cCfg = c._config || c.config;
+        if (cCfg) {
+          if (cCfg.heading) return String(cCfg.heading);
+          if (cCfg.title) return String(cCfg.title);
+          if (cCfg.name) return String(cCfg.name);
+          if (cCfg.entity) return String(cCfg.entity);
+        }
+      }
+    }
+    return '';
+  }
+
   function resolveSectionHue(sectionEl) {
     if (!runtimeConfig.multiSectionColors) {
       return runtimeConfig.baseHue;
@@ -444,13 +717,7 @@
       return Number(cfg.vj_hue);
     }
 
-    let titleText = '';
-    if (cfg && cfg.title) titleText = String(cfg.title);
-    if (!titleText && sectionEl.shadowRoot) {
-      const h = sectionEl.shadowRoot.querySelector('.section-header, h2, .header');
-      if (h) titleText = h.textContent || '';
-    }
-    const clean = titleText.trim().toLowerCase();
+    const clean = extractSectionTitle(sectionEl).trim().toLowerCase();
     if (clean) {
       for (const rule of runtimeConfig.sectionRules) {
         try {
@@ -464,39 +731,69 @@
     return runtimeConfig.baseHue;
   }
 
+  function writePaletteVars(el, pal) {
+    el.style.setProperty('--vj-hue', String(pal.hue));
+    el.style.setProperty('--vj-accent-1', pal.a1);
+    el.style.setProperty('--vj-accent-2', pal.a2);
+    el.style.setProperty('--vj-accent-4', pal.a4);
+    el.style.setProperty('--vj-accent-8', pal.a8);
+    el.style.setProperty('--vj-card-tint', pal.a8);
+    el.style.setProperty('--primary-color', pal.a1);
+    el.style.setProperty('--accent-color', pal.a1);
+    el.style.setProperty('--mdc-theme-primary', pal.a1);
+    el.style.setProperty('--state-active-color', pal.a1);
+    el.style.setProperty('--state-light-active-color', pal.a1);
+    el.style.setProperty('--state-switch-on-color', pal.a1);
+    el.style.setProperty('--state-fan-active-color', pal.a1);
+    el.style.setProperty('--state-binary_sensor-active-color', pal.a1);
+    el.style.setProperty('--slider-color', pal.a1);
+    el.style.setProperty('--tile-color', pal.a1);
+  }
+
   function applySectionPalette(sectionEl) {
     const hue = resolveSectionHue(sectionEl);
     const pal = paletteForHue(hue);
-    sectionEl.style.setProperty('--vj-hue', String(pal.hue));
-    sectionEl.style.setProperty('--vj-accent-1', pal.a1);
-    sectionEl.style.setProperty('--vj-accent-2', pal.a2);
-    sectionEl.style.setProperty('--vj-accent-4', pal.a4);
-    sectionEl.style.setProperty('--vj-accent-8', pal.a8);
-    sectionEl.style.setProperty('--vj-card-tint', pal.a8);
-    sectionEl.style.setProperty('--primary-color', pal.a1);
-    sectionEl.style.setProperty('--accent-color', pal.a1);
-    sectionEl.style.setProperty('--state-active-color', pal.a1);
-    sectionEl.style.setProperty('--state-light-active-color', pal.a1);
-    sectionEl.style.setProperty('--state-switch-on-color', pal.a1);
-    sectionEl.style.setProperty('--state-binary_sensor-active-color', pal.a1);
-    sectionEl.style.setProperty('--slider-color', pal.a1);
-    sectionEl.style.setProperty('--tile-color', pal.a1);
+    writePaletteVars(sectionEl, pal);
+
+    // HA 2024.10+: elke hui-heading-card in een section krijgt mogelijk eigen sub-sectiekleur
+    if (sectionEl.shadowRoot) {
+      let currentPal = pal;
+      const children = sectionEl.shadowRoot.querySelectorAll('hui-card, hui-heading-card');
+      for (const child of children) {
+        const innerHeading = child.tagName === 'HUI-HEADING-CARD'
+          ? child
+          : child.querySelector && child.querySelector('hui-heading-card');
+        if (innerHeading) {
+          const hCfg = innerHeading._config || innerHeading.config;
+          let hText = (hCfg && hCfg.heading) || '';
+          if (!hText && innerHeading.shadowRoot) {
+            const t = innerHeading.shadowRoot.querySelector('.title, h1, h2, p');
+            if (t) hText = t.textContent || '';
+          }
+          if (runtimeConfig.multiSectionColors && hText.trim()) {
+            const clean = hText.trim().toLowerCase();
+            let matched = false;
+            for (const rule of runtimeConfig.sectionRules) {
+              try {
+                if (rule.match && new RegExp(rule.match, 'i').test(clean)) {
+                  currentPal = paletteForHue(rule.hue);
+                  matched = true;
+                  break;
+                }
+              } catch {}
+            }
+            if (!matched) currentPal = paletteForHue(runtimeConfig.baseHue);
+          }
+        }
+        writePaletteVars(child, currentPal);
+      }
+    }
   }
 
   function applyCardOverridePalette(cardEl) {
     const cfg = cardEl._config || cardEl.config;
     if (!cfg || cfg.vj_hue === undefined) return;
-    const pal = paletteForHue(Number(cfg.vj_hue));
-    cardEl.style.setProperty('--vj-hue', String(pal.hue));
-    cardEl.style.setProperty('--vj-accent-1', pal.a1);
-    cardEl.style.setProperty('--vj-accent-2', pal.a2);
-    cardEl.style.setProperty('--vj-accent-4', pal.a4);
-    cardEl.style.setProperty('--vj-accent-8', pal.a8);
-    cardEl.style.setProperty('--vj-card-tint', pal.a8);
-    cardEl.style.setProperty('--primary-color', pal.a1);
-    cardEl.style.setProperty('--state-active-color', pal.a1);
-    cardEl.style.setProperty('--state-light-active-color', pal.a1);
-    cardEl.style.setProperty('--tile-color', pal.a1);
+    writePaletteVars(cardEl, paletteForHue(Number(cfg.vj_hue)));
   }
 
   const styledRoots = new WeakSet();
@@ -513,20 +810,25 @@
       styleEl.setAttribute('data-vj-studio', '1');
       root.appendChild(styleEl);
     }
-    const nextCss = buildShadowCss(host.tagName);
+    const nextCss = buildShadowCss(host.tagName, host);
     if (styleEl.textContent !== nextCss) {
       styleEl.textContent = nextCss;
     }
 
     if (host.tagName === 'HUI-SECTION' || host.tagName === 'HUI-GRID-SECTION') {
       applySectionPalette(host);
-    } else if (host.tagName && host.tagName.startsWith('HUI-') && host.tagName.endsWith('-CARD')) {
+    } else if (host.tagName && (host.tagName.startsWith('HUI-') || host.tagName === 'BUTTON-CARD')) {
       applyCardOverridePalette(host);
     }
 
     if (!styledRoots.has(root)) {
       styledRoots.add(root);
-      const mo = new MutationObserver(() => walkTree(root));
+      const mo = new MutationObserver(() => {
+        walkTree(root);
+        if (host.tagName === 'HUI-SECTION' || host.tagName === 'HUI-GRID-SECTION') {
+          applySectionPalette(host);
+        }
+      });
       mo.observe(root, { childList: true, subtree: true });
       walkTree(root);
     }
