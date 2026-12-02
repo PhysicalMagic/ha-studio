@@ -1,0 +1,842 @@
+# ============================================================================
+# VJ Studio — Home Assistant Theme (Flat Borderless & Spacious Grey Planes)
+# Plaats dit bestand in: /config/themes/vj_studio.yaml
+# Activeer in /config/configuration.yaml:
+#   frontend:
+#     themes: !include_dir_merge_named themes
+#     extra_module_url:
+#       - /local/vj-studio-ha.js
+# ============================================================================
+
+VJ Studio:
+  # VJ Studio — Flat Borderless Design System (Hue: 84°)
+  vj-studio-theme: "1"
+  vj-theme-hue: "84"
+  vj-card-gap: "12px"
+  vj-accent-1: "#d59d00"
+  vj-accent-2: "#ac7d00"
+  vj-accent-4: "#765400"
+  vj-accent-8: "#261e0d"
+
+  # Typografie
+  primary-font-family: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  paper-font-common-base_-_font-family: "var(--primary-font-family)"
+  ha-font-family-body: "var(--primary-font-family)"
+  ha-font-family-heading: "var(--primary-font-family)"
+  ha-font-family-code: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-longform: "var(--primary-font-family)"
+
+  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  primary-background-color: "#191817"
+  secondary-background-color: "#1f1e1d"
+  lovelace-background: "#191817"
+  card-background-color: "#232220"
+  ha-card-background: "#232220"
+  ha-dialog-surface-background: "#1f1e1d"
+  mdc-theme-surface: "#232220"
+  mdc-theme-background: "#191817"
+
+  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  ha-card-border-radius: "0px"
+  ha-card-border-width: "0px"
+  ha-card-border-color: "transparent"
+  ha-card-box-shadow: "none"
+  ha-dialog-border-radius: "0px"
+  ha-border-radius-sm: "0px"
+  ha-border-radius-md: "0px"
+  ha-border-radius-lg: "0px"
+  ha-border-radius-xl: "0px"
+  ha-border-radius-pill: "0px"
+  ha-border-radius-square: "0px"
+  mdc-shape-small: "0px"
+  mdc-shape-medium: "0px"
+  mdc-shape-large: "0px"
+  wa-border-radius-s: "0px"
+  wa-border-radius-m: "0px"
+  wa-border-radius-l: "0px"
+  wa-border-radius-pill: "0px"
+
+  # Ruime, losse tussenruimte (kaarten staan vrij)
+  grid-card-gap: "12px"
+  masonry-view-card-margin: "12px"
+  ha-view-sections-column-gap: "20px"
+  ha-view-sections-row-gap: "20px"
+  ha-section-grid-row-gap: "12px"
+  ha-section-grid-column-gap: "12px"
+  vertical-stack-card-gap: "12px"
+  horizontal-stack-card-gap: "12px"
+
+  # Tekstcontrast-ladder
+  primary-text-color: "#eae7e3"
+  secondary-text-color: "#8a8680"
+  disabled-text-color: "#66635f"
+  text-primary-color: "#191817"
+  mdc-theme-on-primary: "#191817"
+  mdc-theme-on-surface: "#eae7e3"
+
+  # Accentkleuren
+  primary-color: "#d59d00"
+  accent-color: "#d59d00"
+  light-primary-color: "#ac7d00"
+  dark-primary-color: "#765400"
+  state-active-color: "#d59d00"
+  state-light-active-color: "#d59d00"
+  state-switch-on-color: "#d59d00"
+  state-binary_sensor-active-color: "#d59d00"
+  state-climate-heat-color: "#e86852"
+  state-climate-cool-color: "#689ef2"
+  state-unavailable-color: "#66635f"
+
+  # Sidebar & Header (vlak, zonder randen)
+  sidebar-background-color: "#191817"
+  sidebar-icon-color: "#8a8680"
+  sidebar-text-color: "#9d9891"
+  sidebar-selected-background-color: "#261e0d"
+  sidebar-selected-icon-color: "#d59d00"
+  sidebar-selected-text-color: "#d59d00"
+  app-header-background-color: "#191817"
+  app-header-text-color: "#eae7e3"
+  app-header-border-bottom: "1px solid #242321"
+  app-header-selection-bar-color: "#d59d00"
+  divider-color: "transparent"
+  outline-color: "transparent"
+
+  # Controls, Sliders & Inputs
+  input-fill-color: "#2b2a28"
+  input-ink-color: "#ffffff"
+  input-label-ink-color: "#8a8680"
+  input-idle-line-color: "transparent"
+  input-hover-line-color: "transparent"
+  input-dropdown-icon-color: "#bab6b0"
+  switch-checked-button-color: "#d59d00"
+  switch-checked-track-color: "#765400"
+  switch-unchecked-button-color: "#8a8680"
+  switch-unchecked-track-color: "#2b2a28"
+  slider-color: "#d59d00"
+  slider-secondary-color: "#2b2a28"
+  slider-bar-color: "#3a3835"
+
+  # Semantische Status
+  error-color: "#ffb4b4"
+  warning-color: "#e0a836"
+  success-color: "#48c774"
+  info-color: "#689ef2"
+  rgb-state-default-color: "234, 231, 227"
+  modes:
+    dark:
+      primary-background-color: "#191817"
+      card-background-color: "#232220"
+
+VJ Studio Gold:
+  # VJ Studio — Flat Borderless Design System (Hue: 84°)
+  vj-studio-theme: "1"
+  vj-theme-hue: "84"
+  vj-card-gap: "12px"
+  vj-accent-1: "#d59d00"
+  vj-accent-2: "#ac7d00"
+  vj-accent-4: "#765400"
+  vj-accent-8: "#261e0d"
+
+  # Typografie
+  primary-font-family: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  paper-font-common-base_-_font-family: "var(--primary-font-family)"
+  ha-font-family-body: "var(--primary-font-family)"
+  ha-font-family-heading: "var(--primary-font-family)"
+  ha-font-family-code: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-longform: "var(--primary-font-family)"
+
+  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  primary-background-color: "#191817"
+  secondary-background-color: "#1f1e1d"
+  lovelace-background: "#191817"
+  card-background-color: "#232220"
+  ha-card-background: "#232220"
+  ha-dialog-surface-background: "#1f1e1d"
+  mdc-theme-surface: "#232220"
+  mdc-theme-background: "#191817"
+
+  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  ha-card-border-radius: "0px"
+  ha-card-border-width: "0px"
+  ha-card-border-color: "transparent"
+  ha-card-box-shadow: "none"
+  ha-dialog-border-radius: "0px"
+  ha-border-radius-sm: "0px"
+  ha-border-radius-md: "0px"
+  ha-border-radius-lg: "0px"
+  ha-border-radius-xl: "0px"
+  ha-border-radius-pill: "0px"
+  ha-border-radius-square: "0px"
+  mdc-shape-small: "0px"
+  mdc-shape-medium: "0px"
+  mdc-shape-large: "0px"
+  wa-border-radius-s: "0px"
+  wa-border-radius-m: "0px"
+  wa-border-radius-l: "0px"
+  wa-border-radius-pill: "0px"
+
+  # Ruime, losse tussenruimte (kaarten staan vrij)
+  grid-card-gap: "12px"
+  masonry-view-card-margin: "12px"
+  ha-view-sections-column-gap: "20px"
+  ha-view-sections-row-gap: "20px"
+  ha-section-grid-row-gap: "12px"
+  ha-section-grid-column-gap: "12px"
+  vertical-stack-card-gap: "12px"
+  horizontal-stack-card-gap: "12px"
+
+  # Tekstcontrast-ladder
+  primary-text-color: "#eae7e3"
+  secondary-text-color: "#8a8680"
+  disabled-text-color: "#66635f"
+  text-primary-color: "#191817"
+  mdc-theme-on-primary: "#191817"
+  mdc-theme-on-surface: "#eae7e3"
+
+  # Accentkleuren
+  primary-color: "#d59d00"
+  accent-color: "#d59d00"
+  light-primary-color: "#ac7d00"
+  dark-primary-color: "#765400"
+  state-active-color: "#d59d00"
+  state-light-active-color: "#d59d00"
+  state-switch-on-color: "#d59d00"
+  state-binary_sensor-active-color: "#d59d00"
+  state-climate-heat-color: "#e86852"
+  state-climate-cool-color: "#689ef2"
+  state-unavailable-color: "#66635f"
+
+  # Sidebar & Header (vlak, zonder randen)
+  sidebar-background-color: "#191817"
+  sidebar-icon-color: "#8a8680"
+  sidebar-text-color: "#9d9891"
+  sidebar-selected-background-color: "#261e0d"
+  sidebar-selected-icon-color: "#d59d00"
+  sidebar-selected-text-color: "#d59d00"
+  app-header-background-color: "#191817"
+  app-header-text-color: "#eae7e3"
+  app-header-border-bottom: "1px solid #242321"
+  app-header-selection-bar-color: "#d59d00"
+  divider-color: "transparent"
+  outline-color: "transparent"
+
+  # Controls, Sliders & Inputs
+  input-fill-color: "#2b2a28"
+  input-ink-color: "#ffffff"
+  input-label-ink-color: "#8a8680"
+  input-idle-line-color: "transparent"
+  input-hover-line-color: "transparent"
+  input-dropdown-icon-color: "#bab6b0"
+  switch-checked-button-color: "#d59d00"
+  switch-checked-track-color: "#765400"
+  switch-unchecked-button-color: "#8a8680"
+  switch-unchecked-track-color: "#2b2a28"
+  slider-color: "#d59d00"
+  slider-secondary-color: "#2b2a28"
+  slider-bar-color: "#3a3835"
+
+  # Semantische Status
+  error-color: "#ffb4b4"
+  warning-color: "#e0a836"
+  success-color: "#48c774"
+  info-color: "#689ef2"
+  rgb-state-default-color: "234, 231, 227"
+  modes:
+    dark:
+      primary-background-color: "#191817"
+      card-background-color: "#232220"
+
+VJ Studio Amber:
+  # VJ Studio — Flat Borderless Design System (Hue: 42°)
+  vj-studio-theme: "1"
+  vj-theme-hue: "42"
+  vj-card-gap: "12px"
+  vj-accent-1: "#f78354"
+  vj-accent-2: "#c8673f"
+  vj-accent-4: "#8a4427"
+  vj-accent-8: "#2c1a13"
+
+  # Typografie
+  primary-font-family: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  paper-font-common-base_-_font-family: "var(--primary-font-family)"
+  ha-font-family-body: "var(--primary-font-family)"
+  ha-font-family-heading: "var(--primary-font-family)"
+  ha-font-family-code: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-longform: "var(--primary-font-family)"
+
+  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  primary-background-color: "#191817"
+  secondary-background-color: "#1f1e1d"
+  lovelace-background: "#191817"
+  card-background-color: "#232220"
+  ha-card-background: "#232220"
+  ha-dialog-surface-background: "#1f1e1d"
+  mdc-theme-surface: "#232220"
+  mdc-theme-background: "#191817"
+
+  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  ha-card-border-radius: "0px"
+  ha-card-border-width: "0px"
+  ha-card-border-color: "transparent"
+  ha-card-box-shadow: "none"
+  ha-dialog-border-radius: "0px"
+  ha-border-radius-sm: "0px"
+  ha-border-radius-md: "0px"
+  ha-border-radius-lg: "0px"
+  ha-border-radius-xl: "0px"
+  ha-border-radius-pill: "0px"
+  ha-border-radius-square: "0px"
+  mdc-shape-small: "0px"
+  mdc-shape-medium: "0px"
+  mdc-shape-large: "0px"
+  wa-border-radius-s: "0px"
+  wa-border-radius-m: "0px"
+  wa-border-radius-l: "0px"
+  wa-border-radius-pill: "0px"
+
+  # Ruime, losse tussenruimte (kaarten staan vrij)
+  grid-card-gap: "12px"
+  masonry-view-card-margin: "12px"
+  ha-view-sections-column-gap: "20px"
+  ha-view-sections-row-gap: "20px"
+  ha-section-grid-row-gap: "12px"
+  ha-section-grid-column-gap: "12px"
+  vertical-stack-card-gap: "12px"
+  horizontal-stack-card-gap: "12px"
+
+  # Tekstcontrast-ladder
+  primary-text-color: "#eae7e3"
+  secondary-text-color: "#8a8680"
+  disabled-text-color: "#66635f"
+  text-primary-color: "#191817"
+  mdc-theme-on-primary: "#191817"
+  mdc-theme-on-surface: "#eae7e3"
+
+  # Accentkleuren
+  primary-color: "#f78354"
+  accent-color: "#f78354"
+  light-primary-color: "#c8673f"
+  dark-primary-color: "#8a4427"
+  state-active-color: "#f78354"
+  state-light-active-color: "#f78354"
+  state-switch-on-color: "#f78354"
+  state-binary_sensor-active-color: "#f78354"
+  state-climate-heat-color: "#e86852"
+  state-climate-cool-color: "#689ef2"
+  state-unavailable-color: "#66635f"
+
+  # Sidebar & Header (vlak, zonder randen)
+  sidebar-background-color: "#191817"
+  sidebar-icon-color: "#8a8680"
+  sidebar-text-color: "#9d9891"
+  sidebar-selected-background-color: "#2c1a13"
+  sidebar-selected-icon-color: "#f78354"
+  sidebar-selected-text-color: "#f78354"
+  app-header-background-color: "#191817"
+  app-header-text-color: "#eae7e3"
+  app-header-border-bottom: "1px solid #242321"
+  app-header-selection-bar-color: "#f78354"
+  divider-color: "transparent"
+  outline-color: "transparent"
+
+  # Controls, Sliders & Inputs
+  input-fill-color: "#2b2a28"
+  input-ink-color: "#ffffff"
+  input-label-ink-color: "#8a8680"
+  input-idle-line-color: "transparent"
+  input-hover-line-color: "transparent"
+  input-dropdown-icon-color: "#bab6b0"
+  switch-checked-button-color: "#f78354"
+  switch-checked-track-color: "#8a4427"
+  switch-unchecked-button-color: "#8a8680"
+  switch-unchecked-track-color: "#2b2a28"
+  slider-color: "#f78354"
+  slider-secondary-color: "#2b2a28"
+  slider-bar-color: "#3a3835"
+
+  # Semantische Status
+  error-color: "#ffb4b4"
+  warning-color: "#e0a836"
+  success-color: "#48c774"
+  info-color: "#689ef2"
+  rgb-state-default-color: "234, 231, 227"
+  modes:
+    dark:
+      primary-background-color: "#191817"
+      card-background-color: "#232220"
+
+VJ Studio Groen:
+  # VJ Studio — Flat Borderless Design System (Hue: 148°)
+  vj-studio-theme: "1"
+  vj-theme-hue: "148"
+  vj-card-gap: "12px"
+  vj-accent-1: "#58c26d"
+  vj-accent-2: "#439c55"
+  vj-accent-4: "#296a37"
+  vj-accent-8: "#142317"
+
+  # Typografie
+  primary-font-family: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  paper-font-common-base_-_font-family: "var(--primary-font-family)"
+  ha-font-family-body: "var(--primary-font-family)"
+  ha-font-family-heading: "var(--primary-font-family)"
+  ha-font-family-code: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-longform: "var(--primary-font-family)"
+
+  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  primary-background-color: "#191817"
+  secondary-background-color: "#1f1e1d"
+  lovelace-background: "#191817"
+  card-background-color: "#232220"
+  ha-card-background: "#232220"
+  ha-dialog-surface-background: "#1f1e1d"
+  mdc-theme-surface: "#232220"
+  mdc-theme-background: "#191817"
+
+  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  ha-card-border-radius: "0px"
+  ha-card-border-width: "0px"
+  ha-card-border-color: "transparent"
+  ha-card-box-shadow: "none"
+  ha-dialog-border-radius: "0px"
+  ha-border-radius-sm: "0px"
+  ha-border-radius-md: "0px"
+  ha-border-radius-lg: "0px"
+  ha-border-radius-xl: "0px"
+  ha-border-radius-pill: "0px"
+  ha-border-radius-square: "0px"
+  mdc-shape-small: "0px"
+  mdc-shape-medium: "0px"
+  mdc-shape-large: "0px"
+  wa-border-radius-s: "0px"
+  wa-border-radius-m: "0px"
+  wa-border-radius-l: "0px"
+  wa-border-radius-pill: "0px"
+
+  # Ruime, losse tussenruimte (kaarten staan vrij)
+  grid-card-gap: "12px"
+  masonry-view-card-margin: "12px"
+  ha-view-sections-column-gap: "20px"
+  ha-view-sections-row-gap: "20px"
+  ha-section-grid-row-gap: "12px"
+  ha-section-grid-column-gap: "12px"
+  vertical-stack-card-gap: "12px"
+  horizontal-stack-card-gap: "12px"
+
+  # Tekstcontrast-ladder
+  primary-text-color: "#eae7e3"
+  secondary-text-color: "#8a8680"
+  disabled-text-color: "#66635f"
+  text-primary-color: "#191817"
+  mdc-theme-on-primary: "#191817"
+  mdc-theme-on-surface: "#eae7e3"
+
+  # Accentkleuren
+  primary-color: "#58c26d"
+  accent-color: "#58c26d"
+  light-primary-color: "#439c55"
+  dark-primary-color: "#296a37"
+  state-active-color: "#58c26d"
+  state-light-active-color: "#58c26d"
+  state-switch-on-color: "#58c26d"
+  state-binary_sensor-active-color: "#58c26d"
+  state-climate-heat-color: "#e86852"
+  state-climate-cool-color: "#689ef2"
+  state-unavailable-color: "#66635f"
+
+  # Sidebar & Header (vlak, zonder randen)
+  sidebar-background-color: "#191817"
+  sidebar-icon-color: "#8a8680"
+  sidebar-text-color: "#9d9891"
+  sidebar-selected-background-color: "#142317"
+  sidebar-selected-icon-color: "#58c26d"
+  sidebar-selected-text-color: "#58c26d"
+  app-header-background-color: "#191817"
+  app-header-text-color: "#eae7e3"
+  app-header-border-bottom: "1px solid #242321"
+  app-header-selection-bar-color: "#58c26d"
+  divider-color: "transparent"
+  outline-color: "transparent"
+
+  # Controls, Sliders & Inputs
+  input-fill-color: "#2b2a28"
+  input-ink-color: "#ffffff"
+  input-label-ink-color: "#8a8680"
+  input-idle-line-color: "transparent"
+  input-hover-line-color: "transparent"
+  input-dropdown-icon-color: "#bab6b0"
+  switch-checked-button-color: "#58c26d"
+  switch-checked-track-color: "#296a37"
+  switch-unchecked-button-color: "#8a8680"
+  switch-unchecked-track-color: "#2b2a28"
+  slider-color: "#58c26d"
+  slider-secondary-color: "#2b2a28"
+  slider-bar-color: "#3a3835"
+
+  # Semantische Status
+  error-color: "#ffb4b4"
+  warning-color: "#e0a836"
+  success-color: "#48c774"
+  info-color: "#689ef2"
+  rgb-state-default-color: "234, 231, 227"
+  modes:
+    dark:
+      primary-background-color: "#191817"
+      card-background-color: "#232220"
+
+VJ Studio Blauw:
+  # VJ Studio — Flat Borderless Design System (Hue: 242°)
+  vj-studio-theme: "1"
+  vj-theme-hue: "242"
+  vj-card-gap: "12px"
+  vj-accent-1: "#35b1ff"
+  vj-accent-2: "#238ed0"
+  vj-accent-4: "#106090"
+  vj-accent-8: "#11212d"
+
+  # Typografie
+  primary-font-family: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  paper-font-common-base_-_font-family: "var(--primary-font-family)"
+  ha-font-family-body: "var(--primary-font-family)"
+  ha-font-family-heading: "var(--primary-font-family)"
+  ha-font-family-code: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-longform: "var(--primary-font-family)"
+
+  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  primary-background-color: "#191817"
+  secondary-background-color: "#1f1e1d"
+  lovelace-background: "#191817"
+  card-background-color: "#232220"
+  ha-card-background: "#232220"
+  ha-dialog-surface-background: "#1f1e1d"
+  mdc-theme-surface: "#232220"
+  mdc-theme-background: "#191817"
+
+  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  ha-card-border-radius: "0px"
+  ha-card-border-width: "0px"
+  ha-card-border-color: "transparent"
+  ha-card-box-shadow: "none"
+  ha-dialog-border-radius: "0px"
+  ha-border-radius-sm: "0px"
+  ha-border-radius-md: "0px"
+  ha-border-radius-lg: "0px"
+  ha-border-radius-xl: "0px"
+  ha-border-radius-pill: "0px"
+  ha-border-radius-square: "0px"
+  mdc-shape-small: "0px"
+  mdc-shape-medium: "0px"
+  mdc-shape-large: "0px"
+  wa-border-radius-s: "0px"
+  wa-border-radius-m: "0px"
+  wa-border-radius-l: "0px"
+  wa-border-radius-pill: "0px"
+
+  # Ruime, losse tussenruimte (kaarten staan vrij)
+  grid-card-gap: "12px"
+  masonry-view-card-margin: "12px"
+  ha-view-sections-column-gap: "20px"
+  ha-view-sections-row-gap: "20px"
+  ha-section-grid-row-gap: "12px"
+  ha-section-grid-column-gap: "12px"
+  vertical-stack-card-gap: "12px"
+  horizontal-stack-card-gap: "12px"
+
+  # Tekstcontrast-ladder
+  primary-text-color: "#eae7e3"
+  secondary-text-color: "#8a8680"
+  disabled-text-color: "#66635f"
+  text-primary-color: "#191817"
+  mdc-theme-on-primary: "#191817"
+  mdc-theme-on-surface: "#eae7e3"
+
+  # Accentkleuren
+  primary-color: "#35b1ff"
+  accent-color: "#35b1ff"
+  light-primary-color: "#238ed0"
+  dark-primary-color: "#106090"
+  state-active-color: "#35b1ff"
+  state-light-active-color: "#35b1ff"
+  state-switch-on-color: "#35b1ff"
+  state-binary_sensor-active-color: "#35b1ff"
+  state-climate-heat-color: "#e86852"
+  state-climate-cool-color: "#689ef2"
+  state-unavailable-color: "#66635f"
+
+  # Sidebar & Header (vlak, zonder randen)
+  sidebar-background-color: "#191817"
+  sidebar-icon-color: "#8a8680"
+  sidebar-text-color: "#9d9891"
+  sidebar-selected-background-color: "#11212d"
+  sidebar-selected-icon-color: "#35b1ff"
+  sidebar-selected-text-color: "#35b1ff"
+  app-header-background-color: "#191817"
+  app-header-text-color: "#eae7e3"
+  app-header-border-bottom: "1px solid #242321"
+  app-header-selection-bar-color: "#35b1ff"
+  divider-color: "transparent"
+  outline-color: "transparent"
+
+  # Controls, Sliders & Inputs
+  input-fill-color: "#2b2a28"
+  input-ink-color: "#ffffff"
+  input-label-ink-color: "#8a8680"
+  input-idle-line-color: "transparent"
+  input-hover-line-color: "transparent"
+  input-dropdown-icon-color: "#bab6b0"
+  switch-checked-button-color: "#35b1ff"
+  switch-checked-track-color: "#106090"
+  switch-unchecked-button-color: "#8a8680"
+  switch-unchecked-track-color: "#2b2a28"
+  slider-color: "#35b1ff"
+  slider-secondary-color: "#2b2a28"
+  slider-bar-color: "#3a3835"
+
+  # Semantische Status
+  error-color: "#ffb4b4"
+  warning-color: "#e0a836"
+  success-color: "#48c774"
+  info-color: "#689ef2"
+  rgb-state-default-color: "234, 231, 227"
+  modes:
+    dark:
+      primary-background-color: "#191817"
+      card-background-color: "#232220"
+
+VJ Studio Rood:
+  # VJ Studio — Flat Borderless Design System (Hue: 25°)
+  vj-studio-theme: "1"
+  vj-theme-hue: "25"
+  vj-card-gap: "12px"
+  vj-accent-1: "#fa7c75"
+  vj-accent-2: "#cb615c"
+  vj-accent-4: "#8c403c"
+  vj-accent-8: "#2d1917"
+
+  # Typografie
+  primary-font-family: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  paper-font-common-base_-_font-family: "var(--primary-font-family)"
+  ha-font-family-body: "var(--primary-font-family)"
+  ha-font-family-heading: "var(--primary-font-family)"
+  ha-font-family-code: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-longform: "var(--primary-font-family)"
+
+  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  primary-background-color: "#191817"
+  secondary-background-color: "#1f1e1d"
+  lovelace-background: "#191817"
+  card-background-color: "#232220"
+  ha-card-background: "#232220"
+  ha-dialog-surface-background: "#1f1e1d"
+  mdc-theme-surface: "#232220"
+  mdc-theme-background: "#191817"
+
+  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  ha-card-border-radius: "0px"
+  ha-card-border-width: "0px"
+  ha-card-border-color: "transparent"
+  ha-card-box-shadow: "none"
+  ha-dialog-border-radius: "0px"
+  ha-border-radius-sm: "0px"
+  ha-border-radius-md: "0px"
+  ha-border-radius-lg: "0px"
+  ha-border-radius-xl: "0px"
+  ha-border-radius-pill: "0px"
+  ha-border-radius-square: "0px"
+  mdc-shape-small: "0px"
+  mdc-shape-medium: "0px"
+  mdc-shape-large: "0px"
+  wa-border-radius-s: "0px"
+  wa-border-radius-m: "0px"
+  wa-border-radius-l: "0px"
+  wa-border-radius-pill: "0px"
+
+  # Ruime, losse tussenruimte (kaarten staan vrij)
+  grid-card-gap: "12px"
+  masonry-view-card-margin: "12px"
+  ha-view-sections-column-gap: "20px"
+  ha-view-sections-row-gap: "20px"
+  ha-section-grid-row-gap: "12px"
+  ha-section-grid-column-gap: "12px"
+  vertical-stack-card-gap: "12px"
+  horizontal-stack-card-gap: "12px"
+
+  # Tekstcontrast-ladder
+  primary-text-color: "#eae7e3"
+  secondary-text-color: "#8a8680"
+  disabled-text-color: "#66635f"
+  text-primary-color: "#191817"
+  mdc-theme-on-primary: "#191817"
+  mdc-theme-on-surface: "#eae7e3"
+
+  # Accentkleuren
+  primary-color: "#fa7c75"
+  accent-color: "#fa7c75"
+  light-primary-color: "#cb615c"
+  dark-primary-color: "#8c403c"
+  state-active-color: "#fa7c75"
+  state-light-active-color: "#fa7c75"
+  state-switch-on-color: "#fa7c75"
+  state-binary_sensor-active-color: "#fa7c75"
+  state-climate-heat-color: "#e86852"
+  state-climate-cool-color: "#689ef2"
+  state-unavailable-color: "#66635f"
+
+  # Sidebar & Header (vlak, zonder randen)
+  sidebar-background-color: "#191817"
+  sidebar-icon-color: "#8a8680"
+  sidebar-text-color: "#9d9891"
+  sidebar-selected-background-color: "#2d1917"
+  sidebar-selected-icon-color: "#fa7c75"
+  sidebar-selected-text-color: "#fa7c75"
+  app-header-background-color: "#191817"
+  app-header-text-color: "#eae7e3"
+  app-header-border-bottom: "1px solid #242321"
+  app-header-selection-bar-color: "#fa7c75"
+  divider-color: "transparent"
+  outline-color: "transparent"
+
+  # Controls, Sliders & Inputs
+  input-fill-color: "#2b2a28"
+  input-ink-color: "#ffffff"
+  input-label-ink-color: "#8a8680"
+  input-idle-line-color: "transparent"
+  input-hover-line-color: "transparent"
+  input-dropdown-icon-color: "#bab6b0"
+  switch-checked-button-color: "#fa7c75"
+  switch-checked-track-color: "#8c403c"
+  switch-unchecked-button-color: "#8a8680"
+  switch-unchecked-track-color: "#2b2a28"
+  slider-color: "#fa7c75"
+  slider-secondary-color: "#2b2a28"
+  slider-bar-color: "#3a3835"
+
+  # Semantische Status
+  error-color: "#ffb4b4"
+  warning-color: "#e0a836"
+  success-color: "#48c774"
+  info-color: "#689ef2"
+  rgb-state-default-color: "234, 231, 227"
+  modes:
+    dark:
+      primary-background-color: "#191817"
+      card-background-color: "#232220"
+
+VJ Studio Teal:
+  # VJ Studio — Flat Borderless Design System (Hue: 190°)
+  vj-studio-theme: "1"
+  vj-theme-hue: "190"
+  vj-card-gap: "12px"
+  vj-accent-1: "#00c5bd"
+  vj-accent-2: "#009f98"
+  vj-accent-4: "#006d68"
+  vj-accent-8: "#0a2423"
+
+  # Typografie
+  primary-font-family: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  paper-font-common-base_-_font-family: "var(--primary-font-family)"
+  ha-font-family-body: "var(--primary-font-family)"
+  ha-font-family-heading: "var(--primary-font-family)"
+  ha-font-family-code: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-longform: "var(--primary-font-family)"
+
+  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  primary-background-color: "#191817"
+  secondary-background-color: "#1f1e1d"
+  lovelace-background: "#191817"
+  card-background-color: "#232220"
+  ha-card-background: "#232220"
+  ha-dialog-surface-background: "#1f1e1d"
+  mdc-theme-surface: "#232220"
+  mdc-theme-background: "#191817"
+
+  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  ha-card-border-radius: "0px"
+  ha-card-border-width: "0px"
+  ha-card-border-color: "transparent"
+  ha-card-box-shadow: "none"
+  ha-dialog-border-radius: "0px"
+  ha-border-radius-sm: "0px"
+  ha-border-radius-md: "0px"
+  ha-border-radius-lg: "0px"
+  ha-border-radius-xl: "0px"
+  ha-border-radius-pill: "0px"
+  ha-border-radius-square: "0px"
+  mdc-shape-small: "0px"
+  mdc-shape-medium: "0px"
+  mdc-shape-large: "0px"
+  wa-border-radius-s: "0px"
+  wa-border-radius-m: "0px"
+  wa-border-radius-l: "0px"
+  wa-border-radius-pill: "0px"
+
+  # Ruime, losse tussenruimte (kaarten staan vrij)
+  grid-card-gap: "12px"
+  masonry-view-card-margin: "12px"
+  ha-view-sections-column-gap: "20px"
+  ha-view-sections-row-gap: "20px"
+  ha-section-grid-row-gap: "12px"
+  ha-section-grid-column-gap: "12px"
+  vertical-stack-card-gap: "12px"
+  horizontal-stack-card-gap: "12px"
+
+  # Tekstcontrast-ladder
+  primary-text-color: "#eae7e3"
+  secondary-text-color: "#8a8680"
+  disabled-text-color: "#66635f"
+  text-primary-color: "#191817"
+  mdc-theme-on-primary: "#191817"
+  mdc-theme-on-surface: "#eae7e3"
+
+  # Accentkleuren
+  primary-color: "#00c5bd"
+  accent-color: "#00c5bd"
+  light-primary-color: "#009f98"
+  dark-primary-color: "#006d68"
+  state-active-color: "#00c5bd"
+  state-light-active-color: "#00c5bd"
+  state-switch-on-color: "#00c5bd"
+  state-binary_sensor-active-color: "#00c5bd"
+  state-climate-heat-color: "#e86852"
+  state-climate-cool-color: "#689ef2"
+  state-unavailable-color: "#66635f"
+
+  # Sidebar & Header (vlak, zonder randen)
+  sidebar-background-color: "#191817"
+  sidebar-icon-color: "#8a8680"
+  sidebar-text-color: "#9d9891"
+  sidebar-selected-background-color: "#0a2423"
+  sidebar-selected-icon-color: "#00c5bd"
+  sidebar-selected-text-color: "#00c5bd"
+  app-header-background-color: "#191817"
+  app-header-text-color: "#eae7e3"
+  app-header-border-bottom: "1px solid #242321"
+  app-header-selection-bar-color: "#00c5bd"
+  divider-color: "transparent"
+  outline-color: "transparent"
+
+  # Controls, Sliders & Inputs
+  input-fill-color: "#2b2a28"
+  input-ink-color: "#ffffff"
+  input-label-ink-color: "#8a8680"
+  input-idle-line-color: "transparent"
+  input-hover-line-color: "transparent"
+  input-dropdown-icon-color: "#bab6b0"
+  switch-checked-button-color: "#00c5bd"
+  switch-checked-track-color: "#006d68"
+  switch-unchecked-button-color: "#8a8680"
+  switch-unchecked-track-color: "#2b2a28"
+  slider-color: "#00c5bd"
+  slider-secondary-color: "#2b2a28"
+  slider-bar-color: "#3a3835"
+
+  # Semantische Status
+  error-color: "#ffb4b4"
+  warning-color: "#e0a836"
+  success-color: "#48c774"
+  info-color: "#689ef2"
+  rgb-state-default-color: "234, 231, 227"
+  modes:
+    dark:
+      primary-background-color: "#191817"
+      card-background-color: "#232220"

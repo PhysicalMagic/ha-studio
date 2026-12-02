@@ -1,0 +1,12 @@
+{
+  "domain": "vj_studio",
+  "name": "VJ Studio Theme & Multi-Hue Engine",
+  "codeowners": ["@PhysicalMagic"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/PhysicalMagic/ha-studio",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/PhysicalMagic/ha-studio/issues",
+  "version": "1.1.0"
+}

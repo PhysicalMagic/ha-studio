@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "VJ Studio Theme & Multi-Hue Engine",
+        "description": "Automatically installs the VJ Studio theme into /config/themes/vj_studio.yaml and loads the flat no-border frontend engine on desktop and mobile."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "VJ Studio is already configured."
+    }
+  }
+}
