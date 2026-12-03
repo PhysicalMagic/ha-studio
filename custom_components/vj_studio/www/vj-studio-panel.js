@@ -1,6 +1,6 @@
 /**
  * VJ Studio — Home Assistant Sidebar Theme & Layout Editor Panel (<vj-studio-panel>)
- * Versie: 2.0.4
+ * Versie: 2.0.5
  */
 (() => {
   if (customElements.get('vj-studio-panel')) return;
@@ -89,7 +89,7 @@
               sidebarBg: '#191817', headerBg: '#191817',
               fontFamily: 'jetbrains', fontScale: 100, letterSpacing: 0,
               uppercaseHeaders: true, uppercaseTitles: false, headingWeight: 800, bodyWeight: 600,
-              sliderStyle: 'bar', sliderHeight: 18, forceAccentSliders: true, respectButtonColors: true,
+              sliderStyle: 'bar', sliderHeight: 18, forceAccentSliders: true, respectButtonColors: true, overrideButtonPadding: false,
               monochromeSettingsIcons: true, graphLineWidth: 2, graphFillOpacity: 0.14,
               baseHue: 84, accentSaturation: 100, multiSectionColors: true, sectionRules: []
             }
@@ -663,6 +663,7 @@
               ${this._rangeCard('Dashboard View Padding', 'viewPadding', 4, 56, 1, 'px', 'Buitenmarge van de hele pagina')}
               ${this._rangeCard('Instellingen Rij-Gap', 'listGap', 0, 20, 1, 'px', 'Ruimte tussen losse Instellingen-strips')}
               ${this._rangeCard('Kaart Buiten-Inset (Margin)', 'cardMargin', 0, 20, 1, 'px', 'Extra inspringing rond elke individuele kaart')}
+              ${this._toggleCard('Button-Card Padding &amp; Hoogte', 'overrideButtonPadding', 'Kaart Padding', 'Eigen Padding &amp; Hoogte', 'Behoud eigen button-card hoogte (bijv. 50px) &amp; padding; hoeken en gap blijven actief', false)}
             </div>
           </div>
           <div>
@@ -987,6 +988,9 @@
       const isLine = t.sliderStyle === 'line';
       const isMin = t.sliderStyle === 'minimal';
       const keepBtnCol = t.respectButtonColors !== false;
+      const overrideBtnPad = Boolean(t.overrideButtonPadding);
+      const btnPad = overrideBtnPad ? cPad : '12px 10px';
+      const btnMinH = overrideBtnPad ? 'auto' : '46px';
       const sidebarBg = t.sidebarBg || t.canvasBg;
       const headerBg = t.headerBg || t.canvasBg;
       const headLine = t.dividerVisible ? `1px solid ${t.headerBorderColor || '#242321'}` : 'none';
@@ -1047,11 +1051,21 @@
 
       stage.innerHTML = `
         <div style="display:grid;grid-template-columns:124px 1fr;min-height:100%;background:${t.canvasBg};font-family:${font};">
-          <div style="background:${sidebarBg};border-right:${sideLine};display:flex;flex-direction:column;">
-            <div style="background:${sidebarBg};border-bottom:${sItemGap > 0 ? sItemLine : (t.dividerVisible ? sideLine : 'none')};padding:11px 12px;font-size:10px;font-weight:${t.headingWeight};text-transform:${headTransform};color:#eae7e3;letter-spacing:0.06em;">HOME</div>
-            ${['Overview', 'Home', 'Map', 'Energy', 'Settings'].map((nav, idx) => `
-              <div style="background:${sidebarBg};border-bottom:${sItemLine};border-left:2px solid ${idx === 1 ? pal.a1 : 'transparent'};padding:9px 12px;font-size:10px;font-weight:700;text-transform:${headTransform};color:${idx === 1 ? pal.a1 : '#9d9891'};">${nav}</div>
-            `).join('')}
+          <div style="background:${sidebarBg};border-right:${sideLine};display:flex;flex-direction:column;justify-content:space-between;padding:0;margin:0;">
+            <div>
+              <div style="background:${sidebarBg};border-bottom:${sItemGap > 0 ? sItemLine : (t.dividerVisible ? sideLine : 'none')};padding:11px 12px;font-size:10px;font-weight:${t.headingWeight};text-transform:${headTransform};color:#eae7e3;letter-spacing:0.06em;">HOME</div>
+              ${['Overview', 'Home', 'Map', 'Energy'].map((nav, idx) => `
+                <div style="background:${sidebarBg};border-bottom:${sItemLine};border-left:2px solid ${idx === 1 ? pal.a1 : 'transparent'};padding:9px 12px;font-size:10px;font-weight:700;text-transform:${headTransform};color:${idx === 1 ? pal.a1 : '#9d9891'};">${nav}</div>
+              `).join('')}
+            </div>
+            <div>
+              <div style="background:${sidebarBg};border-top:${sItemLine};border-bottom:${sItemLine};padding:9px 12px;font-size:10px;font-weight:700;text-transform:${headTransform};color:#9d9891;">Settings</div>
+              <div style="background:${sidebarBg};border-bottom:${sItemLine};padding:9px 12px;font-size:10px;font-weight:700;text-transform:${headTransform};color:#9d9891;">Notifications</div>
+              <div style="background:${sidebarBg};border-bottom:${sItemLine};padding:9px 12px;display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;text-transform:${headTransform};color:#eae7e3;">
+                <span style="width:16px;height:16px;background:${pal.a1};color:#191817;display:grid;place-items:center;font-size:9px;font-weight:800;">F</span>
+                <span>Florian</span>
+              </div>
+            </div>
           </div>
           <div style="display:flex;flex-direction:column;min-width:0;">
             <div style="background:${headerBg};border-bottom:${headLine};padding:11px 16px;display:flex;gap:14px;align-items:center;">
@@ -1068,9 +1082,9 @@
               <div>
                 <div style="font-size:${10.5 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};letter-spacing:0.09em;color:${pal.a1};margin-bottom:8px;">Buttons</div>
                 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:${gap};">
-                  <div style="background:${keepBtnCol ? pal.a8 : t.cardBg};color:${keepBtnCol ? pal.a1 : '#eae7e3'};border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">25% GEEL</div>
-                  <div style="background:${keepBtnCol ? '#4a3d14' : t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">75% FEL</div>
-                  <div style="background:${t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">STANDAARD</div>
+                  <div style="background:${keepBtnCol ? pal.a8 : t.cardBg};color:${keepBtnCol ? pal.a1 : '#eae7e3'};border:${border};border-radius:${bRad};padding:${btnPad};min-height:${btnMinH};display:flex;align-items:center;justify-content:center;text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">25% GEEL</div>
+                  <div style="background:${keepBtnCol ? '#4a3d14' : t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:${btnPad};min-height:${btnMinH};display:flex;align-items:center;justify-content:center;text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">75% FEL</div>
+                  <div style="background:${t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:${btnPad};min-height:${btnMinH};display:flex;align-items:center;justify-content:center;text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">STANDAARD</div>
                 </div>
               </div>
 

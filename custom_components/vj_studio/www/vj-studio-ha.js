@@ -1,10 +1,10 @@
 /**
  * VJ Studio — Home Assistant Theme & Live Layout Engine
- * Versie: 2.0.4
+ * Versie: 2.0.5
  *
  * Ondersteunt:
  * - Volledige live instelbare tokens (losse kaart-, knop-, badge-, control- en slider-radius, gesplitste sectie-gaps, paddings, margins, borders, fonts)
- * - Home Assistant + Mushroom Cards (lovelace-mushroom) volledige Shadow DOM styling + eigen knopkleuren behouden
+ * - Home Assistant + Mushroom Cards (lovelace-mushroom) volledige Shadow DOM styling + eigen knopkleuren & knoppadding/-hoogte behouden
  * - Home Assistant Server Opslag via WebSocket (vj_studio/get_config & save_config)
  * - Meerdere presets + Mobiel/Tablet breakpoint overrides
  * - Zwevende Overlay Dock (Alt+Shift+V) + Element Inspector (Click-to-Inspect)
@@ -14,8 +14,8 @@
   window.__VJ_STUDIO_HA_LOADED__ = true;
 
   const FONT_OPTIONS = [{"id":"jetbrains","label":"JetBrains Mono","stack":"'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace","googleQuery":"JetBrains+Mono:wght@400;500;600;700;800"},{"id":"ibm","label":"IBM Plex Mono","stack":"'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace","googleQuery":"IBM+Plex+Mono:wght@400;500;600;700"},{"id":"space","label":"Space Mono","stack":"'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace","googleQuery":"Space+Mono:wght@400;700"},{"id":"jakarta","label":"Plus Jakarta Sans","stack":"'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif","googleQuery":"Plus+Jakarta+Sans:wght@400;500;600;700;800"},{"id":"dm","label":"DM Sans","stack":"'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif","googleQuery":"DM+Sans:wght@400;500;600;700;800"},{"id":"system","label":"Systeem Sans","stack":"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif","googleQuery":""}];
-  const BUILTIN_PRESETS = [{"id":"vj-flat-mono","name":"VJ Studio Flat Mono","description":"0px hoeken, geen randen, 100% JetBrains Mono & losse grijze vlakken.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"badgeRadius":0,"controlRadius":0,"sliderRadius":0,"iconRadius":0,"cardGap":12,"cardInnerGap":10,"sectionGap":28,"sectionColumnGap":28,"sectionRowGap":28,"viewPadding":28,"cardPadding":14,"cardPaddingX":14,"cardPaddingY":14,"listGap":6,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"headerBorderColor":"#242321","sidebarBorderColor":"#242321","sidebarItemGap":0,"sidebarItemBorderColor":"#191817","surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","sidebarBg":"#191817","headerBg":"#191817","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"respectButtonColors":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"studio-luwte","name":"Studio Luwte Ultra-Flat","description":"Extra ruime marges, dunne lijn-sliders en diep contrasterende grijze strips.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"badgeRadius":0,"controlRadius":0,"sliderRadius":0,"iconRadius":0,"cardGap":16,"cardInnerGap":10,"sectionGap":34,"sectionColumnGap":34,"sectionRowGap":34,"viewPadding":34,"cardPadding":14,"cardPaddingX":14,"cardPaddingY":14,"listGap":8,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"headerBorderColor":"#242321","sidebarBorderColor":"#242321","sidebarItemGap":0,"sidebarItemBorderColor":"#161514","surfaceMode":"contrast","canvasBg":"#161514","cardBg":"#21201e","cardHoverBg":"#2a2826","sidebarBg":"#161514","headerBg":"#161514","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"line","sliderHeight":14,"forceAccentSliders":true,"respectButtonColors":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"compact-tablet","name":"Compact Wandtablet","description":"Strakkere marges en hogere sliders voor snelle bediening op tablet of touch.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"badgeRadius":0,"controlRadius":0,"sliderRadius":0,"iconRadius":0,"cardGap":8,"cardInnerGap":8,"sectionGap":18,"sectionColumnGap":18,"sectionRowGap":18,"viewPadding":14,"cardPadding":10,"cardPaddingX":10,"cardPaddingY":10,"listGap":4,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"headerBorderColor":"#242321","sidebarBorderColor":"#242321","sidebarItemGap":0,"sidebarItemBorderColor":"#191817","surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","sidebarBg":"#191817","headerBg":"#191817","fontFamily":"jetbrains","fontScale":95,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":22,"forceAccentSliders":true,"respectButtonColors":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"soft-minimal","name":"Zacht Minimalistisch","description":"Subtiele afgeronde hoeken (10px), 1px hairlines en Plus Jakarta Sans.","builtIn":true,"tokens":{"borderRadius":10,"buttonRadius":8,"badgeRadius":8,"controlRadius":8,"sliderRadius":8,"iconRadius":8,"cardGap":12,"cardInnerGap":10,"sectionGap":26,"sectionColumnGap":26,"sectionRowGap":26,"viewPadding":24,"cardPadding":14,"cardPaddingX":14,"cardPaddingY":14,"listGap":6,"cardMargin":0,"borderWidth":1,"borderColor":"#2f2d2a","dividerVisible":true,"headerBorderColor":"#2f2d2a","sidebarBorderColor":"#2f2d2a","sidebarItemGap":0,"sidebarItemBorderColor":"#191817","surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","sidebarBg":"#191817","headerBg":"#191817","fontFamily":"jakarta","fontScale":100,"letterSpacing":0,"uppercaseHeaders":false,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"respectButtonColors":true,"monochromeSettingsIcons":false,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}}];
-  const DEFAULT_TOKENS = {"borderRadius":0,"buttonRadius":0,"badgeRadius":0,"controlRadius":0,"sliderRadius":0,"iconRadius":0,"cardGap":12,"cardInnerGap":10,"sectionGap":28,"sectionColumnGap":28,"sectionRowGap":28,"viewPadding":28,"cardPadding":14,"cardPaddingX":14,"cardPaddingY":14,"listGap":6,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"headerBorderColor":"#242321","sidebarBorderColor":"#242321","sidebarItemGap":0,"sidebarItemBorderColor":"#191817","surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","sidebarBg":"#191817","headerBg":"#191817","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"respectButtonColors":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]};
+  const BUILTIN_PRESETS = [{"id":"vj-flat-mono","name":"VJ Studio Flat Mono","description":"0px hoeken, geen randen, 100% JetBrains Mono & losse grijze vlakken.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"badgeRadius":0,"controlRadius":0,"sliderRadius":0,"iconRadius":0,"cardGap":12,"cardInnerGap":10,"sectionGap":28,"sectionColumnGap":28,"sectionRowGap":28,"viewPadding":28,"cardPadding":14,"cardPaddingX":14,"cardPaddingY":14,"listGap":6,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"headerBorderColor":"#242321","sidebarBorderColor":"#242321","sidebarItemGap":0,"sidebarItemBorderColor":"#191817","surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","sidebarBg":"#191817","headerBg":"#191817","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"respectButtonColors":true,"overrideButtonPadding":false,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"studio-luwte","name":"Studio Luwte Ultra-Flat","description":"Extra ruime marges, dunne lijn-sliders en diep contrasterende grijze strips.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"badgeRadius":0,"controlRadius":0,"sliderRadius":0,"iconRadius":0,"cardGap":16,"cardInnerGap":10,"sectionGap":34,"sectionColumnGap":34,"sectionRowGap":34,"viewPadding":34,"cardPadding":14,"cardPaddingX":14,"cardPaddingY":14,"listGap":8,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"headerBorderColor":"#242321","sidebarBorderColor":"#242321","sidebarItemGap":0,"sidebarItemBorderColor":"#161514","surfaceMode":"contrast","canvasBg":"#161514","cardBg":"#21201e","cardHoverBg":"#2a2826","sidebarBg":"#161514","headerBg":"#161514","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"line","sliderHeight":14,"forceAccentSliders":true,"respectButtonColors":true,"overrideButtonPadding":false,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"compact-tablet","name":"Compact Wandtablet","description":"Strakkere marges en hogere sliders voor snelle bediening op tablet of touch.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"badgeRadius":0,"controlRadius":0,"sliderRadius":0,"iconRadius":0,"cardGap":8,"cardInnerGap":8,"sectionGap":18,"sectionColumnGap":18,"sectionRowGap":18,"viewPadding":14,"cardPadding":10,"cardPaddingX":10,"cardPaddingY":10,"listGap":4,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"headerBorderColor":"#242321","sidebarBorderColor":"#242321","sidebarItemGap":0,"sidebarItemBorderColor":"#191817","surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","sidebarBg":"#191817","headerBg":"#191817","fontFamily":"jetbrains","fontScale":95,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":22,"forceAccentSliders":true,"respectButtonColors":true,"overrideButtonPadding":false,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"soft-minimal","name":"Zacht Minimalistisch","description":"Subtiele afgeronde hoeken (10px), 1px hairlines en Plus Jakarta Sans.","builtIn":true,"tokens":{"borderRadius":10,"buttonRadius":8,"badgeRadius":8,"controlRadius":8,"sliderRadius":8,"iconRadius":8,"cardGap":12,"cardInnerGap":10,"sectionGap":26,"sectionColumnGap":26,"sectionRowGap":26,"viewPadding":24,"cardPadding":14,"cardPaddingX":14,"cardPaddingY":14,"listGap":6,"cardMargin":0,"borderWidth":1,"borderColor":"#2f2d2a","dividerVisible":true,"headerBorderColor":"#2f2d2a","sidebarBorderColor":"#2f2d2a","sidebarItemGap":0,"sidebarItemBorderColor":"#191817","surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","sidebarBg":"#191817","headerBg":"#191817","fontFamily":"jakarta","fontScale":100,"letterSpacing":0,"uppercaseHeaders":false,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"respectButtonColors":true,"overrideButtonPadding":false,"monochromeSettingsIcons":false,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}}];
+  const DEFAULT_TOKENS = {"borderRadius":0,"buttonRadius":0,"badgeRadius":0,"controlRadius":0,"sliderRadius":0,"iconRadius":0,"cardGap":12,"cardInnerGap":10,"sectionGap":28,"sectionColumnGap":28,"sectionRowGap":28,"viewPadding":28,"cardPadding":14,"cardPaddingX":14,"cardPaddingY":14,"listGap":6,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"headerBorderColor":"#242321","sidebarBorderColor":"#242321","sidebarItemGap":0,"sidebarItemBorderColor":"#191817","surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","sidebarBg":"#191817","headerBg":"#191817","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"respectButtonColors":true,"overrideButtonPadding":false,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]};
   const DEFAULT_STUDIO_CONFIG = {
   "activePresetId": "vj-flat-mono",
   "presets": [
@@ -66,6 +66,7 @@
         "sliderHeight": 18,
         "forceAccentSliders": true,
         "respectButtonColors": true,
+        "overrideButtonPadding": false,
         "monochromeSettingsIcons": true,
         "graphLineWidth": 2,
         "graphFillOpacity": 0.14,
@@ -183,6 +184,7 @@
         "sliderHeight": 14,
         "forceAccentSliders": true,
         "respectButtonColors": true,
+        "overrideButtonPadding": false,
         "monochromeSettingsIcons": true,
         "graphLineWidth": 2,
         "graphFillOpacity": 0.14,
@@ -300,6 +302,7 @@
         "sliderHeight": 22,
         "forceAccentSliders": true,
         "respectButtonColors": true,
+        "overrideButtonPadding": false,
         "monochromeSettingsIcons": true,
         "graphLineWidth": 2,
         "graphFillOpacity": 0.14,
@@ -417,6 +420,7 @@
         "sliderHeight": 18,
         "forceAccentSliders": true,
         "respectButtonColors": true,
+        "overrideButtonPadding": false,
         "monochromeSettingsIcons": false,
         "graphLineWidth": 2,
         "graphFillOpacity": 0.14,
@@ -514,6 +518,9 @@
     }
     if (tokens && tokens.respectButtonColors === undefined) {
       t.respectButtonColors = true;
+    }
+    if (tokens && tokens.overrideButtonPadding === undefined) {
+      t.overrideButtonPadding = false;
     }
     if (tokens && tokens.sectionColumnGap === undefined && tokens.sectionGap !== undefined) {
       t.sectionColumnGap = Number(tokens.sectionGap);
@@ -951,6 +958,7 @@
     const slCursorRad = Math.min(slRadNum, 2) + 'px';
     const iconRadius = Number(t.iconRadius ?? t.borderRadius) + 'px';
     const respectBtnColors = t.respectButtonColors !== false;
+    const overrideBtnPad = Boolean(t.overrideButtonPadding);
     const borderRule = Number(t.borderWidth) > 0
       ? Number(t.borderWidth) + 'px solid ' + t.borderColor
       : 'none';
@@ -1026,12 +1034,26 @@
           background-color: ${sidebarBg} !important;
           border-bottom: ${sideItemGap > 0 ? sideItemLine : (t.dividerVisible ? sidebarDividerLine : 'none')} !important;
           margin: 0 !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
         }
-        ha-md-list {
+        ha-md-list, md-list, paper-listbox, mwc-list, ha-list, .configuration {
           background-color: ${sidebarBg} !important;
           padding: ${sideItemGap > 0 ? '0' : '8px 0'} !important;
+          margin: 0 !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
         }
-        ha-md-list-item, a[role="option"] {
+        ha-md-list > *:not(.divider):not(.spacer),
+        md-list > *:not(.divider):not(.spacer),
+        paper-listbox > *:not(.divider):not(.spacer),
+        mwc-list > *:not(.divider):not(.spacer),
+        ha-list > *:not(.divider):not(.spacer),
+        .configuration > *:not(.divider):not(.spacer),
+        a[role="option"] {
+          display: block !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
           background-color: ${sidebarBg} !important;
           background: ${sidebarBg} !important;
           border: none !important;
@@ -1042,14 +1064,37 @@
           min-height: 36px !important;
           border-left: 2px solid transparent !important;
           --md-list-item-container-color: ${sidebarBg} !important;
+          --md-list-item-container-shape: ${sideItemGap > 0 ? '0px' : btnRadius} !important;
           --md-list-item-leading-space: 14px !important;
           --md-list-item-trailing-space: 12px !important;
         }
-        ha-md-list-item:hover, a[role="option"]:hover {
+        paper-icon-item, mwc-list-item, ha-list-item, ha-icon-item {
+          width: 100% !important;
+          box-sizing: border-box !important;
+          background-color: ${sidebarBg} !important;
+          margin: 0 !important;
+          min-height: 36px !important;
+          padding-inline: 14px 12px !important;
+          border-radius: 0 !important;
+        }
+        a > paper-icon-item, a > ha-md-list-item, a > mwc-list-item, a > ha-list-item,
+        .notifications > *, .profile > *, .menu > * {
+          border-bottom: none !important;
+          margin: 0 !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
+          border-radius: 0 !important;
+        }
+        ha-md-list > *:not(.divider):not(.spacer):hover,
+        paper-listbox > *:not(.divider):not(.spacer):hover,
+        .configuration > *:not(.divider):not(.spacer):hover,
+        a[role="option"]:hover,
+        paper-icon-item:hover {
           background-color: ${hoverBg} !important;
           --md-list-item-container-color: ${hoverBg} !important;
         }
         ha-md-list-item::before, ha-md-list-item::after,
+        paper-icon-item::before, paper-icon-item::after,
         a::before, a::after,
         .selected::before, .iron-selected::before,
         md-ripple, md-focus-ring {
@@ -1057,14 +1102,16 @@
           background: transparent !important;
           display: none !important;
         }
-        ha-md-list-item .item-text, a[role="option"] span, .item-text {
+        ha-md-list-item .item-text, paper-icon-item .item-text, a .item-text, a[role="option"] span, .item-text {
           font-family: ${font} !important;
           font-size: ${pxScaled(11, scale)} !important;
           font-weight: ${Math.max(600, headWeight - 100)} !important;
           letter-spacing: ${letterSp} !important;
           text-transform: ${headTransform} !important;
         }
-        ha-md-list-item.selected, a.iron-selected, .iron-selected {
+        ha-md-list-item.selected, ha-md-list-item[selected],
+        md-list-item.selected, paper-icon-item.iron-selected,
+        a.selected, a.iron-selected, .selected, .iron-selected, [aria-current="page"] {
           background-color: ${sidebarBg} !important;
           background: ${sidebarBg} !important;
           color: var(--vj-accent-1, #c8a21a) !important;
@@ -1075,14 +1122,51 @@
         .divider {
           display: ${sideItemGap > 0 ? 'block' : 'none'} !important;
           height: ${sideItemGap}px !important;
+          width: 100% !important;
           background-color: ${sideItemBorderCol} !important;
           border: none !important;
           margin: 0 !important;
+          padding: 0 !important;
         }
-        .notifications, .notifications a, .profile {
+        .divider::before, .divider::after {
+          display: none !important;
+        }
+        .spacer + .configuration, .spacer + ha-md-list, .spacer + paper-listbox {
+          border-top: ${sideItemLine} !important;
+        }
+        .notifications {
+          display: block !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          border-radius: 0 !important;
           background: ${sidebarBg} !important;
           background-color: ${sidebarBg} !important;
           border-bottom: ${sideItemLine} !important;
+        }
+        .notifications a {
+          display: block !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
+          margin: 0 !important;
+          background: ${sidebarBg} !important;
+          background-color: ${sidebarBg} !important;
+        }
+        .profile {
+          display: flex !important;
+          align-items: center !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
+          margin: 0 !important;
+          border-radius: 0 !important;
+          background: ${sidebarBg} !important;
+          background-color: ${sidebarBg} !important;
+          border-bottom: ${sideItemLine} !important;
+        }
+        .profile:has(ha-md-list-item), .profile:has(paper-icon-item) {
+          display: block !important;
+          padding: 0 !important;
         }
         .notification-badge, .badge, span.badge {
           background: #262523 !important;
@@ -1240,15 +1324,18 @@
     }
 
     if (tagName === 'HUI-CARD') {
-      const hasBtn = host && host.querySelector && Boolean(host.querySelector('hui-button-card, button-card'));
+      const directBtn = host && host.querySelector && Boolean(host.querySelector('hui-button-card, button-card'));
+      const firstChildSr = host && host.firstElementChild && host.firstElementChild.shadowRoot;
+      const stackHasBtn = Boolean(firstChildSr && firstChildSr.querySelector && firstChildSr.querySelector('hui-button-card, button-card'));
+      const hasBtn = directBtn || stackHasBtn;
       const hasBadge = host && host.querySelector && Boolean(host.querySelector('mushroom-chips-card, hui-entity-badge, hui-badge, ha-badge'));
       const cardRad = hasBadge ? badgeRadius : (hasBtn ? btnRadius : radius);
+      const keepBtnDims = hasBtn && !overrideBtnPad;
       css += `
         :host {
           display: block !important;
           box-sizing: border-box !important;
-          height: auto !important;
-          min-height: 100% !important;
+          ${keepBtnDims ? 'height: auto; min-height: 0;' : 'height: auto !important; min-height: 100% !important;'}
           border: none !important;
           outline: none !important;
           padding: ${cardMargin} !important;
@@ -1321,7 +1408,7 @@
             border: ${borderRule} !important;
             outline: none !important;
             border-radius: ${btnRadius} !important;
-            padding: ${cardPad} !important;
+            ${overrideBtnPad ? 'padding: ' + cardPad + ' !important;' : ''}
             overflow: hidden !important;
             box-shadow: none !important;
             color: #eae7e3;
@@ -1396,9 +1483,7 @@
           border: ${borderRule} !important;
           outline: none !important;
           border-radius: ${btnRadius} !important;
-          padding: ${cardPad} !important;
-          height: auto !important;
-          min-height: 100% !important;
+          ${overrideBtnPad ? 'padding: ' + cardPad + ' !important; height: auto !important; min-height: 100% !important;' : ''}
           overflow: hidden !important;
           box-shadow: none !important;
           transition: background-color 90ms linear, filter 90ms linear;
@@ -1439,9 +1524,7 @@
           ${respectBtnColors ? 'background-color: var(--ha-card-background, ' + cardBg + ');' : 'background-color: ' + cardBg + ' !important;'}
           border: ${borderRule} !important;
           border-radius: ${btnRadius} !important;
-          padding: ${cardPad} !important;
-          height: auto !important;
-          min-height: 100% !important;
+          ${overrideBtnPad ? 'padding: ' + cardPad + ' !important; height: auto !important; min-height: 100% !important;' : ''}
           outline: none !important;
           overflow: hidden !important;
           color: #eae7e3;
@@ -2012,7 +2095,25 @@
     if (tagName === 'HA-MD-LIST' || tagName === 'MD-LIST') {
       const parentRootHost = host && host.getRootNode && host.getRootNode().host;
       const insideSidebar = parentRootHost && parentRootHost.tagName === 'HA-SIDEBAR';
-      if (!insideSidebar) {
+      if (insideSidebar) {
+        css += `
+          :host {
+            display: block !important;
+            gap: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+            background-color: ${sidebarBg} !important;
+          }
+          .list, ul {
+            display: block !important;
+            gap: 0 !important;
+            padding: ${sideItemGap > 0 ? '0' : '4px 0'} !important;
+            margin: 0 !important;
+            background-color: ${sidebarBg} !important;
+          }
+        `;
+      } else {
         css += `
           :host {
             display: block !important;
@@ -2028,20 +2129,33 @@
       }
     }
 
-    if (tagName === 'HA-MD-LIST-ITEM' || tagName === 'HA-CLICKABLE-LIST-ITEM') {
+    if (tagName === 'HA-MD-LIST-ITEM' || tagName === 'HA-CLICKABLE-LIST-ITEM' || tagName === 'PAPER-ICON-ITEM') {
       const parentRootHost = host && host.getRootNode && host.getRootNode().host;
       const insideSidebar = parentRootHost && parentRootHost.tagName === 'HA-SIDEBAR';
       if (insideSidebar) {
         css += `
           :host {
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
             --md-list-item-container-color: ${sidebarBg} !important;
+            --md-list-item-container-shape: 0px !important;
             --md-list-item-hover-state-layer-opacity: 0 !important;
             --md-list-item-pressed-state-layer-opacity: 0 !important;
+            --md-list-item-leading-space: 14px !important;
+            --md-list-item-trailing-space: 12px !important;
             background-color: ${sidebarBg} !important;
           }
-          .list-item, md-item, a {
+          .list-item, md-item, a, li, .content-wrapper {
             background-color: ${sidebarBg} !important;
-            padding-inline: 14px !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding-inline: 14px 12px !important;
           }
           :host(:hover) .list-item, :host(:hover) md-item {
             background-color: ${hoverBg} !important;
@@ -2802,7 +2916,7 @@
   });
 
   window.VJStudioHA = {
-    version: '2.0.4',
+    version: '2.0.5',
     fontOptions: FONT_OPTIONS,
     builtInPresets: BUILTIN_PRESETS,
     defaultTokens: DEFAULT_TOKENS,

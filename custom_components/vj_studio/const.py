@@ -1,7 +1,7 @@
 """Constants for the VJ Studio Home Assistant integration."""
 
 DOMAIN = "vj_studio"
-VERSION = "2.0.4"
+VERSION = "2.0.5"
 STATIC_URL_PATH = "/vj_studio_static"
 THEME_FILENAME = "vj_studio.yaml"
 JS_FILENAME = "vj-studio-ha.js"
