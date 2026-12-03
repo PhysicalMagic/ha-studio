@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "VJ Studio Theme & Multi-Hue Engine",
-        "description": "Installeert automatisch het VJ Studio thema in /config/themes/vj_studio.yaml en laadt de vlakke no-border frontend engine op desktop en mobiel."
+        "description": "Installeert automatisch het VJ Studio thema, registreert het VJ Studio sidebar-paneel (alleen voor beheerders) en laadt de aanpasbare frontend-engine op desktop en mobiel."
       }
     },
     "abort": {

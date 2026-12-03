@@ -1,157 +1,11 @@
 # ============================================================================
-# VJ Studio — Home Assistant Theme (Flat Borderless & Spacious Grey Planes)
+# VJ Studio — Home Assistant Theme (v2.0.0)
 # Plaats dit bestand in: /config/themes/vj_studio.yaml
-# Activeer in /config/configuration.yaml:
-#   frontend:
-#     themes: !include_dir_merge_named themes
-#     extra_module_url:
-#       - /local/vj-studio-ha.js
+# De VJ Studio Sidebar Editor past alle tokens live aan in de browser & backend.
 # ============================================================================
 
 VJ Studio:
-  # VJ Studio — Flat Borderless Design System (Hue: 47°)
-  vj-studio-theme: "1"
-  vj-theme-hue: "47"
-  vj-card-gap: "12px"
-  vj-accent-1: "#f5854a"
-  vj-accent-2: "#c66937"
-  vj-accent-4: "#894520"
-  vj-accent-8: "#2c1a12"
-
-  # Typografie — 100% JetBrains Mono met dikte/grootte-hiërarchie
-  primary-font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  ha-font-family-body: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  ha-font-family-heading: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  ha-font-family-sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  ha-font-family-code: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  ha-font-family-longform: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  mdc-typography-font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  paper-font-common-base_-_font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  paper-font-body1_-_font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  paper-font-subhead_-_font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  paper-font-title_-_font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  paper-font-headline_-_font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  wa-font-sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-  wa-font-mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-
-  # Kalme Grijze Vlakken (No-Border Surface Ladder)
-  primary-background-color: "#191817"
-  secondary-background-color: "#1f1e1d"
-  lovelace-background: "#191817"
-  card-background-color: "#232220"
-  ha-card-background: "#232220"
-  ha-dialog-surface-background: "#1f1e1d"
-  mdc-theme-surface: "#232220"
-  mdc-theme-background: "#191817"
-
-  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
-  ha-card-border-radius: "0px"
-  ha-card-border-width: "0px"
-  ha-card-border-color: "transparent"
-  ha-card-box-shadow: "none"
-  ha-dialog-border-radius: "0px"
-  ha-border-radius-sm: "0px"
-  ha-border-radius-md: "0px"
-  ha-border-radius-lg: "0px"
-  ha-border-radius-xl: "0px"
-  ha-border-radius-pill: "0px"
-  ha-border-radius-square: "0px"
-  mdc-shape-small: "0px"
-  mdc-shape-medium: "0px"
-  mdc-shape-large: "0px"
-  wa-border-radius-s: "0px"
-  wa-border-radius-m: "0px"
-  wa-border-radius-l: "0px"
-  wa-border-radius-pill: "0px"
-
-  # Ruime, losse tussenruimte (kaarten staan vrij)
-  grid-card-gap: "12px"
-  masonry-view-card-margin: "12px"
-  ha-view-sections-column-gap: "24px"
-  ha-view-sections-row-gap: "24px"
-  ha-section-grid-row-gap: "12px"
-  ha-section-grid-column-gap: "12px"
-  vertical-stack-card-gap: "12px"
-  horizontal-stack-card-gap: "12px"
-  row-gap: "12px"
-  column-gap: "12px"
-
-  # Tekstcontrast-ladder (let op: text-primary-color moet licht zijn op donkere kaarten!)
-  primary-text-color: "#eae7e3"
-  secondary-text-color: "#8a8680"
-  disabled-text-color: "#5e5b56"
-  text-primary-color: "#eae7e3"
-  mdc-theme-on-primary: "#191817"
-  mdc-theme-on-secondary: "#191817"
-  mdc-theme-on-surface: "#eae7e3"
-
-  # Accentkleuren (inkl. Material Web 3 & WebAwesome)
-  primary-color: "#f5854a"
-  accent-color: "#f5854a"
-  light-primary-color: "#c66937"
-  dark-primary-color: "#894520"
-  mdc-theme-primary: "#f5854a"
-  mdc-theme-secondary: "#f5854a"
-  md-sys-color-primary: "#f5854a"
-  md-sys-color-on-primary: "#191817"
-  md-sys-color-primary-container: "#2c1a12"
-  md-sys-color-on-primary-container: "#f5854a"
-  wa-color-brand-fill-loud: "#f5854a"
-  wa-color-brand-on-loud: "#191817"
-  state-active-color: "#f5854a"
-  state-light-active-color: "#f5854a"
-  state-switch-on-color: "#f5854a"
-  state-fan-active-color: "#f5854a"
-  state-binary_sensor-active-color: "#f5854a"
-  state-climate-heat-color: "#e86852"
-  state-climate-cool-color: "#689ef2"
-  state-unavailable-color: "#5e5b56"
-  paper-item-icon-color: "#8a8680"
-  paper-item-icon-active-color: "#f5854a"
-
-  # Sidebar & Header (vlak, zonder randen)
-  sidebar-background-color: "#191817"
-  sidebar-icon-color: "#8a8680"
-  sidebar-text-color: "#9d9891"
-  sidebar-selected-background-color: "transparent"
-  ha-sidebar-selected-background-color: "transparent"
-  sidebar-selected-icon-color: "#f5854a"
-  sidebar-selected-text-color: "#f5854a"
-  app-header-background-color: "#191817"
-  app-header-text-color: "#eae7e3"
-  app-header-border-bottom: "1px solid #242321"
-  app-header-selection-bar-color: "#f5854a"
-  divider-color: "rgba(255, 255, 255, 0.04)"
-  outline-color: "transparent"
-
-  # Controls, Sliders & Inputs
-  input-fill-color: "#2b2a28"
-  input-ink-color: "#ffffff"
-  input-label-ink-color: "#8a8680"
-  input-idle-line-color: "transparent"
-  input-hover-line-color: "transparent"
-  input-dropdown-icon-color: "#bab6b0"
-  switch-checked-button-color: "#f5854a"
-  switch-checked-track-color: "#894520"
-  switch-unchecked-button-color: "#8a8680"
-  switch-unchecked-track-color: "#2b2a28"
-  slider-color: "#f5854a"
-  slider-secondary-color: "#2b2a28"
-  slider-bar-color: "#3a3835"
-
-  # Semantische Status
-  error-color: "#f08a82"
-  warning-color: "#e0a836"
-  success-color: "#48c774"
-  info-color: "#689ef2"
-  rgb-state-default-color: "234, 231, 227"
-  modes:
-    dark:
-      primary-background-color: "#191817"
-      card-background-color: "#232220"
-
-VJ Studio Gold:
-  # VJ Studio — Flat Borderless Design System (Hue: 84°)
+  # VJ Studio — Design System (Hue: 84°)
   vj-studio-theme: "1"
   vj-theme-hue: "84"
   vj-card-gap: "12px"
@@ -160,7 +14,7 @@ VJ Studio Gold:
   vj-accent-4: "#765400"
   vj-accent-8: "#261e0d"
 
-  # Typografie — 100% JetBrains Mono met dikte/grootte-hiërarchie
+  # Typografie
   primary-font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-body: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-heading: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -176,7 +30,7 @@ VJ Studio Gold:
   wa-font-sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   wa-font-mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 
-  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  # Oppervlakken
   primary-background-color: "#191817"
   secondary-background-color: "#1f1e1d"
   lovelace-background: "#191817"
@@ -186,7 +40,7 @@ VJ Studio Gold:
   mdc-theme-surface: "#232220"
   mdc-theme-background: "#191817"
 
-  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  # Geometrie & Borders
   ha-card-border-radius: "0px"
   ha-card-border-width: "0px"
   ha-card-border-color: "transparent"
@@ -206,11 +60,11 @@ VJ Studio Gold:
   wa-border-radius-l: "0px"
   wa-border-radius-pill: "0px"
 
-  # Ruime, losse tussenruimte (kaarten staan vrij)
+  # Ruime tussenruimte
   grid-card-gap: "12px"
   masonry-view-card-margin: "12px"
-  ha-view-sections-column-gap: "24px"
-  ha-view-sections-row-gap: "24px"
+  ha-view-sections-column-gap: "28px"
+  ha-view-sections-row-gap: "28px"
   ha-section-grid-row-gap: "12px"
   ha-section-grid-column-gap: "12px"
   vertical-stack-card-gap: "12px"
@@ -218,7 +72,7 @@ VJ Studio Gold:
   row-gap: "12px"
   column-gap: "12px"
 
-  # Tekstcontrast-ladder (let op: text-primary-color moet licht zijn op donkere kaarten!)
+  # Tekstcontrast
   primary-text-color: "#eae7e3"
   secondary-text-color: "#8a8680"
   disabled-text-color: "#5e5b56"
@@ -227,7 +81,7 @@ VJ Studio Gold:
   mdc-theme-on-secondary: "#191817"
   mdc-theme-on-surface: "#eae7e3"
 
-  # Accentkleuren (inkl. Material Web 3 & WebAwesome)
+  # Accentkleuren
   primary-color: "#d59d00"
   accent-color: "#d59d00"
   light-primary-color: "#ac7d00"
@@ -251,7 +105,7 @@ VJ Studio Gold:
   paper-item-icon-color: "#8a8680"
   paper-item-icon-active-color: "#d59d00"
 
-  # Sidebar & Header (vlak, zonder randen)
+  # Sidebar & Header
   sidebar-background-color: "#191817"
   sidebar-icon-color: "#8a8680"
   sidebar-text-color: "#9d9891"
@@ -261,7 +115,149 @@ VJ Studio Gold:
   sidebar-selected-text-color: "#d59d00"
   app-header-background-color: "#191817"
   app-header-text-color: "#eae7e3"
-  app-header-border-bottom: "1px solid #242321"
+  app-header-border-bottom: "none"
+  app-header-selection-bar-color: "#d59d00"
+  divider-color: "rgba(255, 255, 255, 0.04)"
+  outline-color: "transparent"
+
+  # Controls, Sliders & Inputs
+  input-fill-color: "#2b2a28"
+  input-ink-color: "#ffffff"
+  input-label-ink-color: "#8a8680"
+  input-idle-line-color: "transparent"
+  input-hover-line-color: "transparent"
+  input-dropdown-icon-color: "#bab6b0"
+  switch-checked-button-color: "#d59d00"
+  switch-checked-track-color: "#765400"
+  switch-unchecked-button-color: "#8a8680"
+  switch-unchecked-track-color: "#2b2a28"
+  slider-color: "#d59d00"
+  slider-secondary-color: "#2b2a28"
+  slider-bar-color: "#3a3835"
+
+  # Semantische Status
+  error-color: "#f08a82"
+  warning-color: "#e0a836"
+  success-color: "#48c774"
+  info-color: "#689ef2"
+  rgb-state-default-color: "234, 231, 227"
+  modes:
+    dark:
+      primary-background-color: "#191817"
+      card-background-color: "#232220"
+
+VJ Studio Gold:
+  # VJ Studio — Design System (Hue: 84°)
+  vj-studio-theme: "1"
+  vj-theme-hue: "84"
+  vj-card-gap: "12px"
+  vj-accent-1: "#d59d00"
+  vj-accent-2: "#ac7d00"
+  vj-accent-4: "#765400"
+  vj-accent-8: "#261e0d"
+
+  # Typografie
+  primary-font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-body: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-heading: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-code: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  ha-font-family-longform: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  mdc-typography-font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  paper-font-common-base_-_font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  paper-font-body1_-_font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  paper-font-subhead_-_font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  paper-font-title_-_font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  paper-font-headline_-_font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  wa-font-sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  wa-font-mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+
+  # Oppervlakken
+  primary-background-color: "#191817"
+  secondary-background-color: "#1f1e1d"
+  lovelace-background: "#191817"
+  card-background-color: "#232220"
+  ha-card-background: "#232220"
+  ha-dialog-surface-background: "#1f1e1d"
+  mdc-theme-surface: "#232220"
+  mdc-theme-background: "#191817"
+
+  # Geometrie & Borders
+  ha-card-border-radius: "0px"
+  ha-card-border-width: "0px"
+  ha-card-border-color: "transparent"
+  ha-card-box-shadow: "none"
+  ha-dialog-border-radius: "0px"
+  ha-border-radius-sm: "0px"
+  ha-border-radius-md: "0px"
+  ha-border-radius-lg: "0px"
+  ha-border-radius-xl: "0px"
+  ha-border-radius-pill: "0px"
+  ha-border-radius-square: "0px"
+  mdc-shape-small: "0px"
+  mdc-shape-medium: "0px"
+  mdc-shape-large: "0px"
+  wa-border-radius-s: "0px"
+  wa-border-radius-m: "0px"
+  wa-border-radius-l: "0px"
+  wa-border-radius-pill: "0px"
+
+  # Ruime tussenruimte
+  grid-card-gap: "12px"
+  masonry-view-card-margin: "12px"
+  ha-view-sections-column-gap: "28px"
+  ha-view-sections-row-gap: "28px"
+  ha-section-grid-row-gap: "12px"
+  ha-section-grid-column-gap: "12px"
+  vertical-stack-card-gap: "12px"
+  horizontal-stack-card-gap: "12px"
+  row-gap: "12px"
+  column-gap: "12px"
+
+  # Tekstcontrast
+  primary-text-color: "#eae7e3"
+  secondary-text-color: "#8a8680"
+  disabled-text-color: "#5e5b56"
+  text-primary-color: "#eae7e3"
+  mdc-theme-on-primary: "#191817"
+  mdc-theme-on-secondary: "#191817"
+  mdc-theme-on-surface: "#eae7e3"
+
+  # Accentkleuren
+  primary-color: "#d59d00"
+  accent-color: "#d59d00"
+  light-primary-color: "#ac7d00"
+  dark-primary-color: "#765400"
+  mdc-theme-primary: "#d59d00"
+  mdc-theme-secondary: "#d59d00"
+  md-sys-color-primary: "#d59d00"
+  md-sys-color-on-primary: "#191817"
+  md-sys-color-primary-container: "#261e0d"
+  md-sys-color-on-primary-container: "#d59d00"
+  wa-color-brand-fill-loud: "#d59d00"
+  wa-color-brand-on-loud: "#191817"
+  state-active-color: "#d59d00"
+  state-light-active-color: "#d59d00"
+  state-switch-on-color: "#d59d00"
+  state-fan-active-color: "#d59d00"
+  state-binary_sensor-active-color: "#d59d00"
+  state-climate-heat-color: "#e86852"
+  state-climate-cool-color: "#689ef2"
+  state-unavailable-color: "#5e5b56"
+  paper-item-icon-color: "#8a8680"
+  paper-item-icon-active-color: "#d59d00"
+
+  # Sidebar & Header
+  sidebar-background-color: "#191817"
+  sidebar-icon-color: "#8a8680"
+  sidebar-text-color: "#9d9891"
+  sidebar-selected-background-color: "transparent"
+  ha-sidebar-selected-background-color: "transparent"
+  sidebar-selected-icon-color: "#d59d00"
+  sidebar-selected-text-color: "#d59d00"
+  app-header-background-color: "#191817"
+  app-header-text-color: "#eae7e3"
+  app-header-border-bottom: "none"
   app-header-selection-bar-color: "#d59d00"
   divider-color: "rgba(255, 255, 255, 0.04)"
   outline-color: "transparent"
@@ -293,7 +289,7 @@ VJ Studio Gold:
       card-background-color: "#232220"
 
 VJ Studio Amber:
-  # VJ Studio — Flat Borderless Design System (Hue: 42°)
+  # VJ Studio — Design System (Hue: 42°)
   vj-studio-theme: "1"
   vj-theme-hue: "42"
   vj-card-gap: "12px"
@@ -302,7 +298,7 @@ VJ Studio Amber:
   vj-accent-4: "#8a4427"
   vj-accent-8: "#2c1a13"
 
-  # Typografie — 100% JetBrains Mono met dikte/grootte-hiërarchie
+  # Typografie
   primary-font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-body: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-heading: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -318,7 +314,7 @@ VJ Studio Amber:
   wa-font-sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   wa-font-mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 
-  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  # Oppervlakken
   primary-background-color: "#191817"
   secondary-background-color: "#1f1e1d"
   lovelace-background: "#191817"
@@ -328,7 +324,7 @@ VJ Studio Amber:
   mdc-theme-surface: "#232220"
   mdc-theme-background: "#191817"
 
-  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  # Geometrie & Borders
   ha-card-border-radius: "0px"
   ha-card-border-width: "0px"
   ha-card-border-color: "transparent"
@@ -348,11 +344,11 @@ VJ Studio Amber:
   wa-border-radius-l: "0px"
   wa-border-radius-pill: "0px"
 
-  # Ruime, losse tussenruimte (kaarten staan vrij)
+  # Ruime tussenruimte
   grid-card-gap: "12px"
   masonry-view-card-margin: "12px"
-  ha-view-sections-column-gap: "24px"
-  ha-view-sections-row-gap: "24px"
+  ha-view-sections-column-gap: "28px"
+  ha-view-sections-row-gap: "28px"
   ha-section-grid-row-gap: "12px"
   ha-section-grid-column-gap: "12px"
   vertical-stack-card-gap: "12px"
@@ -360,7 +356,7 @@ VJ Studio Amber:
   row-gap: "12px"
   column-gap: "12px"
 
-  # Tekstcontrast-ladder (let op: text-primary-color moet licht zijn op donkere kaarten!)
+  # Tekstcontrast
   primary-text-color: "#eae7e3"
   secondary-text-color: "#8a8680"
   disabled-text-color: "#5e5b56"
@@ -369,7 +365,7 @@ VJ Studio Amber:
   mdc-theme-on-secondary: "#191817"
   mdc-theme-on-surface: "#eae7e3"
 
-  # Accentkleuren (inkl. Material Web 3 & WebAwesome)
+  # Accentkleuren
   primary-color: "#f78354"
   accent-color: "#f78354"
   light-primary-color: "#c8673f"
@@ -393,7 +389,7 @@ VJ Studio Amber:
   paper-item-icon-color: "#8a8680"
   paper-item-icon-active-color: "#f78354"
 
-  # Sidebar & Header (vlak, zonder randen)
+  # Sidebar & Header
   sidebar-background-color: "#191817"
   sidebar-icon-color: "#8a8680"
   sidebar-text-color: "#9d9891"
@@ -403,7 +399,7 @@ VJ Studio Amber:
   sidebar-selected-text-color: "#f78354"
   app-header-background-color: "#191817"
   app-header-text-color: "#eae7e3"
-  app-header-border-bottom: "1px solid #242321"
+  app-header-border-bottom: "none"
   app-header-selection-bar-color: "#f78354"
   divider-color: "rgba(255, 255, 255, 0.04)"
   outline-color: "transparent"
@@ -435,7 +431,7 @@ VJ Studio Amber:
       card-background-color: "#232220"
 
 VJ Studio Groen:
-  # VJ Studio — Flat Borderless Design System (Hue: 148°)
+  # VJ Studio — Design System (Hue: 148°)
   vj-studio-theme: "1"
   vj-theme-hue: "148"
   vj-card-gap: "12px"
@@ -444,7 +440,7 @@ VJ Studio Groen:
   vj-accent-4: "#296a37"
   vj-accent-8: "#142317"
 
-  # Typografie — 100% JetBrains Mono met dikte/grootte-hiërarchie
+  # Typografie
   primary-font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-body: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-heading: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -460,7 +456,7 @@ VJ Studio Groen:
   wa-font-sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   wa-font-mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 
-  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  # Oppervlakken
   primary-background-color: "#191817"
   secondary-background-color: "#1f1e1d"
   lovelace-background: "#191817"
@@ -470,7 +466,7 @@ VJ Studio Groen:
   mdc-theme-surface: "#232220"
   mdc-theme-background: "#191817"
 
-  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  # Geometrie & Borders
   ha-card-border-radius: "0px"
   ha-card-border-width: "0px"
   ha-card-border-color: "transparent"
@@ -490,11 +486,11 @@ VJ Studio Groen:
   wa-border-radius-l: "0px"
   wa-border-radius-pill: "0px"
 
-  # Ruime, losse tussenruimte (kaarten staan vrij)
+  # Ruime tussenruimte
   grid-card-gap: "12px"
   masonry-view-card-margin: "12px"
-  ha-view-sections-column-gap: "24px"
-  ha-view-sections-row-gap: "24px"
+  ha-view-sections-column-gap: "28px"
+  ha-view-sections-row-gap: "28px"
   ha-section-grid-row-gap: "12px"
   ha-section-grid-column-gap: "12px"
   vertical-stack-card-gap: "12px"
@@ -502,7 +498,7 @@ VJ Studio Groen:
   row-gap: "12px"
   column-gap: "12px"
 
-  # Tekstcontrast-ladder (let op: text-primary-color moet licht zijn op donkere kaarten!)
+  # Tekstcontrast
   primary-text-color: "#eae7e3"
   secondary-text-color: "#8a8680"
   disabled-text-color: "#5e5b56"
@@ -511,7 +507,7 @@ VJ Studio Groen:
   mdc-theme-on-secondary: "#191817"
   mdc-theme-on-surface: "#eae7e3"
 
-  # Accentkleuren (inkl. Material Web 3 & WebAwesome)
+  # Accentkleuren
   primary-color: "#58c26d"
   accent-color: "#58c26d"
   light-primary-color: "#439c55"
@@ -535,7 +531,7 @@ VJ Studio Groen:
   paper-item-icon-color: "#8a8680"
   paper-item-icon-active-color: "#58c26d"
 
-  # Sidebar & Header (vlak, zonder randen)
+  # Sidebar & Header
   sidebar-background-color: "#191817"
   sidebar-icon-color: "#8a8680"
   sidebar-text-color: "#9d9891"
@@ -545,7 +541,7 @@ VJ Studio Groen:
   sidebar-selected-text-color: "#58c26d"
   app-header-background-color: "#191817"
   app-header-text-color: "#eae7e3"
-  app-header-border-bottom: "1px solid #242321"
+  app-header-border-bottom: "none"
   app-header-selection-bar-color: "#58c26d"
   divider-color: "rgba(255, 255, 255, 0.04)"
   outline-color: "transparent"
@@ -577,7 +573,7 @@ VJ Studio Groen:
       card-background-color: "#232220"
 
 VJ Studio Blauw:
-  # VJ Studio — Flat Borderless Design System (Hue: 242°)
+  # VJ Studio — Design System (Hue: 242°)
   vj-studio-theme: "1"
   vj-theme-hue: "242"
   vj-card-gap: "12px"
@@ -586,7 +582,7 @@ VJ Studio Blauw:
   vj-accent-4: "#106090"
   vj-accent-8: "#11212d"
 
-  # Typografie — 100% JetBrains Mono met dikte/grootte-hiërarchie
+  # Typografie
   primary-font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-body: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-heading: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -602,7 +598,7 @@ VJ Studio Blauw:
   wa-font-sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   wa-font-mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 
-  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  # Oppervlakken
   primary-background-color: "#191817"
   secondary-background-color: "#1f1e1d"
   lovelace-background: "#191817"
@@ -612,7 +608,7 @@ VJ Studio Blauw:
   mdc-theme-surface: "#232220"
   mdc-theme-background: "#191817"
 
-  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  # Geometrie & Borders
   ha-card-border-radius: "0px"
   ha-card-border-width: "0px"
   ha-card-border-color: "transparent"
@@ -632,11 +628,11 @@ VJ Studio Blauw:
   wa-border-radius-l: "0px"
   wa-border-radius-pill: "0px"
 
-  # Ruime, losse tussenruimte (kaarten staan vrij)
+  # Ruime tussenruimte
   grid-card-gap: "12px"
   masonry-view-card-margin: "12px"
-  ha-view-sections-column-gap: "24px"
-  ha-view-sections-row-gap: "24px"
+  ha-view-sections-column-gap: "28px"
+  ha-view-sections-row-gap: "28px"
   ha-section-grid-row-gap: "12px"
   ha-section-grid-column-gap: "12px"
   vertical-stack-card-gap: "12px"
@@ -644,7 +640,7 @@ VJ Studio Blauw:
   row-gap: "12px"
   column-gap: "12px"
 
-  # Tekstcontrast-ladder (let op: text-primary-color moet licht zijn op donkere kaarten!)
+  # Tekstcontrast
   primary-text-color: "#eae7e3"
   secondary-text-color: "#8a8680"
   disabled-text-color: "#5e5b56"
@@ -653,7 +649,7 @@ VJ Studio Blauw:
   mdc-theme-on-secondary: "#191817"
   mdc-theme-on-surface: "#eae7e3"
 
-  # Accentkleuren (inkl. Material Web 3 & WebAwesome)
+  # Accentkleuren
   primary-color: "#35b1ff"
   accent-color: "#35b1ff"
   light-primary-color: "#238ed0"
@@ -677,7 +673,7 @@ VJ Studio Blauw:
   paper-item-icon-color: "#8a8680"
   paper-item-icon-active-color: "#35b1ff"
 
-  # Sidebar & Header (vlak, zonder randen)
+  # Sidebar & Header
   sidebar-background-color: "#191817"
   sidebar-icon-color: "#8a8680"
   sidebar-text-color: "#9d9891"
@@ -687,7 +683,7 @@ VJ Studio Blauw:
   sidebar-selected-text-color: "#35b1ff"
   app-header-background-color: "#191817"
   app-header-text-color: "#eae7e3"
-  app-header-border-bottom: "1px solid #242321"
+  app-header-border-bottom: "none"
   app-header-selection-bar-color: "#35b1ff"
   divider-color: "rgba(255, 255, 255, 0.04)"
   outline-color: "transparent"
@@ -719,7 +715,7 @@ VJ Studio Blauw:
       card-background-color: "#232220"
 
 VJ Studio Rood:
-  # VJ Studio — Flat Borderless Design System (Hue: 25°)
+  # VJ Studio — Design System (Hue: 25°)
   vj-studio-theme: "1"
   vj-theme-hue: "25"
   vj-card-gap: "12px"
@@ -728,7 +724,7 @@ VJ Studio Rood:
   vj-accent-4: "#8c403c"
   vj-accent-8: "#2d1917"
 
-  # Typografie — 100% JetBrains Mono met dikte/grootte-hiërarchie
+  # Typografie
   primary-font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-body: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-heading: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -744,7 +740,7 @@ VJ Studio Rood:
   wa-font-sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   wa-font-mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 
-  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  # Oppervlakken
   primary-background-color: "#191817"
   secondary-background-color: "#1f1e1d"
   lovelace-background: "#191817"
@@ -754,7 +750,7 @@ VJ Studio Rood:
   mdc-theme-surface: "#232220"
   mdc-theme-background: "#191817"
 
-  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  # Geometrie & Borders
   ha-card-border-radius: "0px"
   ha-card-border-width: "0px"
   ha-card-border-color: "transparent"
@@ -774,11 +770,11 @@ VJ Studio Rood:
   wa-border-radius-l: "0px"
   wa-border-radius-pill: "0px"
 
-  # Ruime, losse tussenruimte (kaarten staan vrij)
+  # Ruime tussenruimte
   grid-card-gap: "12px"
   masonry-view-card-margin: "12px"
-  ha-view-sections-column-gap: "24px"
-  ha-view-sections-row-gap: "24px"
+  ha-view-sections-column-gap: "28px"
+  ha-view-sections-row-gap: "28px"
   ha-section-grid-row-gap: "12px"
   ha-section-grid-column-gap: "12px"
   vertical-stack-card-gap: "12px"
@@ -786,7 +782,7 @@ VJ Studio Rood:
   row-gap: "12px"
   column-gap: "12px"
 
-  # Tekstcontrast-ladder (let op: text-primary-color moet licht zijn op donkere kaarten!)
+  # Tekstcontrast
   primary-text-color: "#eae7e3"
   secondary-text-color: "#8a8680"
   disabled-text-color: "#5e5b56"
@@ -795,7 +791,7 @@ VJ Studio Rood:
   mdc-theme-on-secondary: "#191817"
   mdc-theme-on-surface: "#eae7e3"
 
-  # Accentkleuren (inkl. Material Web 3 & WebAwesome)
+  # Accentkleuren
   primary-color: "#fa7c75"
   accent-color: "#fa7c75"
   light-primary-color: "#cb615c"
@@ -819,7 +815,7 @@ VJ Studio Rood:
   paper-item-icon-color: "#8a8680"
   paper-item-icon-active-color: "#fa7c75"
 
-  # Sidebar & Header (vlak, zonder randen)
+  # Sidebar & Header
   sidebar-background-color: "#191817"
   sidebar-icon-color: "#8a8680"
   sidebar-text-color: "#9d9891"
@@ -829,7 +825,7 @@ VJ Studio Rood:
   sidebar-selected-text-color: "#fa7c75"
   app-header-background-color: "#191817"
   app-header-text-color: "#eae7e3"
-  app-header-border-bottom: "1px solid #242321"
+  app-header-border-bottom: "none"
   app-header-selection-bar-color: "#fa7c75"
   divider-color: "rgba(255, 255, 255, 0.04)"
   outline-color: "transparent"
@@ -861,7 +857,7 @@ VJ Studio Rood:
       card-background-color: "#232220"
 
 VJ Studio Teal:
-  # VJ Studio — Flat Borderless Design System (Hue: 190°)
+  # VJ Studio — Design System (Hue: 190°)
   vj-studio-theme: "1"
   vj-theme-hue: "190"
   vj-card-gap: "12px"
@@ -870,7 +866,7 @@ VJ Studio Teal:
   vj-accent-4: "#006d68"
   vj-accent-8: "#0a2423"
 
-  # Typografie — 100% JetBrains Mono met dikte/grootte-hiërarchie
+  # Typografie
   primary-font-family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-body: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   ha-font-family-heading: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -886,7 +882,7 @@ VJ Studio Teal:
   wa-font-sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   wa-font-mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 
-  # Kalme Grijze Vlakken (No-Border Surface Ladder)
+  # Oppervlakken
   primary-background-color: "#191817"
   secondary-background-color: "#1f1e1d"
   lovelace-background: "#191817"
@@ -896,7 +892,7 @@ VJ Studio Teal:
   mdc-theme-surface: "#232220"
   mdc-theme-background: "#191817"
 
-  # No-Border Policy: 0px hoeken, geen schaduwen, geen randen
+  # Geometrie & Borders
   ha-card-border-radius: "0px"
   ha-card-border-width: "0px"
   ha-card-border-color: "transparent"
@@ -916,11 +912,11 @@ VJ Studio Teal:
   wa-border-radius-l: "0px"
   wa-border-radius-pill: "0px"
 
-  # Ruime, losse tussenruimte (kaarten staan vrij)
+  # Ruime tussenruimte
   grid-card-gap: "12px"
   masonry-view-card-margin: "12px"
-  ha-view-sections-column-gap: "24px"
-  ha-view-sections-row-gap: "24px"
+  ha-view-sections-column-gap: "28px"
+  ha-view-sections-row-gap: "28px"
   ha-section-grid-row-gap: "12px"
   ha-section-grid-column-gap: "12px"
   vertical-stack-card-gap: "12px"
@@ -928,7 +924,7 @@ VJ Studio Teal:
   row-gap: "12px"
   column-gap: "12px"
 
-  # Tekstcontrast-ladder (let op: text-primary-color moet licht zijn op donkere kaarten!)
+  # Tekstcontrast
   primary-text-color: "#eae7e3"
   secondary-text-color: "#8a8680"
   disabled-text-color: "#5e5b56"
@@ -937,7 +933,7 @@ VJ Studio Teal:
   mdc-theme-on-secondary: "#191817"
   mdc-theme-on-surface: "#eae7e3"
 
-  # Accentkleuren (inkl. Material Web 3 & WebAwesome)
+  # Accentkleuren
   primary-color: "#00c5bd"
   accent-color: "#00c5bd"
   light-primary-color: "#009f98"
@@ -961,7 +957,7 @@ VJ Studio Teal:
   paper-item-icon-color: "#8a8680"
   paper-item-icon-active-color: "#00c5bd"
 
-  # Sidebar & Header (vlak, zonder randen)
+  # Sidebar & Header
   sidebar-background-color: "#191817"
   sidebar-icon-color: "#8a8680"
   sidebar-text-color: "#9d9891"
@@ -971,7 +967,7 @@ VJ Studio Teal:
   sidebar-selected-text-color: "#00c5bd"
   app-header-background-color: "#191817"
   app-header-text-color: "#eae7e3"
-  app-header-border-bottom: "1px solid #242321"
+  app-header-border-bottom: "none"
   app-header-selection-bar-color: "#00c5bd"
   divider-color: "rgba(255, 255, 255, 0.04)"
   outline-color: "transparent"

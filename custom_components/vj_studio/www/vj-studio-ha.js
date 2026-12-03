@@ -1,118 +1,630 @@
 /**
- * VJ Studio — Home Assistant Flat Borderless Theme & Multi-Hue Engine
- * Versie: 1.4.0
+ * VJ Studio — Home Assistant Theme & Live Layout Engine
+ * Versie: 2.0.0
  *
- * Zelfstandige Home Assistant frontend-module (geen userscript).
- * Werkt automatisch op desktop, wandtablet én iOS/Android Companion App.
+ * Ondersteunt:
+ * - Volledige live instelbare tokens (radius, gaps, paddings, margins, borders, fonts)
+ * - Home Assistant Server Opslag via WebSocket (vj_studio/get_config & save_config)
+ * - Meerdere presets + Mobiel/Tablet breakpoint overrides
+ * - Zwevende Overlay Dock (Alt+Shift+V) + Element Inspector (Click-to-Inspect)
  */
 (() => {
   if (window.__VJ_STUDIO_HA_LOADED__) return;
   window.__VJ_STUDIO_HA_LOADED__ = true;
 
-  const DEFAULT_CONFIG = {
-  "baseHue": 47,
-  "cardGap": 12,
-  "multiSectionColors": true,
-  "sliderStyle": "bar",
-  "surfaceMode": "grey",
-  "sectionRules": [
+  const FONT_OPTIONS = [{"id":"jetbrains","label":"JetBrains Mono","stack":"'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace","googleQuery":"JetBrains+Mono:wght@400;500;600;700;800"},{"id":"ibm","label":"IBM Plex Mono","stack":"'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace","googleQuery":"IBM+Plex+Mono:wght@400;500;600;700"},{"id":"space","label":"Space Mono","stack":"'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace","googleQuery":"Space+Mono:wght@400;700"},{"id":"jakarta","label":"Plus Jakarta Sans","stack":"'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif","googleQuery":"Plus+Jakarta+Sans:wght@400;500;600;700;800"},{"id":"dm","label":"DM Sans","stack":"'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif","googleQuery":"DM+Sans:wght@400;500;600;700;800"},{"id":"system","label":"Systeem Sans","stack":"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif","googleQuery":""}];
+  const BUILTIN_PRESETS = [{"id":"vj-flat-mono","name":"VJ Studio Flat Mono","description":"0px hoeken, geen randen, 100% JetBrains Mono & losse grijze vlakken.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":12,"sectionGap":28,"viewPadding":28,"cardPadding":14,"listGap":6,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"studio-luwte","name":"Studio Luwte Ultra-Flat","description":"Extra ruime marges, dunne lijn-sliders en diep contrasterende grijze strips.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":16,"sectionGap":34,"viewPadding":34,"cardPadding":14,"listGap":8,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"contrast","canvasBg":"#161514","cardBg":"#21201e","cardHoverBg":"#2a2826","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"line","sliderHeight":14,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"compact-tablet","name":"Compact Wandtablet","description":"Strakkere marges en hogere sliders voor snelle bediening op tablet of touch.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":8,"sectionGap":18,"viewPadding":14,"cardPadding":10,"listGap":4,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jetbrains","fontScale":95,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":22,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"soft-minimal","name":"Zacht Minimalistisch","description":"Subtiele afgeronde hoeken (10px), 1px hairlines en Plus Jakarta Sans.","builtIn":true,"tokens":{"borderRadius":10,"buttonRadius":8,"iconRadius":8,"cardGap":12,"sectionGap":26,"viewPadding":24,"cardPadding":14,"listGap":6,"cardMargin":0,"borderWidth":1,"borderColor":"#2f2d2a","dividerVisible":true,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jakarta","fontScale":100,"letterSpacing":0,"uppercaseHeaders":false,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"monochromeSettingsIcons":false,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}}];
+  const DEFAULT_TOKENS = {"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":12,"sectionGap":28,"viewPadding":28,"cardPadding":14,"listGap":6,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]};
+  const DEFAULT_STUDIO_CONFIG = {
+  "activePresetId": "vj-flat-mono",
+  "presets": [
     {
-      "id": "buttons",
-      "label": "Buttons / Scènes",
-      "match": "button|scene|snel|actie",
-      "hue": 84
+      "id": "vj-flat-mono",
+      "name": "VJ Studio Flat Mono",
+      "description": "0px hoeken, geen randen, 100% JetBrains Mono & losse grijze vlakken.",
+      "builtIn": true,
+      "tokens": {
+        "borderRadius": 0,
+        "buttonRadius": 0,
+        "iconRadius": 0,
+        "cardGap": 12,
+        "sectionGap": 28,
+        "viewPadding": 28,
+        "cardPadding": 14,
+        "listGap": 6,
+        "cardMargin": 0,
+        "borderWidth": 0,
+        "borderColor": "#2b2a28",
+        "dividerVisible": false,
+        "surfaceMode": "grey",
+        "canvasBg": "#191817",
+        "cardBg": "#232220",
+        "cardHoverBg": "#2b2a27",
+        "fontFamily": "jetbrains",
+        "fontScale": 100,
+        "letterSpacing": 0,
+        "uppercaseHeaders": true,
+        "uppercaseTitles": false,
+        "headingWeight": 800,
+        "bodyWeight": 600,
+        "sliderStyle": "bar",
+        "sliderHeight": 18,
+        "forceAccentSliders": true,
+        "monochromeSettingsIcons": true,
+        "graphLineWidth": 2,
+        "graphFillOpacity": 0.14,
+        "baseHue": 84,
+        "accentSaturation": 100,
+        "multiSectionColors": true,
+        "sectionRules": [
+          {
+            "id": "buttons",
+            "label": "Buttons / Scènes",
+            "match": "button|scene|snel|actie",
+            "hue": 84
+          },
+          {
+            "id": "achter",
+            "label": "Achter (Verlichting)",
+            "match": "achter",
+            "hue": 42
+          },
+          {
+            "id": "midden",
+            "label": "Midden (Verlichting)",
+            "match": "midden(?!.*uplight)",
+            "hue": 42
+          },
+          {
+            "id": "uplight",
+            "label": "Midden Uplight",
+            "match": "uplight",
+            "hue": 84
+          },
+          {
+            "id": "voor",
+            "label": "Voor & Voorzolder",
+            "match": "voor|zolder",
+            "hue": 72
+          },
+          {
+            "id": "kerst",
+            "label": "Kerst / Schakelaars",
+            "match": "kerst|plug|switch",
+            "hue": 25
+          },
+          {
+            "id": "maan",
+            "label": "Maan / Astronomie",
+            "match": "maan|moon|zon|sun",
+            "hue": 265
+          },
+          {
+            "id": "klimaat",
+            "label": "Klimaat & Grafieken",
+            "match": "temperatuur|luchtvochtigheid|klimaat|climate|temp|energy",
+            "hue": 148
+          },
+          {
+            "id": "openingen",
+            "label": "Ramen & Deuren",
+            "match": "raam|ramen|deur|deuren|window|door|alarm|security",
+            "hue": 242
+          },
+          {
+            "id": "hvac",
+            "label": "Airco & Ventilator",
+            "match": "airco|ventilator|fan|hvac",
+            "hue": 190
+          }
+        ]
+      }
     },
     {
-      "id": "achter",
-      "label": "Achter (Verlichting)",
-      "match": "achter",
-      "hue": 42
+      "id": "studio-luwte",
+      "name": "Studio Luwte Ultra-Flat",
+      "description": "Extra ruime marges, dunne lijn-sliders en diep contrasterende grijze strips.",
+      "builtIn": true,
+      "tokens": {
+        "borderRadius": 0,
+        "buttonRadius": 0,
+        "iconRadius": 0,
+        "cardGap": 16,
+        "sectionGap": 34,
+        "viewPadding": 34,
+        "cardPadding": 14,
+        "listGap": 8,
+        "cardMargin": 0,
+        "borderWidth": 0,
+        "borderColor": "#2b2a28",
+        "dividerVisible": false,
+        "surfaceMode": "contrast",
+        "canvasBg": "#161514",
+        "cardBg": "#21201e",
+        "cardHoverBg": "#2a2826",
+        "fontFamily": "jetbrains",
+        "fontScale": 100,
+        "letterSpacing": 0,
+        "uppercaseHeaders": true,
+        "uppercaseTitles": false,
+        "headingWeight": 800,
+        "bodyWeight": 600,
+        "sliderStyle": "line",
+        "sliderHeight": 14,
+        "forceAccentSliders": true,
+        "monochromeSettingsIcons": true,
+        "graphLineWidth": 2,
+        "graphFillOpacity": 0.14,
+        "baseHue": 84,
+        "accentSaturation": 100,
+        "multiSectionColors": true,
+        "sectionRules": [
+          {
+            "id": "buttons",
+            "label": "Buttons / Scènes",
+            "match": "button|scene|snel|actie",
+            "hue": 84
+          },
+          {
+            "id": "achter",
+            "label": "Achter (Verlichting)",
+            "match": "achter",
+            "hue": 42
+          },
+          {
+            "id": "midden",
+            "label": "Midden (Verlichting)",
+            "match": "midden(?!.*uplight)",
+            "hue": 42
+          },
+          {
+            "id": "uplight",
+            "label": "Midden Uplight",
+            "match": "uplight",
+            "hue": 84
+          },
+          {
+            "id": "voor",
+            "label": "Voor & Voorzolder",
+            "match": "voor|zolder",
+            "hue": 72
+          },
+          {
+            "id": "kerst",
+            "label": "Kerst / Schakelaars",
+            "match": "kerst|plug|switch",
+            "hue": 25
+          },
+          {
+            "id": "maan",
+            "label": "Maan / Astronomie",
+            "match": "maan|moon|zon|sun",
+            "hue": 265
+          },
+          {
+            "id": "klimaat",
+            "label": "Klimaat & Grafieken",
+            "match": "temperatuur|luchtvochtigheid|klimaat|climate|temp|energy",
+            "hue": 148
+          },
+          {
+            "id": "openingen",
+            "label": "Ramen & Deuren",
+            "match": "raam|ramen|deur|deuren|window|door|alarm|security",
+            "hue": 242
+          },
+          {
+            "id": "hvac",
+            "label": "Airco & Ventilator",
+            "match": "airco|ventilator|fan|hvac",
+            "hue": 190
+          }
+        ]
+      }
     },
     {
-      "id": "midden",
-      "label": "Midden (Verlichting)",
-      "match": "midden(?!.*uplight)",
-      "hue": 42
+      "id": "compact-tablet",
+      "name": "Compact Wandtablet",
+      "description": "Strakkere marges en hogere sliders voor snelle bediening op tablet of touch.",
+      "builtIn": true,
+      "tokens": {
+        "borderRadius": 0,
+        "buttonRadius": 0,
+        "iconRadius": 0,
+        "cardGap": 8,
+        "sectionGap": 18,
+        "viewPadding": 14,
+        "cardPadding": 10,
+        "listGap": 4,
+        "cardMargin": 0,
+        "borderWidth": 0,
+        "borderColor": "#2b2a28",
+        "dividerVisible": false,
+        "surfaceMode": "grey",
+        "canvasBg": "#191817",
+        "cardBg": "#232220",
+        "cardHoverBg": "#2b2a27",
+        "fontFamily": "jetbrains",
+        "fontScale": 95,
+        "letterSpacing": 0,
+        "uppercaseHeaders": true,
+        "uppercaseTitles": false,
+        "headingWeight": 800,
+        "bodyWeight": 600,
+        "sliderStyle": "bar",
+        "sliderHeight": 22,
+        "forceAccentSliders": true,
+        "monochromeSettingsIcons": true,
+        "graphLineWidth": 2,
+        "graphFillOpacity": 0.14,
+        "baseHue": 84,
+        "accentSaturation": 100,
+        "multiSectionColors": true,
+        "sectionRules": [
+          {
+            "id": "buttons",
+            "label": "Buttons / Scènes",
+            "match": "button|scene|snel|actie",
+            "hue": 84
+          },
+          {
+            "id": "achter",
+            "label": "Achter (Verlichting)",
+            "match": "achter",
+            "hue": 42
+          },
+          {
+            "id": "midden",
+            "label": "Midden (Verlichting)",
+            "match": "midden(?!.*uplight)",
+            "hue": 42
+          },
+          {
+            "id": "uplight",
+            "label": "Midden Uplight",
+            "match": "uplight",
+            "hue": 84
+          },
+          {
+            "id": "voor",
+            "label": "Voor & Voorzolder",
+            "match": "voor|zolder",
+            "hue": 72
+          },
+          {
+            "id": "kerst",
+            "label": "Kerst / Schakelaars",
+            "match": "kerst|plug|switch",
+            "hue": 25
+          },
+          {
+            "id": "maan",
+            "label": "Maan / Astronomie",
+            "match": "maan|moon|zon|sun",
+            "hue": 265
+          },
+          {
+            "id": "klimaat",
+            "label": "Klimaat & Grafieken",
+            "match": "temperatuur|luchtvochtigheid|klimaat|climate|temp|energy",
+            "hue": 148
+          },
+          {
+            "id": "openingen",
+            "label": "Ramen & Deuren",
+            "match": "raam|ramen|deur|deuren|window|door|alarm|security",
+            "hue": 242
+          },
+          {
+            "id": "hvac",
+            "label": "Airco & Ventilator",
+            "match": "airco|ventilator|fan|hvac",
+            "hue": 190
+          }
+        ]
+      }
     },
     {
-      "id": "uplight",
-      "label": "Midden Uplight",
-      "match": "uplight",
-      "hue": 84
-    },
-    {
-      "id": "voor",
-      "label": "Voor & Voorzolder",
-      "match": "voor|zolder",
-      "hue": 72
-    },
-    {
-      "id": "kerst",
-      "label": "Kerst / Schakelaars",
-      "match": "kerst|plug|switch",
-      "hue": 25
-    },
-    {
-      "id": "maan",
-      "label": "Maan / Astronomie",
-      "match": "maan|moon|zon|sun",
-      "hue": 265
-    },
-    {
-      "id": "klimaat",
-      "label": "Klimaat & Grafieken",
-      "match": "temperatuur|luchtvochtigheid|klimaat|climate|temp|energy",
-      "hue": 148
-    },
-    {
-      "id": "openingen",
-      "label": "Ramen & Deuren",
-      "match": "raam|ramen|deur|deuren|window|door|alarm|security",
-      "hue": 242
-    },
-    {
-      "id": "hvac",
-      "label": "Airco & Ventilator",
-      "match": "airco|ventilator|fan|hvac",
-      "hue": 190
+      "id": "soft-minimal",
+      "name": "Zacht Minimalistisch",
+      "description": "Subtiele afgeronde hoeken (10px), 1px hairlines en Plus Jakarta Sans.",
+      "builtIn": true,
+      "tokens": {
+        "borderRadius": 10,
+        "buttonRadius": 8,
+        "iconRadius": 8,
+        "cardGap": 12,
+        "sectionGap": 26,
+        "viewPadding": 24,
+        "cardPadding": 14,
+        "listGap": 6,
+        "cardMargin": 0,
+        "borderWidth": 1,
+        "borderColor": "#2f2d2a",
+        "dividerVisible": true,
+        "surfaceMode": "grey",
+        "canvasBg": "#191817",
+        "cardBg": "#232220",
+        "cardHoverBg": "#2b2a27",
+        "fontFamily": "jakarta",
+        "fontScale": 100,
+        "letterSpacing": 0,
+        "uppercaseHeaders": false,
+        "uppercaseTitles": false,
+        "headingWeight": 800,
+        "bodyWeight": 600,
+        "sliderStyle": "bar",
+        "sliderHeight": 18,
+        "forceAccentSliders": true,
+        "monochromeSettingsIcons": false,
+        "graphLineWidth": 2,
+        "graphFillOpacity": 0.14,
+        "baseHue": 84,
+        "accentSaturation": 100,
+        "multiSectionColors": true,
+        "sectionRules": [
+          {
+            "id": "buttons",
+            "label": "Buttons / Scènes",
+            "match": "button|scene|snel|actie",
+            "hue": 84
+          },
+          {
+            "id": "achter",
+            "label": "Achter (Verlichting)",
+            "match": "achter",
+            "hue": 42
+          },
+          {
+            "id": "midden",
+            "label": "Midden (Verlichting)",
+            "match": "midden(?!.*uplight)",
+            "hue": 42
+          },
+          {
+            "id": "uplight",
+            "label": "Midden Uplight",
+            "match": "uplight",
+            "hue": 84
+          },
+          {
+            "id": "voor",
+            "label": "Voor & Voorzolder",
+            "match": "voor|zolder",
+            "hue": 72
+          },
+          {
+            "id": "kerst",
+            "label": "Kerst / Schakelaars",
+            "match": "kerst|plug|switch",
+            "hue": 25
+          },
+          {
+            "id": "maan",
+            "label": "Maan / Astronomie",
+            "match": "maan|moon|zon|sun",
+            "hue": 265
+          },
+          {
+            "id": "klimaat",
+            "label": "Klimaat & Grafieken",
+            "match": "temperatuur|luchtvochtigheid|klimaat|climate|temp|energy",
+            "hue": 148
+          },
+          {
+            "id": "openingen",
+            "label": "Ramen & Deuren",
+            "match": "raam|ramen|deur|deuren|window|door|alarm|security",
+            "hue": 242
+          },
+          {
+            "id": "hvac",
+            "label": "Airco & Ventilator",
+            "match": "airco|ventilator|fan|hvac",
+            "hue": 190
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "mobileOverrides": {
+    "enabled": false,
+    "breakpointPx": 640,
+    "cardGap": 8,
+    "sectionGap": 14,
+    "viewPadding": 12,
+    "cardPadding": 12,
+    "fontScale": 95
+  },
+  "customCss": ""
 };
-  const STORAGE_KEY = 'vj_studio_ha_config_v3';
+  const STORAGE_KEY = 'vj_studio_ha_config_v4';
 
-  function loadConfig() {
+  function cloneTokens(tokens) {
+    const t = Object.assign({}, DEFAULT_TOKENS, tokens || {});
+    t.sectionRules = Array.isArray(tokens && tokens.sectionRules) && tokens.sectionRules.length
+      ? tokens.sectionRules.map((r) => ({ id: r.id, label: r.label, match: r.match, hue: Number(r.hue) }))
+      : DEFAULT_TOKENS.sectionRules.map((r) => Object.assign({}, r));
+    return t;
+  }
+
+  function normalizeStudioConfig(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const presets = Array.isArray(src.presets) && src.presets.length
+      ? src.presets.map((p) => ({
+          id: String(p.id || ('preset-' + Math.random().toString(36).slice(2, 7))),
+          name: String(p.name || 'Naamloos'),
+          description: String(p.description || ''),
+          builtIn: Boolean(p.builtIn),
+          tokens: cloneTokens(p.tokens)
+        }))
+      : DEFAULT_STUDIO_CONFIG.presets.map((p) => ({
+          id: p.id,
+          name: p.name,
+          description: p.description,
+          builtIn: Boolean(p.builtIn),
+          tokens: cloneTokens(p.tokens)
+        }));
+
+    // Zorg dat ingebouwde presets altijd beschikbaar blijven
+    for (const bp of BUILTIN_PRESETS) {
+      if (!presets.some((p) => p.id === bp.id)) {
+        presets.push({
+          id: bp.id,
+          name: bp.name,
+          description: bp.description,
+          builtIn: true,
+          tokens: cloneTokens(bp.tokens)
+        });
+      }
+    }
+
+    const activePresetId = presets.some((p) => p.id === src.activePresetId)
+      ? src.activePresetId
+      : presets[0].id;
+
+    return {
+      activePresetId,
+      presets,
+      mobileOverrides: Object.assign(
+        {},
+        DEFAULT_STUDIO_CONFIG.mobileOverrides,
+        src.mobileOverrides || {}
+      ),
+      customCss: typeof src.customCss === 'string' ? src.customCss : ''
+    };
+  }
+
+  function loadLocalCache() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return structuredClone(DEFAULT_CONFIG);
-      const parsed = JSON.parse(raw);
-      return {
-        ...DEFAULT_CONFIG,
-        ...parsed,
-        sectionRules: Array.isArray(parsed.sectionRules) && parsed.sectionRules.length
-          ? parsed.sectionRules
-          : structuredClone(DEFAULT_CONFIG.sectionRules)
-      };
+      if (!raw) return normalizeStudioConfig(DEFAULT_STUDIO_CONFIG);
+      return normalizeStudioConfig(JSON.parse(raw));
     } catch {
-      return structuredClone(DEFAULT_CONFIG);
+      return normalizeStudioConfig(DEFAULT_STUDIO_CONFIG);
     }
   }
 
-  let runtimeConfig = loadConfig();
+  let runtimeConfig = loadLocalCache();
+  let serverSynced = false;
+  let wsSubscribed = false;
+  let inspectorActive = false;
+  let inspectorCallback = null;
+  const listeners = new Set();
 
-  function saveConfig(next) {
-    runtimeConfig = next;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {}
-    applyGlobalTokens();
-    refreshAllHosts();
+  function notifyListeners() {
+    const snapshot = getConfig();
+    for (const fn of listeners) {
+      try { fn(snapshot); } catch {}
+    }
   }
 
-  function resetConfig() {
-    try { localStorage.removeItem(STORAGE_KEY); } catch {}
-    runtimeConfig = structuredClone(DEFAULT_CONFIG);
+  function getConfig() {
+    return normalizeStudioConfig(runtimeConfig);
+  }
+
+  function getActivePreset(cfg) {
+    const c = cfg || runtimeConfig;
+    return c.presets.find((p) => p.id === c.activePresetId) || c.presets[0];
+  }
+
+  function getEffectiveTokens(cfg) {
+    const c = cfg || runtimeConfig;
+    const preset = getActivePreset(c);
+    const t = cloneTokens(preset ? preset.tokens : DEFAULT_TOKENS);
+    const mob = c.mobileOverrides;
+    if (mob && mob.enabled && window.innerWidth <= Number(mob.breakpointPx || 640)) {
+      t.cardGap = Number(mob.cardGap ?? t.cardGap);
+      t.sectionGap = Number(mob.sectionGap ?? t.sectionGap);
+      t.viewPadding = Number(mob.viewPadding ?? t.viewPadding);
+      t.cardPadding = Number(mob.cardPadding ?? t.cardPadding);
+      t.fontScale = Number(mob.fontScale ?? t.fontScale);
+    }
+    return t;
+  }
+
+  function writeLocalCache(cfg) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+    } catch {}
+  }
+
+  function previewConfig(nextCfg) {
+    runtimeConfig = normalizeStudioConfig(nextCfg);
+    writeLocalCache(runtimeConfig);
+    ensureFonts();
     applyGlobalTokens();
     refreshAllHosts();
+    notifyListeners();
+    refreshDockIfOpen();
+  }
+
+  function getHassInstance() {
+    const ha = document.querySelector('home-assistant');
+    return ha && ha.hass ? ha.hass : null;
+  }
+
+  async function saveToServer(nextCfg) {
+    const normalized = normalizeStudioConfig(nextCfg || runtimeConfig);
+    previewConfig(normalized);
+    const hass = getHassInstance();
+    if (!hass || typeof hass.callWS !== 'function') {
+      return { ok: true, localOnly: true, config: normalized };
+    }
+    try {
+      const res = await hass.callWS({
+        type: 'vj_studio/save_config',
+        config: normalized
+      });
+      serverSynced = true;
+      return { ok: true, localOnly: false, config: normalizeStudioConfig((res && res.config) || normalized) };
+    } catch (err) {
+      return { ok: false, error: String(err && err.message ? err.message : err) };
+    }
+  }
+
+  async function resetOnServer() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
+    const fresh = normalizeStudioConfig(DEFAULT_STUDIO_CONFIG);
+    const hass = getHassInstance();
+    if (hass && typeof hass.callWS === 'function') {
+      try {
+        await hass.callWS({ type: 'vj_studio/reset_config' });
+      } catch {}
+    }
+    previewConfig(fresh);
+    return fresh;
+  }
+
+  async function syncFromServer() {
+    const hass = getHassInstance();
+    if (!hass || !hass.connection || typeof hass.callWS !== 'function') return false;
+
+    if (!wsSubscribed) {
+      wsSubscribed = true;
+      try {
+        hass.connection.subscribeEvents(() => {
+          syncFromServer();
+        }, 'vj_studio_config_updated');
+      } catch {}
+    }
+
+    try {
+      const res = await hass.callWS({ type: 'vj_studio/get_config' });
+      serverSynced = true;
+      if (res && res.config) {
+        runtimeConfig = normalizeStudioConfig(res.config);
+        writeLocalCache(runtimeConfig);
+        ensureFonts();
+        applyGlobalTokens();
+        refreshAllHosts();
+        notifyListeners();
+        refreshDockIfOpen();
+      }
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   function oklchToHex(L, C, Hdeg) {
@@ -136,14 +648,15 @@
     return '#' + toSrgb(rLin) + toSrgb(gLin) + toSrgb(bLin);
   }
 
-  function paletteForHue(hue) {
+  function paletteForHue(hue, satPct) {
     const h = ((Number(hue) % 360) + 360) % 360;
+    const k = Math.max(0.2, Math.min(1.4, Number(satPct ?? 100) / 100));
     return {
       hue: h,
-      a1: oklchToHex(0.730, 0.155, h),
-      a2: oklchToHex(0.620, 0.135, h),
-      a4: oklchToHex(0.470, 0.105, h),
-      a8: oklchToHex(0.240, 0.032, h)
+      a1: oklchToHex(0.730, 0.155 * k, h),
+      a2: oklchToHex(0.620, 0.135 * k, h),
+      a4: oklchToHex(0.470, 0.105 * k, h),
+      a8: oklchToHex(0.240, 0.032 * k, h)
     };
   }
 
@@ -152,45 +665,73 @@
     return val === '1' || val === '"1"';
   }
 
+  function getFontMetaById(id) {
+    return FONT_OPTIONS.find((f) => f.id === id) || FONT_OPTIONS[0];
+  }
+
   function ensureFonts() {
-    if (!document.getElementById('vj-studio-ha-fonts')) {
-      const link = document.createElement('link');
-      link.id = 'vj-studio-ha-fonts';
-      link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap';
-      document.head.appendChild(link);
+    const t = getEffectiveTokens();
+    const fm = getFontMetaById(t.fontFamily);
+
+    if (fm.googleQuery) {
+      let link = document.getElementById('vj-studio-ha-fonts');
+      if (!link) {
+        link = document.createElement('link');
+        link.id = 'vj-studio-ha-fonts';
+        link.rel = 'stylesheet';
+        document.head.appendChild(link);
+      }
+      const nextHref = 'https://fonts.googleapis.com/css2?family=' + fm.googleQuery + '&display=swap';
+      if (link.getAttribute('href') !== nextHref) {
+        link.setAttribute('href', nextHref);
+      }
     }
-    if (!document.getElementById('vj-studio-ha-global-style')) {
-      const st = document.createElement('style');
+
+    let st = document.getElementById('vj-studio-ha-global-style');
+    if (!st) {
+      st = document.createElement('style');
       st.id = 'vj-studio-ha-global-style';
-      st.textContent = `
-        html, body {
-          background-color: #191817 !important;
-          font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
-          -webkit-font-smoothing: antialiased;
-        }
-      `;
       document.head.appendChild(st);
     }
+    st.textContent = `
+      html, body {
+        background-color: ${t.canvasBg} !important;
+        font-family: ${fm.stack} !important;
+        -webkit-font-smoothing: antialiased;
+      }
+      .vj-inspector-highlight {
+        outline: 2px solid var(--vj-accent-1, #c8a21a) !important;
+        outline-offset: -2px !important;
+      }
+    `;
   }
 
   function applyGlobalTokens() {
     if (!isVjThemeActive()) return;
     const root = document.documentElement;
-    const pal = paletteForHue(runtimeConfig.baseHue);
-    const gap = Number(runtimeConfig.cardGap || 12) + 'px';
-    const secGap = (Number(runtimeConfig.cardGap || 12) + 12) + 'px';
+    const t = getEffectiveTokens();
+    const pal = paletteForHue(t.baseHue, t.accentSaturation);
+    const fontStack = getFontMetaById(t.fontFamily).stack;
+    const gap = Number(t.cardGap) + 'px';
+    const secGap = Number(t.sectionGap) + 'px';
+    const radius = Number(t.borderRadius) + 'px';
+    const borderW = Number(t.borderWidth) + 'px';
+    const borderCol = Number(t.borderWidth) > 0 ? t.borderColor : 'transparent';
 
-    const mono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
-
-    root.style.setProperty('--primary-font-family', mono);
-    root.style.setProperty('--ha-font-family-body', mono);
-    root.style.setProperty('--ha-font-family-heading', mono);
-    root.style.setProperty('--ha-font-family-sans', mono);
-    root.style.setProperty('--ha-font-family-code', mono);
-    root.style.setProperty('--ha-font-family-longform', mono);
-    root.style.setProperty('--wa-font-sans', mono);
-    root.style.setProperty('--wa-font-mono', mono);
+    root.style.setProperty('--primary-font-family', fontStack);
+    root.style.setProperty('--ha-font-family-body', fontStack);
+    root.style.setProperty('--ha-font-family-heading', fontStack);
+    root.style.setProperty('--ha-font-family-sans', fontStack);
+    root.style.setProperty('--ha-font-family-code', fontStack);
+    root.style.setProperty('--ha-font-family-longform', fontStack);
+    root.style.setProperty('--wa-font-sans', fontStack);
+    root.style.setProperty('--wa-font-mono', fontStack);
+    root.style.setProperty('--primary-background-color', t.canvasBg);
+    root.style.setProperty('--lovelace-background', t.canvasBg);
+    root.style.setProperty('--card-background-color', t.cardBg);
+    root.style.setProperty('--ha-card-background', t.cardBg);
+    root.style.setProperty('--sidebar-background-color', t.canvasBg);
+    root.style.setProperty('--app-header-background-color', t.canvasBg);
     root.style.setProperty('--vj-theme-hue', String(pal.hue));
     root.style.setProperty('--vj-card-gap', gap);
     root.style.setProperty('--vj-accent-1', pal.a1);
@@ -226,31 +767,62 @@
     root.style.setProperty('--ha-section-grid-column-gap', gap);
     root.style.setProperty('--row-gap', gap);
     root.style.setProperty('--column-gap', gap);
-    root.style.setProperty('--ha-card-border-width', '0px');
-    root.style.setProperty('--ha-card-border-radius', '0px');
+    root.style.setProperty('--ha-card-border-width', borderW);
+    root.style.setProperty('--ha-card-border-color', borderCol);
+    root.style.setProperty('--ha-card-border-radius', radius);
+    root.style.setProperty('--ha-dialog-border-radius', radius);
+    root.style.setProperty('--ha-border-radius-sm', radius);
+    root.style.setProperty('--ha-border-radius-md', radius);
+    root.style.setProperty('--ha-border-radius-lg', radius);
     root.style.setProperty('--ha-card-box-shadow', 'none');
   }
 
+  function pxScaled(basePx, scalePct) {
+    return (Math.round(basePx * (Number(scalePct || 100) / 100) * 10) / 10) + 'px';
+  }
+
   function buildShadowCss(tagName, host) {
-    const gap = Number(runtimeConfig.cardGap || 12) + 'px';
-    const secGap = (Number(runtimeConfig.cardGap || 12) + 16) + 'px';
-    const isLine = runtimeConfig.sliderStyle === 'line';
-    const tinted = runtimeConfig.surfaceMode === 'tinted';
-    const mono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
-    const sans = mono;
+    const t = getEffectiveTokens();
+    const scale = Number(t.fontScale || 100);
+    const gap = Number(t.cardGap) + 'px';
+    const secGap = Number(t.sectionGap) + 'px';
+    const viewPad = Number(t.viewPadding) + 'px ' + (Number(t.viewPadding) + 6) + 'px';
+    const cardPad = Number(t.cardPadding) + 'px';
+    const listGap = Number(t.listGap) + 'px';
+    const cardMargin = Number(t.cardMargin || 0) + 'px';
+    const radius = Number(t.borderRadius) + 'px';
+    const btnRadius = Number(t.buttonRadius ?? t.borderRadius) + 'px';
+    const iconRadius = Number(t.iconRadius ?? t.borderRadius) + 'px';
+    const borderRule = Number(t.borderWidth) > 0
+      ? Number(t.borderWidth) + 'px solid ' + t.borderColor
+      : 'none';
+    const dividerLine = t.dividerVisible ? '1px solid #242321' : 'none';
+    const sliderH = Number(t.sliderHeight || 18);
+    const isLine = t.sliderStyle === 'line';
+    const isMinimal = t.sliderStyle === 'minimal';
+    const tinted = t.surfaceMode === 'tinted';
+    const font = getFontMetaById(t.fontFamily).stack;
+    const headTransform = t.uppercaseHeaders ? 'uppercase' : 'none';
+    const titleTransform = t.uppercaseTitles ? 'uppercase' : 'none';
+    const letterSp = (Number(t.letterSpacing || 0) + 0.06).toFixed(3) + 'em';
+    const baseLetterSp = Number(t.letterSpacing || 0).toFixed(3) + 'em';
+    const headWeight = Number(t.headingWeight || 800);
+    const bodyWeight = Number(t.bodyWeight || 600);
+    const canvasBg = t.canvasBg || '#191817';
+    const cardBg = tinted ? 'var(--vj-card-tint, ' + t.cardBg + ')' : t.cardBg;
+    const hoverBg = t.cardHoverBg || '#2b2a27';
 
     let css = `
       *, *::before, *::after {
-        border-radius: 0 !important;
         box-shadow: none !important;
         scrollbar-width: thin;
-        scrollbar-color: #3e3c39 #191817;
+        scrollbar-color: #3e3c39 ${canvasBg};
       }
       :host, div, span:not(.mdi):not([class*="icon"]), p, a, button, label, h1, h2, h3, h4, td, th, li, input, select, textarea, ::slotted(*) {
-        font-family: ${mono} !important;
+        font-family: ${font} !important;
       }
       *::-webkit-scrollbar { width: 6px; height: 6px; }
-      *::-webkit-scrollbar-track { background: #191817; }
+      *::-webkit-scrollbar-track { background: ${canvasBg}; }
       *::-webkit-scrollbar-thumb { background: #3e3c39; border: none; }
       *::-webkit-scrollbar-thumb:hover { background: var(--vj-accent-4, #8a6f10); }
     `;
@@ -258,8 +830,8 @@
     if (tagName === 'HA-SIDEBAR') {
       css += `
         :host {
-          background-color: #191817 !important;
-          border-right: 1px solid #242321 !important;
+          background-color: ${canvasBg} !important;
+          border-right: ${dividerLine} !important;
           --ha-sidebar-selected-background-color: transparent !important;
           --sidebar-selected-background-color: transparent !important;
           --md-list-item-container-color: transparent !important;
@@ -267,13 +839,14 @@
           --ha-color-fill-primary-quiet-resting: transparent !important;
         }
         .menu, ha-md-list {
-          background-color: #191817 !important;
+          background-color: ${canvasBg} !important;
           padding: 10px 8px !important;
         }
         ha-md-list-item, a[role="option"] {
           background-color: transparent !important;
           background: transparent !important;
           border: none !important;
+          border-radius: ${btnRadius} !important;
           margin: 2px 0 !important;
           min-height: 36px !important;
           border-left: 2px solid transparent !important;
@@ -287,11 +860,11 @@
           display: none !important;
         }
         ha-md-list-item .item-text, a[role="option"] span, .item-text {
-          font-family: ${mono} !important;
-          font-size: 11px !important;
-          font-weight: 700 !important;
-          letter-spacing: 0.06em !important;
-          text-transform: uppercase !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(11, scale)} !important;
+          font-weight: ${Math.max(600, headWeight - 100)} !important;
+          letter-spacing: ${letterSp} !important;
+          text-transform: ${headTransform} !important;
         }
         ha-md-list-item.selected, a.iron-selected, .iron-selected {
           background-color: transparent !important;
@@ -305,17 +878,18 @@
           background-color: #262523 !important;
           color: #bab6b0 !important;
           border: none !important;
-          font-family: ${mono} !important;
-          font-size: 10px !important;
-          font-weight: 800 !important;
+          border-radius: ${btnRadius} !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10, scale)} !important;
+          font-weight: ${headWeight} !important;
           padding: 2px 6px !important;
         }
         .title {
-          font-family: ${mono} !important;
-          font-size: 12px !important;
-          font-weight: 800 !important;
-          letter-spacing: 0.02em !important;
-          text-transform: uppercase !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(12, scale)} !important;
+          font-weight: ${headWeight} !important;
+          letter-spacing: ${baseLetterSp} !important;
+          text-transform: ${headTransform} !important;
         }
       `;
     }
@@ -323,19 +897,19 @@
     if (tagName === 'HUI-ROOT') {
       css += `
         .header, app-header, .toolbar {
-          background-color: #191817 !important;
-          border-bottom: 1px solid #242321 !important;
+          background-color: ${canvasBg} !important;
+          border-bottom: ${dividerLine} !important;
           min-height: 44px !important;
         }
         #view {
-          background-color: #191817 !important;
+          background-color: ${canvasBg} !important;
         }
         ha-tab, paper-tab, sl-tab, wa-tab {
-          font-family: ${mono} !important;
-          font-size: 10.5px !important;
-          font-weight: 800 !important;
-          letter-spacing: 0.06em !important;
-          text-transform: uppercase !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10.5, scale)} !important;
+          font-weight: ${headWeight} !important;
+          letter-spacing: ${letterSp} !important;
+          text-transform: ${headTransform} !important;
         }
       `;
     }
@@ -343,14 +917,14 @@
     if (tagName === 'HUI-SECTIONS-VIEW' || tagName === 'HUI-MASONRY-VIEW') {
       css += `
         :host {
-          background-color: #191817 !important;
+          background-color: ${canvasBg} !important;
         }
         .container, .wrapper {
           gap: ${secGap} !important;
           column-gap: ${secGap} !important;
           row-gap: ${secGap} !important;
-          background-color: #191817 !important;
-          padding: 28px 34px !important;
+          background-color: ${canvasBg} !important;
+          padding: ${viewPad} !important;
         }
       `;
     }
@@ -368,12 +942,12 @@
         .section-header, .header {
           background-color: transparent !important;
           color: var(--vj-accent-1, #8a8680) !important;
-          font-family: ${mono} !important;
-          font-size: 10.5px !important;
-          font-weight: 800 !important;
-          letter-spacing: 0.09em !important;
-          text-transform: uppercase !important;
-          padding: 8px 0 8px 0 !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10.5, scale)} !important;
+          font-weight: ${headWeight} !important;
+          letter-spacing: ${letterSp} !important;
+          text-transform: ${headTransform} !important;
+          padding: 8px 0 !important;
           margin: 0 !important;
           border: none !important;
         }
@@ -384,12 +958,11 @@
           background-color: transparent !important;
         }
         .container > *:has(hui-heading-card):not(:first-child) {
-          margin-top: 18px !important;
+          margin-top: 16px !important;
         }
       `;
     }
 
-    // HA 2024.10+ Heading Card (Buttons, Achter, Midden, Ramen, Deuren, etc.) -> Volledig transparant & los
     if (tagName === 'HUI-HEADING-CARD') {
       css += `
         :host {
@@ -415,11 +988,11 @@
           gap: 8px !important;
         }
         .title, h1, h2, p {
-          font-family: ${mono} !important;
-          font-size: 10.5px !important;
-          font-weight: 800 !important;
-          letter-spacing: 0.09em !important;
-          text-transform: uppercase !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10.5, scale)} !important;
+          font-weight: ${headWeight} !important;
+          letter-spacing: ${letterSp} !important;
+          text-transform: ${headTransform} !important;
           color: var(--vj-accent-1, #eae7e3) !important;
           margin: 0 !important;
         }
@@ -438,8 +1011,9 @@
         :host {
           border: none !important;
           outline: none !important;
-          --ha-card-border-width: 0px !important;
-          --ha-card-border-radius: 0px !important;
+          margin: ${cardMargin} 0 !important;
+          --ha-card-border-width: ${Number(t.borderWidth)}px !important;
+          --ha-card-border-radius: ${radius} !important;
         }
       `;
     }
@@ -465,6 +1039,7 @@
         'HA-CONFIG-NAVIGATION',
         'HA-NAVIGATION-LIST',
         'HA-CONFIG-INTEGRATIONS',
+        'HA-CONFIG-INFO',
         'HA-CONFIG-CLOUD'
       ].includes(parentHost.tagName);
       const insideButtonCard = parentHost && parentHost.tagName === 'BUTTON-CARD';
@@ -479,14 +1054,12 @@
           }
         `;
       } else if (insideButtonCard) {
-        // Behoud eventuele inline active kleur van custom:button-card (bijv. Kerst On, 100%, Deur Kamer)
         css += `
           :host {
-            background-color: var(--ha-card-background, #232220);
-            border: none !important;
+            background-color: var(--ha-card-background, ${t.cardBg});
+            border: ${borderRule} !important;
             outline: none !important;
-            border-width: 0 !important;
-            border-radius: 0 !important;
+            border-radius: ${radius} !important;
             box-shadow: none !important;
             color: #eae7e3;
             transition: background-color 90ms linear;
@@ -498,26 +1071,28 @@
       } else {
         css += `
           :host {
-            background-color: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
-            border: none !important;
+            background-color: ${cardBg} !important;
+            border: ${borderRule} !important;
             outline: none !important;
-            border-width: 0 !important;
-            border-radius: 0 !important;
+            border-radius: ${radius} !important;
             box-shadow: none !important;
             color: #eae7e3 !important;
             transition: background-color 90ms linear;
           }
           :host(:hover) {
-            background-color: #2b2a27 !important;
+            background-color: ${hoverBg} !important;
           }
           .card-header {
-            font-family: ${mono} !important;
-            font-size: 10.5px !important;
-            font-weight: 800 !important;
-            letter-spacing: 0.07em !important;
-            text-transform: uppercase !important;
+            font-family: ${font} !important;
+            font-size: ${pxScaled(10.5, scale)} !important;
+            font-weight: ${headWeight} !important;
+            letter-spacing: ${letterSp} !important;
+            text-transform: ${headTransform} !important;
             color: var(--vj-accent-1, #bab6b0) !important;
-            padding: 14px 16px 6px !important;
+            padding: ${cardPad} !important;
+          }
+          .card-content {
+            padding: ${cardPad} !important;
           }
         `;
       }
@@ -526,17 +1101,18 @@
     if (tagName === 'BUTTON-CARD') {
       css += `
         ha-card, #card {
-          border: none !important;
+          border: ${borderRule} !important;
           outline: none !important;
-          border-radius: 0 !important;
+          border-radius: ${btnRadius} !important;
           box-shadow: none !important;
         }
         #name {
-          font-family: ${sans} !important;
-          font-weight: 600 !important;
+          font-family: ${font} !important;
+          font-weight: ${bodyWeight} !important;
+          text-transform: ${titleTransform} !important;
         }
         #state, #label {
-          font-family: ${mono} !important;
+          font-family: ${font} !important;
           font-variant-numeric: tabular-nums !important;
         }
       `;
@@ -545,22 +1121,27 @@
     if (tagName === 'HUI-TILE-CARD' || tagName === 'HUI-BUTTON-CARD' || tagName === 'HUI-ENTITY-CARD') {
       css += `
         ha-card, #card {
-          background-color: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
-          border: none !important;
+          background-color: ${cardBg} !important;
+          border: ${borderRule} !important;
+          border-radius: ${radius} !important;
           outline: none !important;
           color: #eae7e3;
         }
+        .content {
+          padding: ${cardPad} !important;
+        }
         .info .primary, .name, .header .name {
-          font-family: ${sans} !important;
-          font-weight: 600 !important;
+          font-family: ${font} !important;
+          font-weight: ${bodyWeight} !important;
+          text-transform: ${titleTransform} !important;
           color: #eae7e3;
         }
         .info .secondary, .value, .measurement, .state {
-          font-family: ${mono} !important;
+          font-family: ${font} !important;
           font-variant-numeric: tabular-nums !important;
         }
         ha-tile-icon, .icon-container, .icon {
-          border-radius: 0 !important;
+          border-radius: ${iconRadius} !important;
         }
       `;
     }
@@ -568,16 +1149,17 @@
     if (tagName === 'HA-TILE-INFO') {
       css += `
         .primary {
-          font-family: ${mono} !important;
-          font-size: 12.5px !important;
-          font-weight: 600 !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(12.5, scale)} !important;
+          font-weight: ${bodyWeight} !important;
           color: #eae7e3 !important;
-          letter-spacing: -0.01em !important;
+          letter-spacing: ${baseLetterSp} !important;
+          text-transform: ${titleTransform} !important;
         }
         .secondary {
-          font-family: ${mono} !important;
-          font-size: 10px !important;
-          font-weight: 600 !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10, scale)} !important;
+          font-weight: ${bodyWeight} !important;
           font-variant-numeric: tabular-nums !important;
           color: #8a8680 !important;
         }
@@ -587,13 +1169,13 @@
     if (tagName === 'HA-TILE-ICON') {
       css += `
         :host {
-          --tile-icon-border-radius: 0px !important;
+          --tile-icon-border-radius: ${iconRadius} !important;
         }
         .container, .shape {
-          border-radius: 0 !important;
+          border-radius: ${iconRadius} !important;
         }
         .badge {
-          border-radius: 0 !important;
+          border-radius: ${iconRadius} !important;
           background: #2b2020 !important;
           color: #f08a82 !important;
           width: 14px !important;
@@ -602,7 +1184,7 @@
       `;
     }
 
-    if (tagName === 'HUI-LIGHT-BRIGHTNESS-CARD-FEATURE') {
+    if (tagName === 'HUI-LIGHT-BRIGHTNESS-CARD-FEATURE' && t.forceAccentSliders) {
       css += `
         :host {
           --feature-color: var(--vj-accent-1, #c8a21a) !important;
@@ -617,115 +1199,125 @@
           gap: 6px !important;
         }
         .color {
-          border-radius: 0 !important;
+          border-radius: ${btnRadius} !important;
         }
       `;
     }
 
     if (tagName === 'HUI-SENSOR-CARD' || tagName === 'HUI-GRAPH-HEADER-FOOTER' || tagName === 'MINI-GRAPH-CARD') {
+      const lineW = Number(t.graphLineWidth || 2) + 'px';
+      const fillOp = Number(t.graphFillOpacity ?? 0.14);
       css += `
         ha-card {
-          background-color: ${tinted ? 'var(--vj-card-tint, #232220)' : '#232220'} !important;
-          border: none !important;
+          background-color: ${cardBg} !important;
+          border: ${borderRule} !important;
+          border-radius: ${radius} !important;
         }
         .header {
-          border-bottom: 1px solid #1b1a18 !important;
+          border-bottom: ${dividerLine} !important;
           padding-bottom: 10px !important;
         }
         .header .name, .name {
-          font-family: ${mono} !important;
-          font-size: 10.5px !important;
-          font-weight: 800 !important;
-          letter-spacing: 0.07em !important;
-          text-transform: uppercase !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10.5, scale)} !important;
+          font-weight: ${headWeight} !important;
+          letter-spacing: ${letterSp} !important;
+          text-transform: ${headTransform} !important;
           color: var(--vj-accent-1, #48c774) !important;
         }
         .info .value, .value {
-          font-family: ${mono} !important;
+          font-family: ${font} !important;
           font-variant-numeric: tabular-nums !important;
-          font-weight: 800 !important;
+          font-weight: ${headWeight} !important;
           color: #ffffff !important;
         }
         .info .measurement, .measurement {
-          font-family: ${mono} !important;
+          font-family: ${font} !important;
           font-weight: 700 !important;
           color: var(--vj-accent-1, #48c774) !important;
         }
         svg path {
           stroke: var(--vj-accent-1, #48c774) !important;
+          stroke-width: ${lineW} !important;
         }
         svg path.fill, .fill {
           fill: var(--vj-accent-1, #48c774) !important;
+          fill-opacity: ${fillOp} !important;
         }
         .line {
           stroke: var(--vj-accent-1, #48c774) !important;
         }
         .min, .max {
-          font-family: ${mono} !important;
-          font-size: 9.5px !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(9.5, scale)} !important;
           background: #1b1a18 !important;
           color: #8a8680 !important;
           padding: 2px 5px !important;
+          border-radius: ${btnRadius} !important;
         }
       `;
     }
 
     if (tagName === 'HA-CONTROL-SLIDER') {
       const isVertical = host && host.hasAttribute && host.hasAttribute('vertical');
+      const slRad = Math.min(Number(t.borderRadius), Math.floor(sliderH / 2)) + 'px';
+      const forcedColor = t.forceAccentSliders
+        ? (isLine ? 'var(--vj-accent-1, #c8a21a)' : 'var(--vj-accent-4, #8a6f10)')
+        : 'var(--control-slider-color, var(--vj-accent-4))';
       if (isVertical) {
         css += `
           :host {
-            --control-slider-border-radius: 0px !important;
+            --control-slider-border-radius: ${radius} !important;
             --control-slider-background: #2e2c29 !important;
             --control-slider-color: var(--vj-accent-1, #c8a21a) !important;
           }
           .container, .slider, .slider-track-background, .slider-track-bar, .slider-track-cursor {
-            border-radius: 0 !important;
+            border-radius: ${radius} !important;
             border: none !important;
           }
         `;
       } else {
+        const trackTop = isLine ? Math.max(0, Math.floor((sliderH - 2) / 2)) + 'px' : (isMinimal ? Math.max(0, Math.floor((sliderH - 6) / 2)) + 'px' : '0');
+        const trackH = isLine ? '2px' : (isMinimal ? '6px' : '100%');
         css += `
           :host {
-            --control-slider-border-radius: 0px !important;
-            --control-slider-thickness: 18px !important;
+            --control-slider-border-radius: ${slRad} !important;
+            --control-slider-thickness: ${sliderH}px !important;
             --control-slider-background: ${isLine ? 'transparent' : '#2b2a28'} !important;
-            --control-slider-color: var(--vj-accent-4, #8a6f10) !important;
-            height: 18px !important;
+            ${t.forceAccentSliders ? '--control-slider-color: ' + forcedColor + ' !important;' : ''}
+            height: ${sliderH}px !important;
             align-self: center !important;
           }
           .container {
             position: relative !important;
-            height: 18px !important;
+            height: ${sliderH}px !important;
             background: ${isLine ? 'transparent' : '#2b2a28'} !important;
-            border-radius: 0 !important;
+            border-radius: ${slRad} !important;
             border: none !important;
             overflow: hidden !important;
           }
           .slider {
-            height: 18px !important;
-            border-radius: 0 !important;
+            height: ${sliderH}px !important;
+            border-radius: ${slRad} !important;
             overflow: hidden !important;
-            --control-slider-color: ${isLine ? 'var(--vj-accent-1, #c8a21a)' : 'var(--vj-accent-4, #8a6f10)'} !important;
           }
           .slider-track-background {
-            height: ${isLine ? '2px' : '100%'} !important;
-            top: ${isLine ? '8px' : '0'} !important;
+            height: ${trackH} !important;
+            top: ${trackTop} !important;
             background: ${isLine ? '#494642' : '#2b2a28'} !important;
-            border-radius: 0 !important;
+            border-radius: ${slRad} !important;
           }
           .slider-track-bar {
-            height: ${isLine ? '2px' : '100%'} !important;
-            top: ${isLine ? '8px' : '0'} !important;
-            background: ${isLine ? 'var(--vj-accent-1, #c8a21a)' : 'var(--vj-accent-4, #8a6f10)'} !important;
-            background-color: ${isLine ? 'var(--vj-accent-1, #c8a21a)' : 'var(--vj-accent-4, #8a6f10)'} !important;
-            border-radius: 0 !important;
+            height: ${trackH} !important;
+            top: ${trackTop} !important;
+            ${t.forceAccentSliders ? 'background: ' + forcedColor + ' !important; background-color: ' + forcedColor + ' !important;' : ''}
+            border-radius: ${slRad} !important;
           }
           .slider-track-cursor::after {
             width: ${isLine ? '6px' : '4px'} !important;
-            height: ${isLine ? '10px' : '18px'} !important;
-            top: ${isLine ? '4px' : '0'} !important;
-            border-radius: 0 !important;
+            height: ${isLine ? '10px' : sliderH + 'px'} !important;
+            top: ${isLine ? Math.max(0, Math.floor((sliderH - 10) / 2)) + 'px' : '0'} !important;
+            border-radius: ${slRad} !important;
             background: ${isLine ? '#eae7e3' : 'var(--vj-accent-1, #c8a21a)'} !important;
           }
         `;
@@ -735,17 +1327,17 @@
     if (tagName === 'HA-CONTROL-BUTTON' || tagName === 'HA-BUTTON' || tagName === 'WA-BUTTON' || tagName === 'MD-OUTLINED-BUTTON' || tagName === 'HA-CHIP' || tagName === 'HA-ASSIST-CHIP') {
       css += `
         :host {
-          --control-button-border-radius: 0px !important;
+          --control-button-border-radius: ${btnRadius} !important;
           --control-button-background-color: #2b2a28 !important;
-          --ha-button-border-radius: 0px !important;
-          --wa-border-radius-m: 0px !important;
+          --ha-button-border-radius: ${btnRadius} !important;
+          --wa-border-radius-m: ${btnRadius} !important;
           color: #bab6b0 !important;
         }
         .button, button, .container {
-          border-radius: 0 !important;
-          border: none !important;
+          border-radius: ${btnRadius} !important;
+          border: ${borderRule} !important;
           outline: none !important;
-          font-family: ${mono} !important;
+          font-family: ${font} !important;
           font-variant-numeric: tabular-nums !important;
         }
         .button:hover, button:hover {
@@ -757,22 +1349,22 @@
     if (tagName === 'HUI-ENTITY-BADGE' || tagName === 'HUI-BADGE' || tagName === 'HA-BADGE') {
       css += `
         :host {
-          --ha-card-border-radius: 0px !important;
-          --ha-card-border-width: 0px !important;
+          --ha-card-border-radius: ${btnRadius} !important;
+          --ha-card-border-width: ${Number(t.borderWidth)}px !important;
           border: none !important;
         }
         .badge, a, div.badge {
-          border-radius: 0 !important;
-          background: #232220 !important;
-          border: none !important;
+          border-radius: ${btnRadius} !important;
+          background: ${t.cardBg} !important;
+          border: ${borderRule} !important;
           outline: none !important;
           box-shadow: none !important;
           padding: 6px 12px !important;
         }
         .badge, a, div.badge, span, p, .info {
-          font-family: ${mono} !important;
+          font-family: ${font} !important;
           font-variant-numeric: tabular-nums !important;
-          font-size: 10.5px !important;
+          font-size: ${pxScaled(10.5, scale)} !important;
         }
       `;
     }
@@ -804,9 +1396,9 @@
         button, .mdc-fab {
           background-color: var(--vj-accent-1, #c8a21a) !important;
           color: #191817 !important;
-          font-family: ${mono} !important;
-          font-weight: 800 !important;
-          border-radius: 0 !important;
+          font-family: ${font} !important;
+          font-weight: ${headWeight} !important;
+          border-radius: ${btnRadius} !important;
         }
       `;
     }
@@ -814,25 +1406,25 @@
     if (tagName === 'HA-DATA-TABLE') {
       css += `
         .mdc-data-table, .mdc-data-table__table-container {
-          background-color: #191817 !important;
+          background-color: ${canvasBg} !important;
           border: none !important;
         }
         .mdc-data-table__header-row {
           background-color: #1f1e1d !important;
         }
         .mdc-data-table__header-cell {
-          font-family: ${mono} !important;
-          font-size: 10.5px !important;
-          text-transform: uppercase !important;
-          letter-spacing: 0.06em !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10.5, scale)} !important;
+          text-transform: ${headTransform} !important;
+          letter-spacing: ${letterSp} !important;
           color: #8a8680 !important;
         }
         .mdc-data-table__row {
-          background-color: #191817 !important;
+          background-color: ${canvasBg} !important;
           border-bottom: 1px solid #242321 !important;
         }
         .mdc-data-table__row:hover {
-          background-color: #232220 !important;
+          background-color: ${t.cardBg} !important;
         }
       `;
     }
@@ -840,20 +1432,20 @@
     if (tagName === 'HA-TEXTFIELD' || tagName === 'MD-OUTLINED-TEXT-FIELD' || tagName === 'HA-SEARCH-INPUT' || tagName === 'HA-INPUT-SEARCH' || tagName === 'HA-SELECT') {
       css += `
         :host {
-          --mdc-text-field-fill-color: #232220 !important;
+          --mdc-text-field-fill-color: ${t.cardBg} !important;
           --mdc-text-field-idle-line-color: transparent !important;
           --mdc-text-field-hover-line-color: transparent !important;
-          --mdc-select-fill-color: #232220 !important;
+          --mdc-select-fill-color: ${t.cardBg} !important;
           --mdc-select-idle-line-color: transparent !important;
           --md-outlined-field-outline-color: #2b2a28 !important;
           --md-outlined-field-hover-outline-color: #3a3835 !important;
           --md-outlined-field-focus-outline-color: var(--vj-accent-1, #c8a21a) !important;
-          --ha-border-radius-md: 0px !important;
+          --ha-border-radius-md: ${btnRadius} !important;
         }
         .mdc-text-field, .mdc-select__anchor, input {
-          background-color: #232220 !important;
-          border-radius: 0 !important;
-          font-family: ${sans} !important;
+          background-color: ${t.cardBg} !important;
+          border-radius: ${btnRadius} !important;
+          font-family: ${font} !important;
         }
       `;
     }
@@ -863,9 +1455,9 @@
         .mdc-dialog__surface, ha-adaptive-dialog {
           background-color: #1f1e1d !important;
           border: 1px solid #2b2a28 !important;
-          border-radius: 0 !important;
+          border-radius: ${radius} !important;
           box-shadow: none !important;
-          font-family: ${mono} !important;
+          font-family: ${font} !important;
         }
       `;
     }
@@ -885,7 +1477,7 @@
           --ha-card-background: transparent !important;
           --card-background-color: transparent !important;
           --md-list-container-color: transparent !important;
-          --md-list-item-container-color: #232220 !important;
+          --md-list-item-container-color: ${t.cardBg} !important;
           --md-list-item-hover-state-layer-opacity: 0 !important;
           --md-list-item-pressed-state-layer-opacity: 0 !important;
         }
@@ -901,40 +1493,46 @@
         ha-md-list {
           display: flex !important;
           flex-direction: column !important;
-          gap: 6px !important;
+          gap: ${listGap} !important;
           background: transparent !important;
           background-color: transparent !important;
           padding: 0 !important;
         }
         ha-md-list-item, a[role="listitem"] {
-          background: #232220 !important;
-          background-color: #232220 !important;
-          border: none !important;
-          border-radius: 0 !important;
+          background: ${t.cardBg} !important;
+          background-color: ${t.cardBg} !important;
+          border: ${borderRule} !important;
+          border-radius: ${radius} !important;
           margin: 0 !important;
           min-height: 54px !important;
           transition: background-color 90ms linear;
         }
         ha-md-list-item:hover, a[role="listitem"]:hover {
-          background: #2b2a27 !important;
-          background-color: #2b2a27 !important;
+          background: ${hoverBg} !important;
+          background-color: ${hoverBg} !important;
         }
-        ha-md-list-item:hover .icon-background ha-svg-icon,
-        ha-md-list-item:hover .icon-background ha-icon {
-          color: var(--vj-accent-1, #c8a21a) !important;
-        }
-        .icon-background {
-          background: #2b2a28 !important;
-          background-color: #2b2a28 !important;
-          color: #bab6b0 !important;
-          border-radius: 0 !important;
-          width: 34px !important;
-          height: 34px !important;
-        }
-        .icon-background ha-svg-icon, .icon-background ha-icon {
-          color: #bab6b0 !important;
-          --mdc-icon-size: 18px !important;
-        }
+        ${t.monochromeSettingsIcons ? `
+          ha-md-list-item:hover .icon-background ha-svg-icon,
+          ha-md-list-item:hover .icon-background ha-icon {
+            color: var(--vj-accent-1, #c8a21a) !important;
+          }
+          .icon-background {
+            background: #2b2a28 !important;
+            background-color: #2b2a28 !important;
+            color: #bab6b0 !important;
+            border-radius: ${iconRadius} !important;
+            width: 34px !important;
+            height: 34px !important;
+          }
+          .icon-background ha-svg-icon, .icon-background ha-icon {
+            color: #bab6b0 !important;
+            --mdc-icon-size: 18px !important;
+          }
+        ` : `
+          .icon-background {
+            border-radius: ${iconRadius} !important;
+          }
+        `}
         md-ripple, md-focus-ring {
           opacity: 0 !important;
           display: none !important;
@@ -948,22 +1546,23 @@
       if (!insideSidebar) {
         css += `
           :host {
-            --md-list-item-container-shape: 0px !important;
+            --md-list-item-container-shape: ${radius} !important;
             --md-list-item-leading-icon-color: #bab6b0 !important;
-            --md-list-item-label-text-font: ${mono} !important;
-            --md-list-item-supporting-text-font: ${mono} !important;
-            border-radius: 0 !important;
+            --md-list-item-label-text-font: ${font} !important;
+            --md-list-item-supporting-text-font: ${font} !important;
+            border-radius: ${radius} !important;
           }
           .headline, [slot="headline"], ::slotted([slot="headline"]) {
-            font-family: ${mono} !important;
-            font-size: 12.5px !important;
-            font-weight: 600 !important;
+            font-family: ${font} !important;
+            font-size: ${pxScaled(12.5, scale)} !important;
+            font-weight: ${bodyWeight} !important;
             color: #eae7e3 !important;
-            letter-spacing: -0.01em !important;
+            letter-spacing: ${baseLetterSp} !important;
+            text-transform: ${titleTransform} !important;
           }
           .supporting-text, [slot="supporting-text"], ::slotted([slot="supporting-text"]) {
-            font-family: ${mono} !important;
-            font-size: 10.5px !important;
+            font-family: ${font} !important;
+            font-size: ${pxScaled(10.5, scale)} !important;
             font-weight: 400 !important;
             color: #8a8680 !important;
           }
@@ -978,10 +1577,10 @@
     if (tagName === 'HUI-HOME-VIEW' || tagName === 'HA-HOME-VIEW') {
       css += `
         :host, .container, .content, .sections {
-          background-color: #191817 !important;
+          background-color: ${canvasBg} !important;
         }
         .container, .content {
-          padding: 28px 34px !important;
+          padding: ${viewPad} !important;
           gap: ${secGap} !important;
         }
         .areas, .grid {
@@ -990,11 +1589,11 @@
           column-gap: ${gap} !important;
         }
         .header, h1, h2 {
-          font-family: ${mono} !important;
-          font-size: 11px !important;
-          font-weight: 800 !important;
-          letter-spacing: 0.08em !important;
-          text-transform: uppercase !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(11, scale)} !important;
+          font-weight: ${headWeight} !important;
+          letter-spacing: ${letterSp} !important;
+          text-transform: ${headTransform} !important;
           color: #8a8680 !important;
         }
       `;
@@ -1003,31 +1602,36 @@
     if (tagName === 'HUI-AREA-CARD') {
       css += `
         ha-card, .container {
-          background-color: #232220 !important;
-          border: none !important;
-          border-radius: 0 !important;
+          background-color: ${cardBg} !important;
+          border: ${borderRule} !important;
+          border-radius: ${radius} !important;
         }
         ha-card:hover {
-          background-color: #2b2a27 !important;
+          background-color: ${hoverBg} !important;
         }
         .name {
-          font-family: ${mono} !important;
-          font-size: 12.5px !important;
-          font-weight: 700 !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(12.5, scale)} !important;
+          font-weight: ${bodyWeight} !important;
           color: #eae7e3 !important;
+          text-transform: ${titleTransform} !important;
         }
         .secondary, .sensors, .state {
-          font-family: ${mono} !important;
-          font-size: 10px !important;
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10, scale)} !important;
           color: #8a8680 !important;
           font-variant-numeric: tabular-nums !important;
         }
         .icon-container, ha-icon, ha-svg-icon {
           color: #bab6b0 !important;
           background: transparent !important;
-          border-radius: 0 !important;
+          border-radius: ${iconRadius} !important;
         }
       `;
+    }
+
+    if (runtimeConfig.customCss && runtimeConfig.customCss.trim()) {
+      css += '\n' + runtimeConfig.customCss;
     }
 
     return css;
@@ -1037,12 +1641,10 @@
     const cfg = sectionEl._config || sectionEl.config;
     if (cfg && cfg.title) return String(cfg.title);
 
-    // Check internal shadowRoot header
     if (sectionEl.shadowRoot) {
       const h = sectionEl.shadowRoot.querySelector('.section-header, h2, .header');
       if (h && h.textContent && h.textContent.trim()) return h.textContent.trim();
 
-      // HA 2024.10+: section title lives inside a hui-heading-card!
       const headingCards = sectionEl.shadowRoot.querySelectorAll('hui-heading-card');
       for (const hc of headingCards) {
         const hcCfg = hc._config || hc.config;
@@ -1053,7 +1655,6 @@
         }
       }
 
-      // Fallback: check first card title/entity in section
       const cards = sectionEl.shadowRoot.querySelectorAll('hui-card');
       for (const c of cards) {
         const cCfg = c._config || c.config;
@@ -1069,8 +1670,9 @@
   }
 
   function resolveSectionHue(sectionEl) {
-    if (!runtimeConfig.multiSectionColors) {
-      return runtimeConfig.baseHue;
+    const t = getEffectiveTokens();
+    if (!t.multiSectionColors) {
+      return t.baseHue;
     }
 
     const cfg = sectionEl._config || sectionEl.config;
@@ -1080,7 +1682,7 @@
 
     const clean = extractSectionTitle(sectionEl).trim().toLowerCase();
     if (clean) {
-      for (const rule of runtimeConfig.sectionRules) {
+      for (const rule of t.sectionRules) {
         try {
           if (rule.match && new RegExp(rule.match, 'i').test(clean)) {
             return Number(rule.hue);
@@ -1089,7 +1691,7 @@
       }
     }
 
-    return runtimeConfig.baseHue;
+    return t.baseHue;
   }
 
   function writePaletteVars(el, pal) {
@@ -1112,11 +1714,11 @@
   }
 
   function applySectionPalette(sectionEl) {
+    const t = getEffectiveTokens();
     const hue = resolveSectionHue(sectionEl);
-    const pal = paletteForHue(hue);
+    const pal = paletteForHue(hue, t.accentSaturation);
     writePaletteVars(sectionEl, pal);
 
-    // HA 2024.10+: elke hui-heading-card in een section krijgt mogelijk eigen sub-sectiekleur
     if (sectionEl.shadowRoot) {
       let currentPal = pal;
       const children = sectionEl.shadowRoot.querySelectorAll('hui-card, hui-heading-card');
@@ -1128,22 +1730,22 @@
           const hCfg = innerHeading._config || innerHeading.config;
           let hText = (hCfg && hCfg.heading) || '';
           if (!hText && innerHeading.shadowRoot) {
-            const t = innerHeading.shadowRoot.querySelector('.title, h1, h2, p');
-            if (t) hText = t.textContent || '';
+            const tx = innerHeading.shadowRoot.querySelector('.title, h1, h2, p');
+            if (tx) hText = tx.textContent || '';
           }
-          if (runtimeConfig.multiSectionColors && hText.trim()) {
+          if (t.multiSectionColors && hText.trim()) {
             const clean = hText.trim().toLowerCase();
             let matched = false;
-            for (const rule of runtimeConfig.sectionRules) {
+            for (const rule of t.sectionRules) {
               try {
                 if (rule.match && new RegExp(rule.match, 'i').test(clean)) {
-                  currentPal = paletteForHue(rule.hue);
+                  currentPal = paletteForHue(rule.hue, t.accentSaturation);
                   matched = true;
                   break;
                 }
               } catch {}
             }
-            if (!matched) currentPal = paletteForHue(runtimeConfig.baseHue);
+            if (!matched) currentPal = paletteForHue(t.baseHue, t.accentSaturation);
           }
         }
         writePaletteVars(child, currentPal);
@@ -1154,7 +1756,8 @@
   function applyCardOverridePalette(cardEl) {
     const cfg = cardEl._config || cardEl.config;
     if (!cfg || cfg.vj_hue === undefined) return;
-    writePaletteVars(cardEl, paletteForHue(Number(cfg.vj_hue)));
+    const t = getEffectiveTokens();
+    writePaletteVars(cardEl, paletteForHue(Number(cfg.vj_hue), t.accentSaturation));
   }
 
   const styledRoots = new WeakSet();
@@ -1162,6 +1765,7 @@
 
   function injectStyleIntoRoot(host) {
     if (!isVjThemeActive() || !host || !host.shadowRoot) return;
+    if (host.tagName === 'VJ-STUDIO-PANEL') return;
     const root = host.shadowRoot;
     observedHosts.add(host);
 
@@ -1228,112 +1832,234 @@
     return root;
   };
 
-  function openThemeStudioModal() {
-    if (document.getElementById('vj-ha-theme-modal')) return;
-    const overlay = document.createElement('div');
-    overlay.id = 'vj-ha-theme-modal';
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(12,11,10,0.86);display:flex;align-items:center;justify-content:center;padding:20px;font-family:"JetBrains Mono",monospace;';
+  // --- Floating Overlay Dock (tweaken op elk live dashboard) ---
+  function refreshDockIfOpen() {
+    const dock = document.getElementById('vj-overlay-dock');
+    if (dock) {
+      dock.remove();
+      openOverlayDock();
+    }
+  }
 
-    const box = document.createElement('div');
-    box.style.cssText = 'width:100%;max-width:520px;max-height:86vh;display:grid;grid-template-rows:44px 1fr 52px;background:#1f1e1d;color:#eae7e3;';
+  function openOverlayDock() {
+    if (document.getElementById('vj-overlay-dock')) return;
+    const cfg = getConfig();
+    const active = getActivePreset(cfg);
+    const t = cloneTokens(active.tokens);
 
-    const header = document.createElement('div');
-    header.style.cssText = 'background:#191817;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1px solid #2b2a28;';
-    header.innerHTML = '<span>VJ Studio · Theme View Kleuren</span>';
+    const dock = document.createElement('div');
+    dock.id = 'vj-overlay-dock';
+    dock.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99998;width:320px;background:#1f1e1d;color:#eae7e3;border:1px solid #2f2d2a;font-family:"JetBrains Mono",monospace;display:flex;flex-direction:column;';
+
+    const head = document.createElement('div');
+    head.style.cssText = 'background:#191817;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2b2a28;font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;';
+    head.innerHTML = '<span>VJ Studio · Live Dock</span>';
 
     const closeBtn = document.createElement('button');
-    closeBtn.textContent = 'SLUIT [ESC]';
-    closeBtn.style.cssText = 'background:#2b2a28;color:#eae7e3;border:none;padding:7px 12px;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:800;cursor:pointer;';
-    closeBtn.onclick = () => overlay.remove();
-    header.appendChild(closeBtn);
+    closeBtn.textContent = '×';
+    closeBtn.style.cssText = 'background:#2b2a28;color:#eae7e3;border:none;width:22px;height:22px;cursor:pointer;font-weight:800;';
+    closeBtn.onclick = () => dock.remove();
+    head.appendChild(closeBtn);
+    dock.appendChild(head);
 
     const body = document.createElement('div');
-    body.style.cssText = 'padding:16px;overflow:auto;display:flex;flex-direction:column;gap:12px;';
+    body.style.cssText = 'padding:12px;display:flex;flex-direction:column;gap:10px;font-size:11px;';
 
-    const baseRow = document.createElement('div');
-    baseRow.style.cssText = 'background:#262523;padding:14px;display:flex;flex-direction:column;gap:10px;';
-    baseRow.innerHTML = `
-      <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;text-transform:uppercase;color:#8a8680;">
-        <span>Basis Theme Hue</span>
-        <span id="vj-m-base-val" style="color:#fff;">${runtimeConfig.baseHue}°</span>
-      </div>
-      <input id="vj-m-base-range" type="range" min="0" max="360" value="${runtimeConfig.baseHue}" style="width:100%;accent-color:var(--vj-accent-1);" />
-    `;
-    body.appendChild(baseRow);
-
-    const rulesWrap = document.createElement('div');
-    rulesWrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;';
-
-    runtimeConfig.sectionRules.forEach((rule, idx) => {
-      const pal = paletteForHue(rule.hue);
-      const row = document.createElement('div');
-      row.style.cssText = 'background:#262523;padding:12px 14px;display:grid;grid-template-columns:12px 1fr 120px 44px;align-items:center;gap:12px;';
-      row.innerHTML = `
-        <span class="vj-sw" style="width:12px;height:12px;background:${pal.a1};display:block;"></span>
-        <div>
-          <div style="font-size:12px;font-weight:700;color:#fff;">${rule.label}</div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8a8680;">${rule.match}</div>
-        </div>
-        <input type="range" min="0" max="360" value="${rule.hue}" data-idx="${idx}" style="width:100%;" />
-        <span class="vj-hv" style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;text-align:right;color:#fff;">${rule.hue}°</span>
-      `;
-      const range = row.querySelector('input');
-      const sw = row.querySelector('.vj-sw');
-      const hv = row.querySelector('.vj-hv');
-      range.oninput = () => {
-        const nextHue = Number(range.value);
-        runtimeConfig.sectionRules[idx].hue = nextHue;
-        sw.style.background = paletteForHue(nextHue).a1;
-        hv.textContent = nextHue + '°';
-        saveConfig(runtimeConfig);
-      };
-      rulesWrap.appendChild(row);
+    const presetRow = document.createElement('select');
+    presetRow.style.cssText = 'background:#232220;color:#eae7e3;border:none;padding:8px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;';
+    cfg.presets.forEach((p) => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = p.name;
+      if (p.id === cfg.activePresetId) opt.selected = true;
+      presetRow.appendChild(opt);
     });
-    body.appendChild(rulesWrap);
-
-    const footer = document.createElement('div');
-    footer.style.cssText = 'background:#191817;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #2b2a28;';
-    const resetBtn = document.createElement('button');
-    resetBtn.textContent = 'HERSTEL STANDAARD';
-    resetBtn.style.cssText = 'background:#2b2a28;color:#bab6b0;border:none;padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:800;cursor:pointer;';
-    resetBtn.onclick = () => { resetConfig(); overlay.remove(); openThemeStudioModal(); };
-
-    const doneBtn = document.createElement('button');
-    doneBtn.textContent = 'GEREED';
-    doneBtn.style.cssText = 'background:var(--vj-accent-1,#c8a21a);color:#191817;border:none;padding:8px 16px;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:800;cursor:pointer;';
-    doneBtn.onclick = () => overlay.remove();
-
-    footer.appendChild(resetBtn);
-    footer.appendChild(doneBtn);
-
-    box.appendChild(header);
-    box.appendChild(body);
-    box.appendChild(footer);
-    overlay.appendChild(box);
-    document.body.appendChild(overlay);
-
-    const baseRange = box.querySelector('#vj-m-base-range');
-    const baseVal = box.querySelector('#vj-m-base-val');
-    baseRange.oninput = () => {
-      runtimeConfig.baseHue = Number(baseRange.value);
-      baseVal.textContent = runtimeConfig.baseHue + '°';
-      saveConfig(runtimeConfig);
+    presetRow.onchange = () => {
+      const next = getConfig();
+      next.activePresetId = presetRow.value;
+      previewConfig(next);
     };
+    body.appendChild(presetRow);
+
+    function addRange(label, key, min, max, unit) {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'background:#232220;padding:8px 10px;display:flex;flex-direction:column;gap:5px;';
+      const top = document.createElement('div');
+      top.style.cssText = 'display:flex;justify-content:space-between;font-size:10px;color:#bab6b0;';
+      const vSpan = document.createElement('span');
+      vSpan.style.color = '#fff';
+      vSpan.textContent = t[key] + unit;
+      top.innerHTML = '<span>' + label + '</span>';
+      top.appendChild(vSpan);
+      const inp = document.createElement('input');
+      inp.type = 'range';
+      inp.min = String(min);
+      inp.max = String(max);
+      inp.value = String(t[key]);
+      inp.style.cssText = 'width:100%;accent-color:var(--vj-accent-1,#c8a21a);';
+      inp.oninput = () => {
+        const val = Number(inp.value);
+        vSpan.textContent = val + unit;
+        const next = getConfig();
+        const ap = next.presets.find((p) => p.id === next.activePresetId);
+        if (ap) {
+          ap.tokens[key] = val;
+          previewConfig(next);
+        }
+      };
+      wrap.appendChild(top);
+      wrap.appendChild(inp);
+      body.appendChild(wrap);
+    }
+
+    addRange('Corner Radius', 'borderRadius', 0, 24, 'px');
+    addRange('Kaart Gap', 'cardGap', 2, 28, 'px');
+    addRange('View Padding', 'viewPadding', 4, 48, 'px');
+    addRange('Font Schaal', 'fontScale', 80, 125, '%');
+    addRange('Border Dikte', 'borderWidth', 0, 3, 'px');
+
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px;';
+
+    const inspBtn = document.createElement('button');
+    inspBtn.textContent = 'INSPECTEER';
+    inspBtn.style.cssText = 'background:#2b2a28;color:#eae7e3;border:none;padding:9px;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:800;cursor:pointer;';
+    inspBtn.onclick = () => {
+      startElementInspector((tagName) => {
+        const tip = document.getElementById('vj-dock-insp-tag');
+        if (tip) tip.textContent = 'Gekozen: <' + tagName.toLowerCase() + '>';
+      });
+    };
+
+    const saveBtn = document.createElement('button');
+    saveBtn.textContent = 'OPSLAAN NAAR HA';
+    saveBtn.style.cssText = 'background:var(--vj-accent-1,#c8a21a);color:#191817;border:none;padding:9px;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:800;cursor:pointer;';
+    saveBtn.onclick = async () => {
+      saveBtn.textContent = 'OPSLAAN...';
+      const r = await saveToServer(getConfig());
+      saveBtn.textContent = r.ok ? 'OPGESLAGEN ✓' : 'FOUT';
+      setTimeout(() => { saveBtn.textContent = 'OPSLAAN NAAR HA'; }, 1600);
+    };
+
+    actions.appendChild(inspBtn);
+    actions.appendChild(saveBtn);
+    body.appendChild(actions);
+
+    const inspTag = document.createElement('div');
+    inspTag.id = 'vj-dock-insp-tag';
+    inspTag.style.cssText = 'font-size:10px;color:#8a8680;text-align:center;';
+    inspTag.textContent = 'Open VJ Studio in sidebar voor alle opties';
+    body.appendChild(inspTag);
+
+    dock.appendChild(body);
+    document.body.appendChild(dock);
+  }
+
+  function toggleOverlayDock() {
+    const existing = document.getElementById('vj-overlay-dock');
+    if (existing) existing.remove();
+    else openOverlayDock();
+  }
+
+  // --- Click-to-Inspect Element Picker ---
+  function startElementInspector(onPick) {
+    if (inspectorActive) return;
+    inspectorActive = true;
+    inspectorCallback = typeof onPick === 'function' ? onPick : null;
+    let lastEl = null;
+
+    const banner = document.createElement('div');
+    banner.id = 'vj-inspector-banner';
+    banner.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100000;background:#191817;color:#eae7e3;border:1px solid var(--vj-accent-1,#c8a21a);padding:8px 14px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;';
+    banner.textContent = 'Klik op een Home Assistant blok om de tagnaam te inspecteren (ESC = annuleren)';
+    document.body.appendChild(banner);
+
+    function findDeepElement(x, y) {
+      let docOrRoot = document;
+      let el = docOrRoot.elementFromPoint(x, y);
+      while (el && el.shadowRoot) {
+        const inner = el.shadowRoot.elementFromPoint(x, y);
+        if (!inner || inner === el) break;
+        el = inner;
+      }
+      return el;
+    }
+
+    function cleanup() {
+      inspectorActive = false;
+      if (lastEl) lastEl.classList.remove('vj-inspector-highlight');
+      banner.remove();
+      window.removeEventListener('mousemove', onMove, true);
+      window.removeEventListener('click', onClick, true);
+      window.removeEventListener('keydown', onKey, true);
+    }
+
+    function onMove(e) {
+      const el = findDeepElement(e.clientX, e.clientY);
+      if (!el || el.closest && el.closest('#vj-overlay-dock')) return;
+      if (lastEl && lastEl !== el) lastEl.classList.remove('vj-inspector-highlight');
+      el.classList.add('vj-inspector-highlight');
+      lastEl = el;
+      const rootHost = el.getRootNode && el.getRootNode().host;
+      const hostName = rootHost ? rootHost.tagName : el.tagName;
+      banner.textContent = '<' + hostName.toLowerCase() + '> → ' + el.tagName.toLowerCase() + ' (klik om te kopiëren)';
+    }
+
+    function onClick(e) {
+      if (e.target && e.target.closest && e.target.closest('#vj-overlay-dock')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const el = lastEl || findDeepElement(e.clientX, e.clientY);
+      const rootHost = el && el.getRootNode && el.getRootNode().host;
+      const hostTag = rootHost ? rootHost.tagName : (el ? el.tagName : 'HA-CARD');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('/* ' + hostTag + ' */').catch(() => {});
+      }
+      cleanup();
+      if (inspectorCallback) inspectorCallback(hostTag, el ? el.tagName : hostTag);
+    }
+
+    function onKey(e) {
+      if (e.key === 'Escape') cleanup();
+    }
+
+    window.addEventListener('mousemove', onMove, true);
+    window.addEventListener('click', onClick, true);
+    window.addEventListener('keydown', onKey, true);
   }
 
   window.addEventListener('keydown', (e) => {
     if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'v') {
-      openThemeStudioModal();
-    } else if (e.key === 'Escape') {
-      const m = document.getElementById('vj-ha-theme-modal');
-      if (m) m.remove();
+      toggleOverlayDock();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (runtimeConfig.mobileOverrides && runtimeConfig.mobileOverrides.enabled) {
+      applyGlobalTokens();
+      refreshAllHosts();
     }
   });
 
   window.VJStudioHA = {
-    openThemeStudio: openThemeStudioModal,
-    reset: resetConfig,
-    getConfig: () => runtimeConfig
+    version: '2.0.0',
+    fontOptions: FONT_OPTIONS,
+    builtInPresets: BUILTIN_PRESETS,
+    defaultTokens: DEFAULT_TOKENS,
+    getConfig,
+    getEffectiveTokens,
+    previewConfig,
+    saveToServer,
+    resetOnServer,
+    syncFromServer,
+    paletteForHue,
+    toggleOverlayDock,
+    openThemeStudio: toggleOverlayDock,
+    startElementInspector,
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    }
   };
 
   function boot() {
@@ -1350,6 +2076,13 @@
       childList: true,
       subtree: true
     });
+
+    let syncAttempts = 0;
+    const syncTimer = setInterval(async () => {
+      syncAttempts++;
+      const ok = await syncFromServer();
+      if (ok || syncAttempts > 30) clearInterval(syncTimer);
+    }, 500);
   }
 
   if (document.readyState === 'loading') {
