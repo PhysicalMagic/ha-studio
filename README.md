@@ -1,6 +1,11 @@
-# VJ Studio — Home Assistant Theme, Sidebar Editor & Multi-Hue Engine (v2.0.3)
+# VJ Studio — Home Assistant Theme, Sidebar Editor & Multi-Hue Engine (v2.0.4)
 
 Minimalistisch, volledig aanpasbaar **Flat & No-Border Design System** voor Home Assistant — werkt automatisch op **desktop, wandtablet én de iOS/Android Companion App**.
+
+## Nieuw in v2.0.4
+- **4 Aparte Hoek-Radii (`0–24px`)**: `Knop Radius (Button-Cards)`, `Badge & Chip Radius`, `Kaart-Control Radius` (thermometer/kleur-knoppen in lampkaarten) en `Slider Corner Radius` zijn volledig gesplitst én losgekoppeld van de kaart `Corner Radius`.
+- **Slider Hoogte tot `48px`**: vergroot sliders tot exact dezelfde hoogte als de actieknoppen naast je sliders (`36–42px`), ook strak `0px` hoekig.
+- **Button-Card Eigen Kleuren Behouden**: nieuwe instelling (`Eigen Kleur` / `Forceer Grijs`) waarmee `button-card`s met eigen `background-color` of state-kleur (zoals oplopende helderheidstinten) hun kleur behouden en ongestylede knoppen netjes grijs blijven.
 
 ## Nieuw in v2.0.3
 - **Kaart Gap vs. Element Gap gesplitst**: `Kaart Gap` regelt nu **alleen** de ruimte *tussen* kaarten; met `Kaart Element Gap (Binnenin)` stel je de onderlinge ruimte *in* een kaart (icoon, tekst, slider) los in.

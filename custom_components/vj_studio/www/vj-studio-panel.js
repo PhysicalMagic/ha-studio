@@ -1,6 +1,6 @@
 /**
  * VJ Studio — Home Assistant Sidebar Theme & Layout Editor Panel (<vj-studio-panel>)
- * Versie: 2.0.3
+ * Versie: 2.0.4
  */
 (() => {
   if (customElements.get('vj-studio-panel')) return;
@@ -80,7 +80,7 @@
             description: 'Standaard profiel',
             builtIn: true,
             tokens: {
-              borderRadius: 0, buttonRadius: 0, iconRadius: 0,
+              borderRadius: 0, buttonRadius: 0, badgeRadius: 0, controlRadius: 0, sliderRadius: 0, iconRadius: 0,
               cardGap: 12, cardInnerGap: 10, sectionGap: 28, sectionColumnGap: 28, sectionRowGap: 28, viewPadding: 28,
               cardPadding: 14, cardPaddingX: 14, cardPaddingY: 14, listGap: 6, cardMargin: 0,
               borderWidth: 0, borderColor: '#2b2a28', dividerVisible: false,
@@ -89,7 +89,7 @@
               sidebarBg: '#191817', headerBg: '#191817',
               fontFamily: 'jetbrains', fontScale: 100, letterSpacing: 0,
               uppercaseHeaders: true, uppercaseTitles: false, headingWeight: 800, bodyWeight: 600,
-              sliderStyle: 'bar', sliderHeight: 18, forceAccentSliders: true,
+              sliderStyle: 'bar', sliderHeight: 18, forceAccentSliders: true, respectButtonColors: true,
               monochromeSettingsIcons: true, graphLineWidth: 2, graphFillOpacity: 0.14,
               baseHue: 84, accentSaturation: 100, multiSectionColors: true, sectionRules: []
             }
@@ -606,9 +606,9 @@
       `;
     }
 
-    _toggleCard(label, key, optTrue, optFalse, hint = '') {
+    _toggleCard(label, key, optTrue, optFalse, hint = '', defaultVal = false) {
       const t = this._tokens();
-      const val = Boolean(t[key]);
+      const val = t[key] === undefined ? Boolean(defaultVal) : Boolean(t[key]);
       return `
         <div class="ctrl-card">
           <div class="ctrl-top">
@@ -635,12 +635,18 @@
         const sideItemBorderCol = t.sidebarItemBorderColor || t.canvasBg || '#191817';
         const headBorderCol = t.headerBorderColor || '#242321';
         const sideBorderCol = t.sidebarBorderColor || '#242321';
+        const bdgRad = t.badgeRadius ?? t.buttonRadius ?? 0;
+        const ctrlRad = t.controlRadius ?? t.buttonRadius ?? 0;
+        const sldRad = t.sliderRadius ?? 0;
         body.innerHTML = `
           <div>
             <div class="sec-title">Hoeken &amp; Vorm</div>
             <div class="grid-2">
-              ${this._rangeCard('Corner Radius (Kaarten)', 'borderRadius', 0, 24, 1, 'px', '0px = volledig strak en hoekig')}
-              ${this._rangeCard('Knop & Badge Radius', 'buttonRadius', 0, 24, 1, 'px', 'Geldt voor button-cards, knoppen en chips')}
+              ${this._rangeCard('Corner Radius (Kaarten)', 'borderRadius', 0, 24, 1, 'px', '0px = volledig strak en hoekig voor tegels/kaarten')}
+              ${this._rangeCard('Knop Radius (Button-Cards)', 'buttonRadius', 0, 24, 1, 'px', 'Alleen voor button-cards en ha-buttons')}
+              ${this._rangeCard('Badge &amp; Chip Radius', 'badgeRadius', 0, 24, 1, 'px', 'Alleen voor status-badges en Mushroom chips', bdgRad)}
+              ${this._rangeCard('Kaart-Control Radius', 'controlRadius', 0, 24, 1, 'px', 'Kleine actieknoppen in lampkaarten (thermometer, kleur)', ctrlRad)}
+              ${this._rangeCard('Slider Corner Radius', 'sliderRadius', 0, 24, 1, 'px', 'Hoeken van sliders (volledig los van kaart-hoeken)', sldRad)}
               ${this._rangeCard('Icoon-vak Radius', 'iconRadius', 0, 24, 1, 'px', 'Vierkant of rond voor lamp-, Mushroom- en instellingen-iconen')}
               ${this._rangeCard('Border Dikte', 'borderWidth', 0, 3, 1, 'px', '0px = strikt no-border beleid')}
             </div>
@@ -834,7 +840,7 @@
       if (this._activeTab === 'sliders') {
         body.innerHTML = `
           <div>
-            <div class="sec-title">Sliders &amp; Bediening</div>
+            <div class="sec-title">Sliders, Knoppen &amp; Bediening</div>
             <div class="grid-2">
               <div class="ctrl-card">
                 <div class="ctrl-top">
@@ -847,9 +853,10 @@
                   <button type="button" class="seg-opt ${t.sliderStyle === 'minimal' ? 'is-active' : ''}" data-token-choice="sliderStyle:minimal">Min</button>
                 </div>
               </div>
-              ${this._rangeCard('Slider Hoogte', 'sliderHeight', 6, 28, 1, 'px')}
-              ${this._toggleCard('Accent Kleur op Lamp-Sliders', 'forceAccentSliders', 'Forceren', 'HA Kleur', 'Vervangt standaard oranje lamp-kleuren door jouw sectie-accent')}
-              ${this._toggleCard('Instellingen &amp; Systeem Iconen', 'monochromeSettingsIcons', 'Monochroom', 'Origineel', 'Dempt felle regenboog-cirkels naar vlakke grijze vierkanten')}
+              ${this._rangeCard('Slider Hoogte', 'sliderHeight', 6, 48, 1, 'px', 'Tot 48px zodat sliders exact even hoog kunnen als kaart-knoppen (ca. 36–42px)')}
+              ${this._toggleCard('Accent Kleur op Lamp-Sliders', 'forceAccentSliders', 'Forceren', 'HA Kleur', 'Vervangt standaard oranje lamp-kleuren door jouw sectie-accent', true)}
+              ${this._toggleCard('Button-Card Eigen Kleur', 'respectButtonColors', 'Eigen Kleur', 'Forceer Grijs', 'Behoudt eigen state-/achtergrondkleuren op button-cards; gebruikt grijs als standaard zonder kleur', true)}
+              ${this._toggleCard('Instellingen &amp; Systeem Iconen', 'monochromeSettingsIcons', 'Monochroom', 'Origineel', 'Dempt felle regenboog-cirkels naar vlakke grijze vierkanten', true)}
             </div>
           </div>
           <div>
@@ -972,10 +979,14 @@
       const cPad = `${cPadY} ${cPadX}`;
       const rad = `${t.borderRadius}px`;
       const bRad = `${t.buttonRadius ?? t.borderRadius}px`;
+      const badgeRad = `${t.badgeRadius ?? t.buttonRadius ?? 0}px`;
+      const ctrlRad = `${t.controlRadius ?? t.buttonRadius ?? 0}px`;
+      const slRad = Math.max(0, Number(t.sliderRadius ?? 0));
       const iRad = `${t.iconRadius ?? t.borderRadius}px`;
       const slH = Number(t.sliderHeight || 18);
       const isLine = t.sliderStyle === 'line';
       const isMin = t.sliderStyle === 'minimal';
+      const keepBtnCol = t.respectButtonColors !== false;
       const sidebarBg = t.sidebarBg || t.canvasBg;
       const headerBg = t.headerBg || t.canvasBg;
       const headLine = t.dividerVisible ? `1px solid ${t.headerBorderColor || '#242321'}` : 'none';
@@ -1030,7 +1041,6 @@
         return;
       }
 
-      const slRad = Math.min(Number(t.borderRadius), Math.floor(slH / 2));
       const trackBg = isLine ? 'transparent' : '#2b2a28';
       const fillH = isLine ? 2 : (isMin ? 6 : slH);
       const fillColor = t.forceAccentSliders ? (isLine ? pal.a1 : pal.a4) : '#d89b52';
@@ -1050,12 +1060,17 @@
               <span style="font-size:10px;font-weight:700;color:#8a8680;">KLIMAAT</span>
             </div>
             <div style="${baseStyle}">
+              <div style="display:flex;flex-wrap:wrap;gap:${gap};">
+                <span style="background:${t.cardBg};border:${border};border-radius:${badgeRad};padding:5px 10px;font-size:${10 * scale}px;color:#eae7e3;">Florian · Home</span>
+                <span style="background:${t.cardBg};border:${border};border-radius:${badgeRad};padding:5px 10px;font-size:${10 * scale}px;color:#eae7e3;">19.4 °C</span>
+              </div>
+
               <div>
                 <div style="font-size:${10.5 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};letter-spacing:0.09em;color:${pal.a1};margin-bottom:8px;">Buttons</div>
                 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:${gap};">
-                  <div style="background:${pal.a8};color:${pal.a1};border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">DAG STAND</div>
-                  <div style="background:${t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">NACHT</div>
-                  <div style="background:${t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">ALLES UIT</div>
+                  <div style="background:${keepBtnCol ? pal.a8 : t.cardBg};color:${keepBtnCol ? pal.a1 : '#eae7e3'};border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">25% GEEL</div>
+                  <div style="background:${keepBtnCol ? '#4a3d14' : t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">75% FEL</div>
+                  <div style="background:${t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">STANDAARD</div>
                 </div>
               </div>
 
@@ -1067,16 +1082,19 @@
                     { name: 'Nok Voor', pct: 42 }
                   ].map((lt) => `
                     <div style="background:${t.cardBg};border:${border};border-radius:${rad};padding:${cPad};display:flex;align-items:center;justify-content:space-between;gap:${innerGap};">
-                      <div style="display:flex;align-items:center;gap:${innerGap};">
-                        <div style="width:28px;height:28px;background:${pal.a8};color:${pal.a1};border-radius:${iRad};display:grid;place-items:center;font-size:12px;">●</div>
+                      <div style="display:flex;align-items:center;gap:${innerGap};min-width:0;">
+                        <div style="width:28px;height:28px;background:${pal.a8};color:${pal.a1};border-radius:${iRad};display:grid;place-items:center;font-size:12px;flex-shrink:0;">●</div>
                         <div>
                           <div style="font-size:${12.5 * scale}px;font-weight:${t.bodyWeight};color:#eae7e3;text-transform:${titleTransform};">${lt.name}</div>
                           <div style="font-size:${10 * scale}px;color:#8a8680;">${lt.pct}%</div>
                         </div>
                       </div>
-                      <div style="width:110px;height:${slH}px;background:${trackBg};border-radius:${slRad}px;position:relative;overflow:hidden;display:flex;align-items:center;">
-                        ${isLine ? '<div style="position:absolute;left:0;right:0;height:2px;background:#494642;"></div>' : ''}
-                        <div style="width:${lt.pct}%;height:${fillH}px;background:${fillColor};border-radius:${slRad}px;"></div>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <div style="width:92px;height:${slH}px;background:${trackBg};border-radius:${slRad}px;position:relative;overflow:hidden;display:flex;align-items:center;">
+                          ${isLine ? '<div style="position:absolute;left:0;right:0;height:2px;background:#494642;"></div>' : ''}
+                          <div style="width:${lt.pct}%;height:${fillH}px;background:${fillColor};border-radius:${slRad}px;"></div>
+                        </div>
+                        <div style="width:36px;height:36px;background:#2b2a28;color:#eae7e3;border-radius:${ctrlRad};display:grid;place-items:center;font-size:11px;">☼</div>
                       </div>
                     </div>
                   `).join('')}
