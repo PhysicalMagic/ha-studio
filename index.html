@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VJ Studio HA — Home Assistant Theme &amp; Multi-Hue Studio</title>
+  <meta name="description" content="Bouw en configureer het VJ Studio vlakke, borderless thema en de zelfstandige frontend-plugin voor Home Assistant (Desktop &amp; Mobiele App)." />
+  <meta name="theme-color" content="#191817" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --theme-hue: 84;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --bg-canvas: #191817;
+      --bg-panel: #1d1c1b;
+      --bg-recess: #161514;
+      --bg-card: #232220;
+      --bg-menu: #282724;
+      --bg-hover: #2d2b28;
+      --bg-control: #33312e;
+      --shape-idle: #494642;
+
+      --text-pure: #ffffff;
+      --text-main: #eae7e3;
+      --text-sub: #bab6b0;
+      --text-muted: #8a8680;
+      --text-dim: #5e5b56;
+
+      --accent-1: oklch(0.730 0.155 var(--theme-hue));
+      --accent-2: oklch(0.620 0.135 var(--theme-hue));
+      --accent-4: oklch(0.470 0.105 var(--theme-hue));
+      --accent-8: oklch(0.240 0.032 var(--theme-hue));
+
+      --danger-bg: #3b1918;
+      --danger-fg: #f08a82;
+      --ha-card-gap: 12px;
+      --ha-sec-gap: 24px;
+      --ha-view-pad: 28px;
+      --ha-card-pad: 14px;
+      --ha-radius: 0px;
+      --ha-border: none;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none !important;
+      scrollbar-width: thin;
+      scrollbar-color: #3d3a36 #191817;
+    }
+
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-track { background: #191817; }
+    *::-webkit-scrollbar-thumb { background: #3d3a36; border: none; }
+    *::-webkit-scrollbar-thumb:hover { background: var(--accent-4); }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      background-color: var(--bg-hover);
+      color: var(--text-pure);
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* SHELL: minimale 1px scheiding alleen tussen hoofd-oppervlakken */
+    .app-shell {
+      display: grid;
+      grid-template-rows: 44px 1fr;
+      height: 100vh;
+      width: 100vw;
+      background-color: var(--bg-canvas);
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid #252422;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      padding: 0 18px;
+      height: 44px;
+      position: relative;
+      z-index: 120;
+      user-select: none;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+      height: 100%;
+      justify-self: start;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-pure);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 18px;
+      height: 18px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-accent {
+      color: var(--accent-1);
+    }
+
+    .menubar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .menu-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-btn {
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background-color 80ms linear, color 80ms linear;
+    }
+
+    .menu-btn:hover,
+    .menu-btn.is-open {
+      background-color: var(--bg-card);
+      color: var(--text-pure);
+    }
+
+    .menu-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 230px;
+      background-color: var(--bg-menu);
+      display: none;
+      flex-direction: column;
+      padding: 4px;
+      gap: 2px;
+      z-index: 200;
+    }
+
+    .menu-dropdown.is-open {
+      display: flex;
+    }
+
+    .dd-action {
+      padding: 9px 12px;
+      background-color: transparent;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      white-space: nowrap;
+      transition: background-color 70ms linear, color 70ms linear;
+    }
+
+    .dd-action:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-pure);
+    }
+
+    .dd-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      justify-self: center;
+    }
+
+    .suite-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .switch-tab {
+      height: 28px;
+      padding: 0 12px;
+      background-color: var(--bg-card);
+      color: var(--text-sub);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 90ms linear, color 90ms linear;
+    }
+
+    .switch-tab:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-pure);
+    }
+
+    .switch-tab.is-active {
+      background-color: var(--accent-8);
+      color: var(--accent-1);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-self: end;
+    }
+
+    .top-action-btn {
+      height: 28px;
+      padding: 0 12px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 90ms linear, color 90ms linear;
+    }
+
+    .top-action-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-pure);
+    }
+
+    .top-action-btn.is-primary {
+      background-color: var(--accent-1);
+      color: #191817;
+    }
+
+    .top-action-btn.is-primary:hover {
+      background-color: var(--text-pure);
+      color: #191817;
+    }
+
+    /* WORKSPACE */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      min-height: 0;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+    }
+
+    /* STAGE (LEFT) */
+    .stage-pane {
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .stage-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HOME ASSISTANT DESKTOP SIMULATOR — LOSSE VLAKKEN, GEEN BORDERS */
+    .ha-desktop-frame {
+      flex: 1;
+      min-height: 100%;
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      background-color: var(--bg-canvas);
+    }
+
+    .ha-desktop-frame.is-collapsed-sidebar {
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    /* Minimalistische onverpakte sidebar zoals in Coloartura screenshot */
+    .ha-sidebar {
+      background-color: var(--bg-canvas);
+      border-right: 1px solid #242321;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .ha-sb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 12px;
+    }
+
+    .ha-sb-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .ha-sb-toggle {
+      width: 24px;
+      height: 24px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ha-sb-toggle:hover {
+      background-color: var(--bg-card);
+      color: var(--text-pure);
+    }
+
+    .ha-sb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ha-sb-item {
+      height: 32px;
+      padding: 0 10px;
+      background-color: transparent;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      border-left: 2px solid transparent;
+      transition: color 80ms linear, background-color 80ms linear;
+    }
+
+    .ha-sb-item:hover {
+      color: var(--text-pure);
+      background-color: rgba(255, 255, 255, 0.025);
+    }
+
+    .ha-sb-item.is-active {
+      color: var(--accent-1);
+      border-left-color: var(--accent-1);
+      background-color: transparent;
+    }
+
+    .ha-sb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ha-sb-icon {
+      width: 14px;
+      text-align: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+
+    .ha-sb-count {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 5px;
+      background-color: var(--bg-card);
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ha-main-area {
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: var(--ha-view-pad) calc(var(--ha-view-pad) + 6px) 36px;
+      gap: 22px;
+    }
+
+    /* TOP VIEW BAR (LOSSE FLAT NAVIGATIE) */
+    .ha-top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #242321;
+    }
+
+    .ha-view-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .ha-view-tab {
+      height: 30px;
+      padding: 0 12px;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 80ms linear, color 80ms linear;
+    }
+
+    .ha-view-tab:hover {
+      background-color: var(--bg-card);
+      color: var(--text-pure);
+    }
+
+    .ha-view-tab.is-active {
+      background-color: var(--accent-8);
+      color: var(--accent-1);
+    }
+
+    .ha-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ha-icon-btn {
+      width: 30px;
+      height: 30px;
+      background-color: var(--bg-card);
+      color: var(--text-sub);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ha-icon-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-pure);
+    }
+
+    /* STATUS BADGES: LOSSE VLAKKE TEGELS */
+    .ha-badges-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ha-badge-cell {
+      background-color: var(--bg-card);
+      border: var(--ha-border);
+      border-radius: var(--ha-radius);
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ha-badge-lbl {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .ha-badge-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--sec-a1, var(--text-pure));
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* HA SECTIONS COLUMNS — RUIM & LUCHTIG */
+    .ha-sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .ha-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ha-sec-gap);
+    }
+
+    /* SECTIE ZONDER KADER: KLEURCODE ZIT IN LABEL & SUBTIELE VLAKKEN */
+    .ha-section {
+      --sec-a1: var(--accent-1);
+      --sec-a2: var(--accent-2);
+      --sec-a4: var(--accent-4);
+      --sec-a8: var(--accent-8);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ha-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+
+    .ha-section-head:hover .ha-section-title {
+      color: var(--text-pure);
+    }
+
+    .ha-section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ha-section-swatch {
+      width: 6px;
+      height: 6px;
+      background-color: var(--sec-a1);
+      flex-shrink: 0;
+    }
+
+    .ha-section-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--sec-a1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 80ms linear;
+    }
+
+    .ha-section-hue-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ha-section.is-selected .ha-section-hue-tag {
+      color: var(--sec-a1);
+    }
+
+    .ha-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ha-card-gap);
+    }
+
+    .ha-cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ha-card-gap);
+    }
+
+    .ha-cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--ha-card-gap);
+    }
+
+    .ha-cards-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--ha-card-gap);
+    }
+
+    /* LOSSE PLATTE KAARTEN (GRIJZE VLAKKEN OF TONAAL GEKLEURD) */
+    .ha-tile {
+      background-color: var(--card-bg, var(--bg-card));
+      border: var(--ha-border);
+      border-radius: var(--ha-radius);
+      padding: var(--ha-card-pad) 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 54px;
+      transition: background-color 90ms linear;
+    }
+
+    .ha-tile:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .is-tinted-cards .ha-tile.is-on,
+    .is-tinted-cards .ha-sensor-card,
+    .is-tinted-cards .ha-moon-card,
+    .is-tinted-cards .ha-opening-tile.is-open {
+      background-color: var(--sec-a8);
+    }
+
+    .ha-tile-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ha-tile-icon-box {
+      width: 28px;
+      height: 28px;
+      background-color: var(--bg-control);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .ha-tile.is-on .ha-tile-icon-box {
+      background-color: var(--sec-a8);
+      color: var(--sec-a1);
+    }
+
+    .is-tinted-cards .ha-tile.is-on .ha-tile-icon-box {
+      background-color: var(--sec-a4);
+      color: #191817;
+    }
+
+    .ha-tile.is-error {
+      background-color: #261b1a;
+    }
+
+    .ha-tile.is-error .ha-tile-icon-box {
+      background-color: var(--danger-bg);
+      color: var(--danger-fg);
+    }
+
+    .ha-tile.is-unavailable {
+      background-color: #1e1d1c;
+    }
+
+    .ha-tile.is-unavailable .ha-tile-icon-box {
+      background-color: #252422;
+      color: var(--text-dim);
+    }
+
+    .ha-tile-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ha-desktop-frame,
+    .ha-mobile-shell {
+      font-family: var(--font-mono);
+    }
+
+    .ha-tile-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ha-tile-features {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ha-mini-feat-btn {
+      width: 24px;
+      height: 24px;
+      background-color: var(--bg-control);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 80ms linear, color 80ms linear;
+    }
+
+    .ha-mini-feat-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-pure);
+    }
+
+    .ha-opening-tile {
+      background-color: var(--bg-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      min-height: 92px;
+      transition: background-color 80ms linear, color 80ms linear;
+    }
+
+    .ha-opening-tile:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .ha-opening-tile.is-open {
+      background-color: var(--sec-a8);
+    }
+
+    .ha-opening-icon {
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ha-opening-tile.is-open .ha-opening-icon {
+      color: var(--sec-a1);
+    }
+
+    .ha-opening-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .ha-opening-tile.is-open .ha-opening-name {
+      color: var(--sec-a1);
+    }
+
+    .ha-opening-state {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ha-opening-tile.is-open .ha-opening-state {
+      color: var(--text-pure);
+    }
+
+    .ha-opening-tile,
+    .ha-action-cell,
+    .ha-sensor-card,
+    .ha-moon-card,
+    .ha-tile-icon-box {
+      border-radius: var(--ha-radius);
+    }
+
+    .ha-opening-tile,
+    .ha-action-cell,
+    .ha-sensor-card,
+    .ha-moon-card {
+      border: var(--ha-border);
+    }
+
+    /* COMPARISON MODE: OLD MATERIAL THEME */
+    .is-legacy-material {
+      background-color: #061517 !important;
+    }
+
+    .is-legacy-material .ha-sidebar,
+    .is-legacy-material .ha-main-area {
+      background-color: #061517 !important;
+    }
+
+    .is-legacy-material .ha-sb-item.is-active {
+      background-color: #4b3414 !important;
+      color: #f4b740 !important;
+      border-radius: 999px !important;
+      border-left: none !important;
+    }
+
+    .is-legacy-material .ha-tile,
+    .is-legacy-material .ha-sensor-card,
+    .is-legacy-material .ha-moon-card,
+    .is-legacy-material .ha-opening-tile,
+    .is-legacy-material .ha-action-cell {
+      background-color: #0b2224 !important;
+      border-radius: 18px !important;
+    }
+
+    .is-legacy-material .ha-tile-icon-box,
+    .is-legacy-material .ha-precision-slider,
+    .is-legacy-material .ha-slider-fill,
+    .is-legacy-material .ha-badge-cell {
+      border-radius: 999px !important;
+    }
+
+    /* MOBILE PREVIEW */
+    .ha-mobile-wrap {
+      flex: 1;
+      min-height: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px;
+      background-color: var(--bg-canvas);
+    }
+
+    .ha-mobile-shell {
+      width: 396px;
+      max-width: 100%;
+      min-height: 740px;
+      background-color: var(--bg-canvas);
+      border: 1px solid #2b2927;
+      display: grid;
+      grid-template-rows: 44px 1fr 48px;
+    }
+
+    .ha-mobile-body {
+      background-color: var(--bg-canvas);
+      overflow-y: auto;
+      max-height: 670px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .ha-mobile-body .ha-sections-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .ha-mobile-body .ha-slider-group {
+      width: 132px;
+    }
+
+    .ha-mobile-bottom-nav {
+      background-color: var(--bg-panel);
+      border-top: 1px solid #252422;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 6px;
+    }
+
+    .ha-mob-nav-btn {
+      background-color: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ha-mob-nav-btn.is-active {
+      background-color: var(--accent-8);
+      color: var(--accent-1);
+    }
+
+    /* INSTALL & CODE VIEW */
+    .code-view {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      max-width: 1000px;
+    }
+
+    .code-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      background-color: var(--bg-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-pure);
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    .code-block-wrap {
+      background-color: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-block-head {
+      background-color: #2a2825;
+      padding: 10px 14px;
+      border-bottom: 1px solid #191817;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .code-block-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-pure);
+    }
+
+    .code-block-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .code-pre {
+      background-color: var(--bg-recess);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--text-main);
+      overflow: auto;
+      max-height: 300px;
+      user-select: text;
+      white-space: pre;
+    }
+
+    /* RIGHT INSPECTOR: PLAT, RUSTIG, ZONDER OVERBODIGE 1PX LIJNEN */
+    .inspector {
+      background-color: var(--bg-panel);
+      border-left: 1px solid #252422;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 18px;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .panel-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .panel-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-pure);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preset-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-chip {
+      padding: 8px 8px;
+      background-color: var(--bg-card);
+      color: var(--text-sub);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 80ms linear, color 80ms linear;
+    }
+
+    .preset-chip:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-pure);
+    }
+
+    .preset-chip.is-active {
+      background-color: var(--accent-8);
+      color: var(--accent-1);
+    }
+
+    .swatch-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+    }
+
+    .seg-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .seg-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .seg-btn {
+      min-height: 32px;
+      padding: 6px 8px;
+      background-color: var(--bg-card);
+      color: var(--text-sub);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background-color 80ms linear, color 80ms linear;
+    }
+
+    .seg-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-pure);
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--accent-8);
+      color: var(--accent-1);
+    }
+
+    .insp-slider {
+      position: relative;
+      height: 20px;
+      background-color: var(--bg-card);
+      cursor: ew-resize;
+    }
+
+    .insp-slider-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background-color: var(--accent-4);
+      pointer-events: none;
+    }
+
+    .insp-slider-thumb {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background-color: var(--accent-1);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .insp-slider input[type="range"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+
+    /* PER-SECTIE KLEURREGELS: LOSSE BLOKKEN */
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rule-row {
+      background-color: var(--bg-card);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background-color 80ms linear;
+    }
+
+    .rule-row.is-selected {
+      background-color: var(--bg-hover);
+    }
+
+    .rule-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .rule-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .rule-swatch {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+    }
+
+    .rule-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rule-deg {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-pure);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .rule-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mini-swatches {
+      display: flex;
+      gap: 4px;
+    }
+
+    .mini-sw-btn {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .rule-match-input {
+      background-color: #1c1b1a;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 5px 8px;
+      width: 100%;
+    }
+
+    .rule-match-input:focus {
+      background-color: var(--bg-control);
+      color: var(--text-pure);
+    }
+
+    .export-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .export-btn {
+      min-height: 36px;
+      padding: 8px 10px;
+      background-color: var(--bg-card);
+      color: var(--text-pure);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-align: center;
+      transition: background-color 80ms linear, color 80ms linear;
+    }
+
+    .export-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .export-btn.is-primary {
+      background-color: var(--accent-1);
+      color: #191817;
+      grid-column: 1 / -1;
+    }
+
+    .export-btn.is-primary:hover {
+      background-color: var(--text-pure);
+    }
+
+    /* TOAST */
+    .toast-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 900;
+      background-color: var(--accent-1);
+      color: #191817;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 100ms linear;
+    }
+
+    .toast-bar.is-visible {
+      opacity: 1;
+    }
+
+    @media (max-width: 1120px) {
+      html, body { overflow: auto; }
+      .app-shell { height: auto; min-height: 100vh; }
+      .workspace { grid-template-columns: 1fr; overflow: visible; }
+      .ha-desktop-frame { grid-template-columns: 1fr; }
+      .ha-sidebar { display: none; }
+      .ha-sections-grid { grid-template-columns: 1fr; }
+      .code-steps-grid { grid-template-columns: 1fr; }
+      .inspector { border-left: none; border-top: 1px solid #252422; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" target="_top" class="brand" title="Terug naar Control Dashboard">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#262523"/>
+            <path fill="#F2EFEA" d="M 10,4 L 16,4 L 16,16 L 10,16 A 6,6 0 0 1 10,4 Z M 16,4 L 22,4 A 6,6 0 0 1 28,10 L 28,16 L 16,4 Z M 4,16 L 16,28 L 10,28 A 6,6 0 0 1 4,22 L 4,16 Z M 16,16 L 22,16 A 6,6 0 0 1 22,28 L 16,28 Z"/>
+          </svg>
+          <span>VJ Studio <span class="brand-accent">HA</span></span>
+        </a>
+
+        <nav class="menubar" aria-label="Menu">
+          <div class="menu-item">
+            <button type="button" class="menu-btn" data-menu-toggle="menu-file">Bestand ▾</button>
+            <div class="menu-dropdown" id="menu-file">
+              <a href="/" target="_top" class="dd-action"><span>Control Dashboard</span><span class="dd-meta">/</span></a>
+              <button type="button" class="dd-action" id="menu-dl-yaml"><span>Download vj_studio.yaml</span><span class="dd-meta">YAML</span></button>
+              <button type="button" class="dd-action" id="menu-dl-js"><span>Download vj-studio-ha.js</span><span class="dd-meta">Plugin</span></button>
+              <button type="button" class="dd-action" id="menu-dl-panel"><span>Download vj-studio-panel.js</span><span class="dd-meta">Sidebar</span></button>
+            </div>
+          </div>
+          <div class="menu-item">
+            <button type="button" class="menu-btn" data-menu-toggle="menu-pal">Paletten ▾</button>
+            <div class="menu-dropdown" id="menu-pal">
+              <button type="button" class="dd-action" data-pal-preset="mix"><span>VJ Suite Mix (Multi)</span><span class="dd-meta">Aanbevolen</span></button>
+              <button type="button" class="dd-action" data-pal-preset="warmcool"><span>Warm Licht / Koel Klimaat</span><span class="dd-meta">42° / 190°</span></button>
+              <button type="button" class="dd-action" data-pal-preset="uniform"><span>Eén Uniforme Kleur</span><span class="dd-meta">Mono</span></button>
+              <button type="button" class="dd-action" id="menu-reset-colors"><span>Herstel Standaardkleuren</span><span class="dd-meta">Reset</span></button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="topbar-center">
+        <div class="suite-switcher" role="tablist" aria-label="Weergave modus">
+          <button type="button" class="switch-tab is-active" data-view-mode="desktop">Desktop 1440</button>
+          <button type="button" class="switch-tab" data-view-mode="mobile">Mobiel App</button>
+          <button type="button" class="switch-tab" data-view-mode="install">Installatie &amp; Code</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="top-action-btn" id="btn-copy-yaml">Kopieer YAML</button>
+        <button type="button" class="top-action-btn is-primary" id="btn-download-all">Download Pakket</button>
+      </div>
+    </header>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+      <main class="stage-pane">
+        <div class="stage-scroll" id="stage-root"></div>
+      </main>
+
+      <!-- INSPECTOR -->
+      <aside class="inspector" aria-label="Theme View Instellingen">
+        <section class="panel-section">
+          <div class="panel-head">
+            <h2 class="panel-title">01 · Theme View (Hoofdthema)</h2>
+            <span class="panel-val" id="insp-base-hue-val">84°</span>
+          </div>
+
+          <div class="insp-slider" id="insp-base-hue-wrap">
+            <div class="insp-slider-fill" id="insp-base-hue-fill"></div>
+            <div class="insp-slider-thumb" id="insp-base-hue-thumb"></div>
+            <input type="range" min="0" max="360" value="84" id="insp-base-hue-range" aria-label="Basis Theme Hue" />
+          </div>
+
+          <div class="preset-grid-6" id="base-presets-grid"></div>
+
+          <div class="seg-row seg-2" role="group" aria-label="Sectie kleurmodus">
+            <button type="button" class="seg-btn is-active" data-multi-mode="on">Multi-Kleur Secties</button>
+            <button type="button" class="seg-btn" data-multi-mode="off">Uniform Thema</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="panel-head">
+            <h2 class="panel-title">02 · Kleur per Sectie</h2>
+            <span class="panel-val" id="insp-rules-count">10 Secties</span>
+          </div>
+
+          <div class="seg-row seg-3">
+            <button type="button" class="seg-btn" data-pal-preset="mix">Suite Mix</button>
+            <button type="button" class="seg-btn" data-pal-preset="warmcool">Warm/Koel</button>
+            <button type="button" class="seg-btn" data-pal-preset="uniform">Uniform</button>
+          </div>
+
+          <div class="rules-list" id="rules-list"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="panel-head">
+            <h2 class="panel-title">03 · Ruimte, Hoeken &amp; Vlakstijl</h2>
+            <span class="panel-val" id="insp-gap-val">12px · 0px</span>
+          </div>
+
+          <div class="seg-row seg-4" aria-label="Studio presets">
+            <button type="button" class="seg-btn" data-studio-preset="vj-flat-mono">Flat</button>
+            <button type="button" class="seg-btn" data-studio-preset="studio-luwte">Luwte</button>
+            <button type="button" class="seg-btn" data-studio-preset="compact-tablet">Tablet</button>
+            <button type="button" class="seg-btn" data-studio-preset="soft-minimal">Zacht</button>
+          </div>
+
+          <div class="seg-row seg-3" aria-label="Kaart tussenruimte">
+            <button type="button" class="seg-btn" data-gap="8">8px Strak</button>
+            <button type="button" class="seg-btn is-active" data-gap="12">12px Los</button>
+            <button type="button" class="seg-btn" data-gap="18">18px Ruim</button>
+          </div>
+
+          <div class="seg-row seg-3" aria-label="Hoek radius">
+            <button type="button" class="seg-btn is-active" data-radius="0">0px Hoekig</button>
+            <button type="button" class="seg-btn" data-radius="6">6px Subtiel</button>
+            <button type="button" class="seg-btn" data-radius="12">12px Rond</button>
+          </div>
+
+          <div class="seg-row seg-3" aria-label="Lettertype">
+            <button type="button" class="seg-btn is-active" data-font="jetbrains">JetBrains</button>
+            <button type="button" class="seg-btn" data-font="ibm">IBM Mono</button>
+            <button type="button" class="seg-btn" data-font="jakarta">Jakarta</button>
+          </div>
+
+          <div class="seg-row seg-2" aria-label="Border beleid">
+            <button type="button" class="seg-btn is-active" data-border="0">No-Border (0px)</button>
+            <button type="button" class="seg-btn" data-border="1">1px Hairline</button>
+          </div>
+
+          <div class="seg-row seg-2" aria-label="Kaart vlakstijl">
+            <button type="button" class="seg-btn is-active" data-surface="grey">Neutraal Grijs</button>
+            <button type="button" class="seg-btn" data-surface="tinted">Tonaal Vlak</button>
+          </div>
+
+          <div class="seg-row seg-2" aria-label="Slider stijl">
+            <button type="button" class="seg-btn is-active" data-slider-style="bar">Platte Balk</button>
+            <button type="button" class="seg-btn" data-slider-style="line">Dunne Lijn</button>
+          </div>
+
+          <div class="seg-row seg-2" aria-label="Vergelijk oud vs nieuw">
+            <button type="button" class="seg-btn is-active" data-compare="vj">VJ Studio Vlak</button>
+            <button type="button" class="seg-btn" data-compare="legacy">Oud Material</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="panel-head">
+            <h2 class="panel-title">04 · Home Assistant Export</h2>
+            <span class="panel-val">v2.0.2 · Sidebar</span>
+          </div>
+
+          <div class="export-stack">
+            <button type="button" class="export-btn" id="btn-dl-yaml">↓ vj_studio.yaml</button>
+            <button type="button" class="export-btn" id="btn-dl-js">↓ vj-studio-ha.js (Engine)</button>
+            <button type="button" class="export-btn" id="btn-dl-panel">↓ vj-studio-panel.js (Sidebar)</button>
+            <button type="button" class="export-btn is-primary" id="btn-open-install">Bekijk Installatiestappen →</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast-bar" id="toast-bar" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import {
+      THEME_PRESETS,
+      DEFAULT_SECTION_RULES,
+      STUDIO_PRESETS,
+      FONT_OPTIONS,
+      buildAccentPalette,
+      generateThemeYaml,
+      generatePluginJs,
+      generateConfigurationSnippet
+    } from './core/generator.js';
+    import { generatePanelJs } from './core/panel-generator.js';
+    import {
+      createInitialDashboardState,
+      buildSparklineSvg,
+      buildMoonVisualSvg,
+      simIcon
+    } from './core/simulator.js';
+
+    const STORAGE_KEY = 'vj_studio_ha_builder_v3';
+
+    function cloneDefaultRules() {
+      return DEFAULT_SECTION_RULES.map((r) => ({ ...r }));
+    }
+
+    function loadBuilderConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            baseHue: 84,
+            multiSectionColors: true,
+            cardGap: 12,
+            borderRadius: 0,
+            borderWidth: 0,
+            viewPadding: 28,
+            cardPadding: 14,
+            fontFamily: 'jetbrains',
+            surfaceMode: 'grey',
+            sliderStyle: 'bar',
+            compareMode: 'vj',
+            viewMode: 'desktop',
+            selectedRuleId: 'midden',
+            sectionRules: cloneDefaultRules()
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          baseHue: Number(parsed.baseHue ?? 84),
+          multiSectionColors: parsed.multiSectionColors !== false,
+          cardGap: Number(parsed.cardGap ?? 12),
+          borderRadius: Number(parsed.borderRadius ?? 0),
+          borderWidth: Number(parsed.borderWidth ?? 0),
+          viewPadding: Number(parsed.viewPadding ?? 28),
+          cardPadding: Number(parsed.cardPadding ?? 14),
+          fontFamily: parsed.fontFamily || 'jetbrains',
+          surfaceMode: parsed.surfaceMode === 'tinted' ? 'tinted' : 'grey',
+          sliderStyle: parsed.sliderStyle === 'line' ? 'line' : 'bar',
+          compareMode: parsed.compareMode === 'legacy' ? 'legacy' : 'vj',
+          viewMode: ['desktop', 'mobile', 'install'].includes(parsed.viewMode) ? parsed.viewMode : 'desktop',
+          selectedRuleId: parsed.selectedRuleId || 'midden',
+          sectionRules: Array.isArray(parsed.sectionRules) && parsed.sectionRules.length
+            ? parsed.sectionRules
+            : cloneDefaultRules()
+        };
+      } catch {
+        return {
+          baseHue: 84,
+          multiSectionColors: true,
+          cardGap: 12,
+          borderRadius: 0,
+          borderWidth: 0,
+          viewPadding: 28,
+          cardPadding: 14,
+          fontFamily: 'jetbrains',
+          surfaceMode: 'grey',
+          sliderStyle: 'bar',
+          compareMode: 'vj',
+          viewMode: 'desktop',
+          selectedRuleId: 'midden',
+          sectionRules: cloneDefaultRules()
+        };
+      }
+    }
+
+    const config = loadBuilderConfig();
+    const dash = createInitialDashboardState();
+
+    const stageRoot = document.getElementById('stage-root');
+    const rulesListEl = document.getElementById('rules-list');
+    const basePresetsGrid = document.getElementById('base-presets-grid');
+    const toastEl = document.getElementById('toast-bar');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
+    }
+
+    function saveBuilderConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      } catch {}
+    }
+
+    function getRuleById(id) {
+      return config.sectionRules.find((r) => r.id === id) || config.sectionRules[0];
+    }
+
+    function getSectionPalette(ruleId) {
+      const hue = config.multiSectionColors ? getRuleById(ruleId).hue : config.baseHue;
+      return buildAccentPalette(hue);
+    }
+
+    function applyRootCssVars() {
+      const root = document.documentElement;
+      root.style.setProperty('--theme-hue', String(config.baseHue));
+      root.style.setProperty('--ha-card-gap', `${config.cardGap}px`);
+      root.style.setProperty('--ha-sec-gap', `${Math.max(18, config.cardGap + 12)}px`);
+      root.style.setProperty('--ha-radius', `${config.borderRadius || 0}px`);
+      root.style.setProperty('--ha-view-pad', `${config.viewPadding || 28}px`);
+      root.style.setProperty('--ha-card-pad', `${config.cardPadding || 14}px`);
+      root.style.setProperty('--ha-border', config.borderWidth > 0 ? `${config.borderWidth}px solid #2f2d2a` : 'none');
+
+      const fontObj = FONT_OPTIONS.find((f) => f.id === config.fontFamily) || FONT_OPTIONS[0];
+      root.style.setProperty('--font-mono', fontObj.stack);
+
+      const pct = (config.baseHue / 360) * 100;
+      document.getElementById('insp-base-hue-val').textContent = `${config.baseHue}°`;
+      document.getElementById('insp-base-hue-range').value = String(config.baseHue);
+      document.getElementById('insp-base-hue-fill').style.width = `${pct}%`;
+      document.getElementById('insp-base-hue-thumb').style.left = `${pct}%`;
+      document.getElementById('insp-gap-val').textContent = `${config.cardGap}px · ${config.borderRadius}px`;
+    }
+
+    function sectionStyleAttr(ruleId) {
+      const pal = getSectionPalette(ruleId);
+      return `--sec-a1:${pal.accent1};--sec-a2:${pal.accent2};--sec-a4:${pal.accent4};--sec-a8:${pal.accent8};`;
+    }
+
+    function renderLightTile(key, ruleId) {
+      const item = dash.lights[key];
+      const pal = getSectionPalette(ruleId);
+      const isLine = config.sliderStyle === 'line';
+
+      if (item.state === 'error') {
+        return `
+          <div class="ha-tile is-error">
+            <div class="ha-tile-left">
+              <div class="ha-tile-icon-box" title="Entiteit niet gevonden">${simIcon('alert', 14)}</div>
+              <div class="ha-tile-info">
+                <div class="ha-tile-name">${item.name}</div>
+                <div class="ha-tile-sub">${item.note}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (item.state === 'unavailable') {
+        return `
+          <div class="ha-tile is-unavailable">
+            <div class="ha-tile-left">
+              <div class="ha-tile-icon-box">${simIcon('unknown', 14)}</div>
+              <div class="ha-tile-info">
+                <div class="ha-tile-name">${item.name}</div>
+                <div class="ha-tile-sub">${item.note}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const isOn = item.state === 'on' && item.level > 0;
+      const pct = isOn ? item.level : 0;
+      return `
+        <div class="ha-tile ${isOn ? 'is-on' : ''}">
+          <div class="ha-tile-left">
+            <button type="button" class="ha-tile-icon-box" data-toggle-light="${key}" title="Klik om lamp aan/uit te zetten">
+              ${simIcon(item.kind || 'bulb', 14)}
+            </button>
+            <div class="ha-tile-info">
+              <div class="ha-tile-name">${item.name}</div>
+              <div class="ha-tile-sub">${isOn ? `${pct}%` : 'Uit'}</div>
+            </div>
+          </div>
+          <div class="ha-tile-features">
+            <div class="ha-slider-group" style="width:154px;">
+              <div class="ha-precision-slider ${isLine ? 'is-line' : ''}">
+                <div class="ha-slider-fill" style="width:${pct}%;background:${isLine ? pal.accent1 : pal.accent4};"></div>
+                <div class="ha-slider-thumb" style="left:${pct}%;background:${isLine ? '#eae7e3' : pal.accent1};"></div>
+                <input class="ha-slider-input-overlay" type="range" min="0" max="100" value="${pct}" data-light-slider="${key}" aria-label="${item.name} helderheid" />
+              </div>
+              <div class="ha-slider-val">${pct}%</div>
+            </div>
+            <span class="ha-mini-feat-btn" title="Kleurtemperatuur">${simIcon('temp', 12)}</span>
+            <span class="ha-mini-feat-btn" title="Kleur">${simIcon('palette', 12)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    const SECTION_ICONS = {
+      buttons: 'sun',
+      achter: 'ceiling',
+      midden: 'bulb',
+      uplight: 'lamp',
+      voor: 'globe',
+      kerst: 'sun',
+      maan: 'moon',
+      klimaat: 'temp',
+      openingen: 'window',
+      hvac: 'fan'
+    };
+
+    function renderSectionHead(ruleId, titleOverride) {
+      const rule = getRuleById(ruleId);
+      const pal = getSectionPalette(ruleId);
+      const isSelected = config.selectedRuleId === ruleId;
+      const iconName = SECTION_ICONS[ruleId] || 'more';
+      return `
+        <div class="ha-section-head ${isSelected ? 'is-selected' : ''}" data-select-rule="${ruleId}" title="Klik om de kleur van deze sectie aan te passen">
+          <div class="ha-section-title-wrap">
+            <span style="color:${pal.accent1};display:inline-flex;">${simIcon(iconName, 12)}</span>
+            <span class="ha-section-title">${titleOverride || rule.label}</span>
+          </div>
+          <span class="ha-section-hue-tag">${config.multiSectionColors ? `${pal.hue}°` : `${config.baseHue}°`}</span>
+        </div>
+      `;
+    }
+
+    function renderDashboardSectionsHtml() {
+      const klimaatPal = getSectionPalette('klimaat');
+      const maanPal = getSectionPalette('maan');
+
+      const leftColumn = `
+        <div class="ha-col">
+          <section class="ha-section ${config.selectedRuleId === 'buttons' ? 'is-selected' : ''}" style="${sectionStyleAttr('buttons')}">
+            ${renderSectionHead('buttons', 'Buttons')}
+            <div class="ha-cards-grid-3">
+              <button type="button" class="ha-action-cell ${dash.activeScene === 'dag' ? 'is-active' : ''}" data-scene="dag">${simIcon('sun', 13)} DAG STAND</button>
+              <button type="button" class="ha-action-cell ${dash.activeScene === 'nacht' ? 'is-active' : ''}" data-scene="nacht">${simIcon('moon', 13)} NACHT</button>
+              <button type="button" class="ha-action-cell ${dash.activeScene === 'uit' ? 'is-active' : ''}" data-scene="uit">${simIcon('light_off', 13)} ALLES UIT</button>
+            </div>
+          </section>
+
+          <section class="ha-section ${config.selectedRuleId === 'achter' ? 'is-selected' : ''}" style="${sectionStyleAttr('achter')}">
+            ${renderSectionHead('achter', 'Achter')}
+            <div class="ha-cards-stack">
+              ${renderLightTile('achter_magic', 'achter')}
+              ${renderLightTile('achter_bed', 'achter')}
+              ${renderLightTile('achter_bol', 'achter')}
+            </div>
+          </section>
+
+          <section class="ha-section ${config.selectedRuleId === 'midden' ? 'is-selected' : ''}" style="${sectionStyleAttr('midden')}">
+            ${renderSectionHead('midden', 'Midden')}
+            <div class="ha-cards-stack">
+              ${renderLightTile('jetstrom_achter', 'midden')}
+              ${renderLightTile('nok_achter_z', 'midden')}
+              ${renderLightTile('nok_voor', 'midden')}
+              ${renderLightTile('jetstrom_voor', 'midden')}
+            </div>
+          </section>
+
+          <section class="ha-section ${config.selectedRuleId === 'uplight' ? 'is-selected' : ''}" style="${sectionStyleAttr('uplight')}">
+            ${renderSectionHead('uplight', 'Midden Uplight')}
+            <div class="ha-cards-grid-5">
+              ${[1, 25, 50, 75, 100].map((v) => `
+                <button type="button" class="ha-action-cell ${dash.uplightPreset === v ? 'is-active' : ''}" data-uplight-preset="${v}">
+                  ${String(v).padStart(2, '0')}%
+                </button>
+              `).join('')}
+            </div>
+            <div class="ha-cards-stack">
+              ${renderLightTile('uplight_deur', 'uplight')}
+              ${renderLightTile('uplight_raam', 'uplight')}
+            </div>
+          </section>
+
+          <section class="ha-section ${config.selectedRuleId === 'voor' ? 'is-selected' : ''}" style="${sectionStyleAttr('voor')}">
+            ${renderSectionHead('voor', 'Voor & Voorzolder')}
+            <div class="ha-cards-stack">
+              ${renderLightTile('voor_bureau', 'voor')}
+              ${renderLightTile('voor_bol', 'voor')}
+              ${renderLightTile('ikea_voorzolder', 'voor')}
+              ${renderLightTile('voorzolder_lamp', 'voor')}
+              ${renderLightTile('nok_achter_zolder', 'voor')}
+            </div>
+          </section>
+
+          <section class="ha-section ${config.selectedRuleId === 'kerst' ? 'is-selected' : ''}" style="${sectionStyleAttr('kerst')}">
+            ${renderSectionHead('kerst', 'Kerst')}
+            <div class="ha-cards-stack">
+              ${dash.kerst.map((k) => `
+                <div class="ha-cards-grid-2">
+                  <button type="button" class="ha-action-cell ${!k.on ? 'is-danger' : ''}" data-kerst-set="${k.id}:off">
+                    ${k.name} Off
+                  </button>
+                  <button type="button" class="ha-action-cell ${k.on ? 'is-active' : ''}" data-kerst-set="${k.id}:on">
+                    ${k.name} On
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+
+      const rightColumn = `
+        <div class="ha-col">
+          <section class="ha-section ${config.selectedRuleId === 'maan' ? 'is-selected' : ''}" style="${sectionStyleAttr('maan')}">
+            ${renderSectionHead('maan', 'Maan')}
+            <div class="ha-moon-card">
+              <div class="moon-stat">
+                <span class="moon-lbl">Moonset</span>
+                <span class="moon-time">13:33</span>
+                <span class="moon-lbl" style="margin-top:8px;">Fase</span>
+                <span class="moon-lbl" style="color:var(--sec-a1);">Waning Crescent</span>
+              </div>
+              ${buildMoonVisualSvg(maanPal.accent1)}
+              <div class="moon-stat is-right">
+                <span class="moon-lbl">Moonrise</span>
+                <span class="moon-time">02:10</span>
+                <span class="moon-lbl" style="margin-top:8px;">Verlichting</span>
+                <span class="moon-time">28%</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="ha-section ${config.selectedRuleId === 'klimaat' ? 'is-selected' : ''}" style="${sectionStyleAttr('klimaat')}">
+            ${renderSectionHead('klimaat', 'Kamer Temperatuur & Luchtvochtigheid')}
+            <div class="ha-cards-stack">
+              <div class="ha-sensor-card">
+                <div class="ha-sensor-head">
+                  <span class="ha-sensor-name" style="display:inline-flex;align-items:center;gap:6px;">${simIcon('temp', 12)} Kamer Temperatuur</span>
+                  <span class="ha-sensor-val">${dash.climate.temp.toFixed(2)}<span class="ha-sensor-unit">°C</span></span>
+                </div>
+                <div class="ha-sensor-body">
+                  ${buildSparklineSvg(dash.climate.tempSeries, 15, 24, klimaatPal.accent1)}
+                </div>
+              </div>
+              <div class="ha-sensor-card">
+                <div class="ha-sensor-head">
+                  <span class="ha-sensor-name" style="display:inline-flex;align-items:center;gap:6px;">${simIcon('humidity', 12)} Luchtvochtigheid</span>
+                  <span class="ha-sensor-val">${dash.climate.humidity.toFixed(2)}<span class="ha-sensor-unit">%</span></span>
+                </div>
+                <div class="ha-sensor-body">
+                  ${buildSparklineSvg(dash.climate.humSeries, 44, 54, klimaatPal.accent2)}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ha-section ${config.selectedRuleId === 'openingen' ? 'is-selected' : ''}" style="${sectionStyleAttr('openingen')}">
+            ${renderSectionHead('openingen', 'Ramen & Deuren')}
+            <div class="ha-cards-grid-2">
+              ${dash.openings.map((op) => {
+                const iconKey = op.kind === 'window' ? 'window' : (op.open ? 'door_open' : 'door_closed');
+                return `
+                  <button type="button" class="ha-opening-tile ${op.open ? 'is-open' : ''}" data-toggle-opening="${op.id}">
+                    <span class="ha-opening-icon">${simIcon(iconKey, 24)}</span>
+                    <span class="ha-opening-name">${op.name}</span>
+                    <span class="ha-opening-state">${op.open ? 'OPEN' : 'DICHT'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="ha-section ${config.selectedRuleId === 'hvac' ? 'is-selected' : ''}" style="${sectionStyleAttr('hvac')}">
+            ${renderSectionHead('hvac', 'Airco & Ventilator')}
+            <div class="ha-cards-grid-3">
+              <button type="button" class="ha-action-cell ${dash.hvac.aircoMode === 'heat' ? 'is-active' : ''}" data-airco="heat">${simIcon('airco', 13)} WARM</button>
+              <button type="button" class="ha-action-cell ${dash.hvac.aircoMode === 'cool' ? 'is-active' : ''}" data-airco="cool">${simIcon('airco_cool', 13)} KOEL</button>
+              <button type="button" class="ha-action-cell ${dash.hvac.aircoMode === 'auto' ? 'is-subtle-active' : ''}" data-airco="auto">AUTO</button>
+            </div>
+            <div class="ha-cards-grid-3">
+              <button type="button" class="ha-action-cell ${dash.hvac.fanOn ? 'is-active' : ''}" data-fan-toggle="on">${simIcon('power', 13)} VENT AAN</button>
+              <button type="button" class="ha-action-cell ${!dash.hvac.fanOn ? 'is-danger' : ''}" data-fan-toggle="off">${simIcon('power', 13)} VENT UIT</button>
+              <button type="button" class="ha-action-cell is-subtle-active" data-fan-speed="cycle">${simIcon('fan', 13)} STAND ${dash.hvac.fanSpeed}</button>
+            </div>
+          </section>
+        </div>
+      `;
+
+      return `<div class="ha-sections-grid">${leftColumn}${rightColumn}</div>`;
+    }
+
+    function renderBadgesHtml() {
+      return `
+        <div class="ha-badges-strip">
+          ${dash.badges.map((b) => {
+            const pal = getSectionPalette(b.hueRule);
+            return `
+              <div class="ha-badge-cell" style="--sec-a1:${pal.accent1};">
+                <span style="color:${pal.accent1};display:inline-flex;">${simIcon(b.icon || 'more', 12)}</span>
+                <span class="ha-badge-lbl">${b.label}</span>
+                <span class="ha-badge-val">${b.value}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderDesktopPreview() {
+      const legacyCls = config.compareMode === 'legacy' ? 'is-legacy-material' : '';
+      const tintedCls = config.surfaceMode === 'tinted' ? 'is-tinted-cards' : '';
+      const collapsedCls = dash.sidebarOpen ? '' : 'is-collapsed-sidebar';
+      const navItems = [
+        { id: 'Overview', icon: 'overview', count: '' },
+        { id: 'Familie', icon: 'familie', count: '' },
+        { id: 'Home', icon: 'home', count: '' },
+        { id: 'Map', icon: 'map', count: '' },
+        { id: 'Energy', icon: 'energy', count: '' },
+        { id: 'Activity', icon: 'activity', count: '' },
+        { id: 'History', icon: 'history', count: '' },
+        { id: 'Climate', icon: 'climate', count: '' },
+        { id: 'File Explorer', icon: 'folder', count: '' },
+        { id: 'Media', icon: 'media', count: '' },
+        { id: 'Security', icon: 'security', count: '' },
+        { id: 'VJ Studio', icon: 'palette', count: '' },
+        { id: 'Settings', icon: 'settings', count: '5' },
+        { id: 'Notifications', icon: 'notifications', count: '1' }
+      ];
+      const views = [
+        { id: 'Home', icon: 'home' },
+        { id: 'TV', icon: 'tv' },
+        { id: 'Sens', icon: 'sens' },
+        { id: 'More', icon: 'more' },
+        { id: 'Alarm', icon: 'alarm' },
+        { id: 'Lights', icon: 'lights' },
+        { id: 'Tuin', icon: 'tuin' }
+      ];
+
+      stageRoot.innerHTML = `
+        <div class="ha-desktop-frame ${legacyCls} ${tintedCls} ${collapsedCls}">
+          <aside class="ha-sidebar">
+            <div>
+              <div class="ha-sb-head">
+                <span class="ha-sb-title">${dash.sidebarOpen ? 'Home Assistant' : 'HA'}</span>
+                <button type="button" class="ha-sb-toggle" id="sim-sb-toggle" title="Sidebar in/uitklappen">${dash.sidebarOpen ? '«' : '»'}</button>
+              </div>
+              <div class="ha-sb-list">
+                ${navItems.map((n) => `
+                  <button type="button" class="ha-sb-item ${dash.activeNav === n.id ? 'is-active' : ''}" data-ha-nav="${n.id}" title="${n.id}">
+                    <span class="ha-sb-left">
+                      <span class="ha-sb-icon">${simIcon(n.icon, 13)}</span>
+                      ${dash.sidebarOpen ? `<span>${n.id}</span>` : ''}
+                    </span>
+                    ${dash.sidebarOpen && n.count ? `<span class="ha-sb-count">${n.count}</span>` : ''}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="ha-sb-list">
+              <div class="ha-sb-item">
+                <span class="ha-sb-left">
+                  <span class="ha-sb-icon">${simIcon('user', 13)}</span>
+                  ${dash.sidebarOpen ? '<span>Florian</span>' : ''}
+                </span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="ha-main-area">
+            <div class="ha-top-header">
+              <div class="ha-view-tabs">
+                ${views.map((v) => `
+                  <button type="button" class="ha-view-tab ${dash.activeView === v.id ? 'is-active' : ''}" data-ha-view="${v.id}" style="gap:6px;">
+                    ${simIcon(v.icon, 12)}
+                    <span>${v.id}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="ha-header-actions">
+                <button type="button" class="ha-icon-btn" title="Toevoegen">+</button>
+                <button type="button" class="ha-icon-btn" title="Zoeken">?</button>
+                <button type="button" class="ha-icon-btn" title="Theme Studio (Alt+Shift+V)" id="sim-open-modal">◈</button>
+              </div>
+            </div>
+
+            ${renderBadgesHtml()}
+            ${renderDashboardSectionsHtml()}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMobilePreview() {
+      const legacyCls = config.compareMode === 'legacy' ? 'is-legacy-material' : '';
+      const tintedCls = config.surfaceMode === 'tinted' ? 'is-tinted-cards' : '';
+      const mobViews = ['Home', 'TV', 'Sens', 'More', 'Lights'];
+      stageRoot.innerHTML = `
+        <div class="ha-mobile-wrap">
+          <div class="ha-mobile-shell ${legacyCls} ${tintedCls}">
+            <div class="ha-top-header" style="padding:0 12px;border-bottom:1px solid #252422;">
+              <span class="ha-sb-title">HA · ${dash.activeView}</span>
+              <div class="ha-header-actions">
+                <button type="button" class="ha-icon-btn">≡</button>
+                <button type="button" class="ha-icon-btn">◈</button>
+              </div>
+            </div>
+            <div class="ha-mobile-body">
+              ${renderBadgesHtml()}
+              ${renderDashboardSectionsHtml()}
+            </div>
+            <div class="ha-mobile-bottom-nav">
+              ${mobViews.map((v) => `
+                <button type="button" class="ha-mob-nav-btn ${dash.activeView === v ? 'is-active' : ''}" data-ha-view="${v}">${v}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInstallView() {
+      const yamlCode = generateThemeYaml(config);
+      const jsCode = generatePluginJs(config);
+      const panelCode = generatePanelJs();
+      const cfgSnippet = generateConfigurationSnippet();
+
+      stageRoot.innerHTML = `
+        <div class="code-view">
+          <div class="code-steps-grid">
+            <div class="step-card">
+              <div class="step-kicker">GitHub · Stap 01</div>
+              <div class="step-title">Kopieer map ha-vj-studio/github/</div>
+              <p class="step-desc">Zet alle bestanden uit <code class="tabular">ha-vj-studio/github/</code> in je GitHub-repository (of update via File Explorer). Inclusief het nieuwe <strong>VJ Studio</strong> Sidebar Editor paneel.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-kicker">Marketplace · Stap 02</div>
+              <div class="step-title">Download &amp; Herstart HA</div>
+              <p class="step-desc">Open Home Assistant <strong>Marketplace</strong>, download de update en herstart Home Assistant één keer zodat het sidebar-item en server-opslag actief zijn.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-kicker">Bewerken · Stap 03</div>
+              <div class="step-title">VJ Studio in Sidebar</div>
+              <p class="step-desc">Klik links in de Home Assistant sidebar op <strong>VJ Studio</strong> om corner radius, gaps, padding, lettertypes en presets live aan te passen en direct op de server op te slaan.</p>
+            </div>
+          </div>
+
+          <div class="code-block-wrap">
+            <div class="code-block-head">
+              <span class="code-block-title">/config/themes/vj_studio.yaml</span>
+              <div class="code-block-actions">
+                <button type="button" class="top-action-btn" data-copy-target="yaml">Kopieer</button>
+                <button type="button" class="top-action-btn is-primary" id="code-dl-yaml">Download YAML</button>
+              </div>
+            </div>
+            <pre class="code-pre" id="code-yaml"></pre>
+          </div>
+
+          <div class="code-block-wrap">
+            <div class="code-block-head">
+              <span class="code-block-title">/config/custom_components/vj_studio/www/vj-studio-ha.js (Engine + Live Dock)</span>
+              <div class="code-block-actions">
+                <button type="button" class="top-action-btn" data-copy-target="js">Kopieer</button>
+                <button type="button" class="top-action-btn is-primary" id="code-dl-js">Download JS</button>
+              </div>
+            </div>
+            <pre class="code-pre" id="code-js"></pre>
+          </div>
+
+          <div class="code-block-wrap">
+            <div class="code-block-head">
+              <span class="code-block-title">/config/custom_components/vj_studio/www/vj-studio-panel.js (Sidebar Editor)</span>
+              <div class="code-block-actions">
+                <button type="button" class="top-action-btn" data-copy-target="panel">Kopieer</button>
+                <button type="button" class="top-action-btn is-primary" id="code-dl-panel">Download Panel</button>
+              </div>
+            </div>
+            <pre class="code-pre" id="code-panel"></pre>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('code-yaml').textContent = yamlCode;
+      document.getElementById('code-js').textContent = jsCode;
+      document.getElementById('code-panel').textContent = panelCode;
+    }
+
+    function renderStage() {
+      if (config.viewMode === 'desktop') renderDesktopPreview();
+      else if (config.viewMode === 'mobile') renderMobilePreview();
+      else renderInstallView();
+    }
+
+    function renderInspector() {
+      basePresetsGrid.innerHTML = THEME_PRESETS.map((p) => `
+        <button type="button" class="preset-chip ${config.baseHue === p.hue ? 'is-active' : ''}" data-base-hue="${p.hue}">
+          <span class="swatch-dot" style="background:${p.hex1};"></span>
+          <span>${p.name.replace('Studio ', '')}</span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-multi-mode]').forEach((btn) => {
+        const isMulti = btn.dataset.multiMode === 'on';
+        btn.classList.toggle('is-active', isMulti === config.multiSectionColors);
+      });
+
+      document.querySelectorAll('[data-gap]').forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.dataset.gap) === config.cardGap);
+      });
+
+      document.querySelectorAll('[data-radius]').forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.dataset.radius) === config.borderRadius);
+      });
+
+      document.querySelectorAll('[data-font]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.font === config.fontFamily);
+      });
+
+      document.querySelectorAll('[data-border]').forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.dataset.border) === config.borderWidth);
+      });
+
+      document.querySelectorAll('[data-surface]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.surface === config.surfaceMode);
+      });
+
+      document.querySelectorAll('[data-slider-style]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.sliderStyle === config.sliderStyle);
+      });
+
+      document.querySelectorAll('[data-compare]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.compare === config.compareMode);
+      });
+
+      document.querySelectorAll('[data-view-mode]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.viewMode === config.viewMode);
+      });
+
+      rulesListEl.innerHTML = config.sectionRules.map((rule) => {
+        const pal = buildAccentPalette(rule.hue);
+        const isSel = config.selectedRuleId === rule.id;
+        return `
+          <div class="rule-row ${isSel ? 'is-selected' : ''}" data-rule-row="${rule.id}">
+            <div class="rule-top" data-select-rule="${rule.id}">
+              <div class="rule-name-wrap">
+                <span class="rule-swatch" style="background:${pal.accent1};"></span>
+                <span class="rule-name">${rule.label}</span>
+              </div>
+              <span class="rule-deg">${rule.hue}°</span>
+            </div>
+            <div class="rule-controls">
+              <div class="insp-slider" style="height:16px;">
+                <div class="insp-slider-fill" style="width:${(rule.hue / 360) * 100}%;background:${pal.accent4};"></div>
+                <div class="insp-slider-thumb" style="left:${(rule.hue / 360) * 100}%;background:${pal.accent1};width:6px;"></div>
+                <input type="range" min="0" max="360" value="${rule.hue}" data-rule-hue="${rule.id}" aria-label="${rule.label} kleur" />
+              </div>
+              <div class="mini-swatches">
+                ${THEME_PRESETS.map((p) => `
+                  <button type="button" class="mini-sw-btn" style="background:${p.hex1};" title="${p.name}" data-rule-quick="${rule.id}:${p.hue}"></button>
+                `).join('')}
+              </div>
+            </div>
+            <input type="text" class="rule-match-input" value="${rule.match}" data-rule-match="${rule.id}" title="HA sectie-titel filter (regex)" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      applyRootCssVars();
+      renderInspector();
+      renderStage();
+    }
+
+    function triggerDownload(filename, content, mime = 'text/plain;charset=utf-8') {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`${label} gekopieerd`);
+      } catch {
+        showToast('Kopiëren mislukt — gebruik Download');
+      }
+    }
+
+    function applyPalettePreset(preset) {
+      if (preset === 'mix') {
+        config.multiSectionColors = true;
+        config.sectionRules = cloneDefaultRules();
+        showToast('VJ Suite Mix geladen');
+      } else if (preset === 'warmcool') {
+        config.multiSectionColors = true;
+        const map = {
+          buttons: 84, achter: 42, midden: 42, uplight: 84, voor: 72,
+          kerst: 25, maan: 265, klimaat: 148, openingen: 215, hvac: 190
+        };
+        config.sectionRules.forEach((r) => {
+          if (map[r.id] !== undefined) r.hue = map[r.id];
+        });
+        showToast('Warm Licht / Koel Klimaat geladen');
+      } else if (preset === 'uniform') {
+        config.multiSectionColors = false;
+        showToast(`Uniform thema (${config.baseHue}°) actief`);
+      }
+      saveBuilderConfig();
+      renderAll();
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+
+      const menuBtn = target.closest('[data-menu-toggle]');
+      if (menuBtn) {
+        const id = menuBtn.dataset.menuToggle;
+        document.querySelectorAll('.menu-dropdown').forEach((d) => {
+          d.classList.toggle('is-open', d.id === id && !d.classList.contains('is-open'));
+        });
+        document.querySelectorAll('.menu-btn').forEach((b) => {
+          b.classList.toggle('is-open', b === menuBtn && document.getElementById(id).classList.contains('is-open'));
+        });
+        return;
+      }
+
+      if (!target.closest('.menu-item')) {
+        document.querySelectorAll('.menu-dropdown, .menu-btn').forEach((el) => el.classList.remove('is-open'));
+      }
+
+      const viewBtn = target.closest('[data-view-mode]');
+      if (viewBtn) {
+        config.viewMode = viewBtn.dataset.viewMode;
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const baseBtn = target.closest('[data-base-hue]');
+      if (baseBtn) {
+        config.baseHue = Number(baseBtn.dataset.baseHue);
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const multiBtn = target.closest('[data-multi-mode]');
+      if (multiBtn) {
+        config.multiSectionColors = multiBtn.dataset.multiMode === 'on';
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const palBtn = target.closest('[data-pal-preset]');
+      if (palBtn) {
+        applyPalettePreset(palBtn.dataset.palPreset);
+        return;
+      }
+
+      const gapBtn = target.closest('[data-gap]');
+      if (gapBtn) {
+        config.cardGap = Number(gapBtn.dataset.gap);
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const radBtn = target.closest('[data-radius]');
+      if (radBtn) {
+        config.borderRadius = Number(radBtn.dataset.radius);
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const fontBtn = target.closest('[data-font]');
+      if (fontBtn) {
+        config.fontFamily = fontBtn.dataset.font;
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const borderBtn = target.closest('[data-border]');
+      if (borderBtn) {
+        config.borderWidth = Number(borderBtn.dataset.border);
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const presetBtn = target.closest('[data-studio-preset]');
+      if (presetBtn) {
+        const sp = STUDIO_PRESETS.find((x) => x.id === presetBtn.dataset.studioPreset);
+        if (sp) {
+          config.cardGap = sp.tokens.cardGap;
+          config.borderRadius = sp.tokens.borderRadius;
+          config.borderWidth = sp.tokens.borderWidth;
+          config.viewPadding = sp.tokens.viewPadding;
+          config.cardPadding = sp.tokens.cardPadding;
+          config.fontFamily = sp.tokens.fontFamily;
+          config.surfaceMode = sp.tokens.surfaceMode;
+          config.sliderStyle = sp.tokens.sliderStyle;
+          saveBuilderConfig();
+          renderAll();
+          showToast('Preset: ' + sp.name);
+        }
+        return;
+      }
+
+      const surfBtn = target.closest('[data-surface]');
+      if (surfBtn) {
+        config.surfaceMode = surfBtn.dataset.surface;
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const sliderBtn = target.closest('[data-slider-style]');
+      if (sliderBtn) {
+        config.sliderStyle = sliderBtn.dataset.sliderStyle;
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const cmpBtn = target.closest('[data-compare]');
+      if (cmpBtn) {
+        config.compareMode = cmpBtn.dataset.compare;
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const selRule = target.closest('[data-select-rule]');
+      if (selRule) {
+        config.selectedRuleId = selRule.dataset.selectRule;
+        saveBuilderConfig();
+        renderAll();
+        const row = rulesListEl.querySelector(`[data-rule-row="${config.selectedRuleId}"]`);
+        if (row && !target.closest('#rules-list')) {
+          row.scrollIntoView({ block: 'nearest' });
+        }
+        return;
+      }
+
+      const quickRule = target.closest('[data-rule-quick]');
+      if (quickRule) {
+        const [id, hueStr] = quickRule.dataset.ruleQuick.split(':');
+        const rule = getRuleById(id);
+        rule.hue = Number(hueStr);
+        config.multiSectionColors = true;
+        config.selectedRuleId = id;
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      const lightToggle = target.closest('[data-toggle-light]');
+      if (lightToggle) {
+        const key = lightToggle.dataset.toggleLight;
+        const item = dash.lights[key];
+        if (item.state === 'on') {
+          item.state = 'off';
+        } else {
+          item.state = 'on';
+          if (item.level === 0) item.level = 50;
+        }
+        renderStage();
+        return;
+      }
+
+      const sceneBtn = target.closest('[data-scene]');
+      if (sceneBtn) {
+        const sc = sceneBtn.dataset.scene;
+        dash.activeScene = sc;
+        const level = sc === 'dag' ? 65 : sc === 'nacht' ? 15 : 0;
+        ['achter_bol', 'jetstrom_achter', 'nok_achter_z', 'nok_voor', 'jetstrom_voor', 'uplight_deur', 'uplight_raam', 'voor_bol'].forEach((k) => {
+          dash.lights[k].state = level > 0 ? 'on' : 'off';
+          dash.lights[k].level = level;
+        });
+        renderStage();
+        showToast(`Scène: ${sc.toUpperCase()}`);
+        return;
+      }
+
+      const upBtn = target.closest('[data-uplight-preset]');
+      if (upBtn) {
+        const v = Number(upBtn.dataset.uplightPreset);
+        dash.uplightPreset = v;
+        dash.lights.uplight_deur.state = 'on';
+        dash.lights.uplight_deur.level = v;
+        dash.lights.uplight_raam.state = 'on';
+        dash.lights.uplight_raam.level = v;
+        renderStage();
+        return;
+      }
+
+      const kerstBtn = target.closest('[data-kerst-set]');
+      if (kerstBtn) {
+        const [kid, st] = kerstBtn.dataset.kerstSet.split(':');
+        const k = dash.kerst.find((x) => x.id === kid);
+        if (k) k.on = st === 'on';
+        renderStage();
+        return;
+      }
+
+      const openBtn = target.closest('[data-toggle-opening]');
+      if (openBtn) {
+        const op = dash.openings.find((x) => x.id === openBtn.dataset.toggleOpening);
+        if (op) op.open = !op.open;
+        renderStage();
+        return;
+      }
+
+      const aircoBtn = target.closest('[data-airco]');
+      if (aircoBtn) {
+        dash.hvac.aircoMode = aircoBtn.dataset.airco;
+        renderStage();
+        return;
+      }
+
+      const fanBtn = target.closest('[data-fan-toggle]');
+      if (fanBtn) {
+        dash.hvac.fanOn = fanBtn.dataset.fanToggle === 'on';
+        renderStage();
+        return;
+      }
+
+      if (target.closest('[data-fan-speed]')) {
+        dash.hvac.fanSpeed = (dash.hvac.fanSpeed % 3) + 1;
+        dash.hvac.fanOn = true;
+        renderStage();
+        return;
+      }
+
+      const haNav = target.closest('[data-ha-nav]');
+      if (haNav) {
+        dash.activeNav = haNav.dataset.haNav;
+        renderStage();
+        return;
+      }
+
+      const haView = target.closest('[data-ha-view]');
+      if (haView) {
+        dash.activeView = haView.dataset.haView;
+        renderStage();
+        return;
+      }
+
+      if (target.id === 'sim-sb-toggle') {
+        dash.sidebarOpen = !dash.sidebarOpen;
+        renderStage();
+        return;
+      }
+
+      if (target.id === 'sim-open-modal') {
+        config.selectedRuleId = 'midden';
+        showToast('Kies rechts een sectie om de kleur te wijzigen');
+        return;
+      }
+
+      const copyBtn = target.closest('[data-copy-target]');
+      if (copyBtn) {
+        const which = copyBtn.dataset.copyTarget;
+        if (which === 'yaml') copyText(generateThemeYaml(config), 'vj_studio.yaml');
+        else if (which === 'js') copyText(generatePluginJs(config), 'vj-studio-ha.js');
+        else if (which === 'panel') copyText(generatePanelJs(), 'vj-studio-panel.js');
+        else copyText(generateConfigurationSnippet(), 'configuration.yaml snippet');
+        return;
+      }
+
+      if (target.id === 'btn-dl-yaml' || target.id === 'menu-dl-yaml' || target.id === 'code-dl-yaml') {
+        triggerDownload('vj_studio.yaml', generateThemeYaml(config), 'text/yaml;charset=utf-8');
+        showToast('vj_studio.yaml gedownload');
+        return;
+      }
+
+      if (target.id === 'btn-dl-js' || target.id === 'menu-dl-js' || target.id === 'code-dl-js') {
+        triggerDownload('vj-studio-ha.js', generatePluginJs(config), 'application/javascript;charset=utf-8');
+        showToast('vj-studio-ha.js gedownload');
+        return;
+      }
+
+      if (target.id === 'btn-dl-panel' || target.id === 'menu-dl-panel' || target.id === 'code-dl-panel') {
+        triggerDownload('vj-studio-panel.js', generatePanelJs(), 'application/javascript;charset=utf-8');
+        showToast('vj-studio-panel.js gedownload');
+        return;
+      }
+
+      if (target.id === 'btn-download-all') {
+        triggerDownload('vj_studio.yaml', generateThemeYaml(config), 'text/yaml;charset=utf-8');
+        setTimeout(() => {
+          triggerDownload('vj-studio-ha.js', generatePluginJs(config), 'application/javascript;charset=utf-8');
+        }, 250);
+        setTimeout(() => {
+          triggerDownload('vj-studio-panel.js', generatePanelJs(), 'application/javascript;charset=utf-8');
+        }, 500);
+        showToast('YAML + Engine + Sidebar Panel gedownload');
+        return;
+      }
+
+      if (target.id === 'btn-copy-yaml') {
+        copyText(generateThemeYaml(config), 'vj_studio.yaml');
+        return;
+      }
+
+      if (target.id === 'btn-open-install') {
+        config.viewMode = 'install';
+        saveBuilderConfig();
+        renderAll();
+        return;
+      }
+
+      if (target.id === 'menu-reset-colors') {
+        config.baseHue = 84;
+        config.multiSectionColors = true;
+        config.cardGap = 12;
+        config.borderRadius = 0;
+        config.borderWidth = 0;
+        config.viewPadding = 28;
+        config.cardPadding = 14;
+        config.fontFamily = 'jetbrains';
+        config.surfaceMode = 'grey';
+        config.sliderStyle = 'bar';
+        config.sectionRules = cloneDefaultRules();
+        saveBuilderConfig();
+        renderAll();
+        showToast('Standaardinstellingen hersteld');
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      const target = e.target;
+
+      if (target.id === 'insp-base-hue-range') {
+        config.baseHue = Number(target.value);
+        saveBuilderConfig();
+        applyRootCssVars();
+        renderStage();
+        return;
+      }
+
+      if (target.dataset.ruleHue) {
+        const id = target.dataset.ruleHue;
+        const rule = getRuleById(id);
+        rule.hue = Number(target.value);
+        config.multiSectionColors = true;
+        config.selectedRuleId = id;
+        saveBuilderConfig();
+
+        const row = target.closest('.rule-row');
+        if (row) {
+          const pal = buildAccentPalette(rule.hue);
+          row.querySelector('.rule-swatch').style.background = pal.accent1;
+          row.querySelector('.rule-deg').textContent = `${rule.hue}°`;
+          const pct = `${(rule.hue / 360) * 100}%`;
+          row.querySelector('.insp-slider-fill').style.width = pct;
+          row.querySelector('.insp-slider-fill').style.background = pal.accent4;
+          row.querySelector('.insp-slider-thumb').style.left = pct;
+          row.querySelector('.insp-slider-thumb').style.background = pal.accent1;
+        }
+        renderStage();
+        return;
+      }
+
+      if (target.dataset.ruleMatch) {
+        const rule = getRuleById(target.dataset.ruleMatch);
+        rule.match = target.value;
+        saveBuilderConfig();
+        return;
+      }
+
+      if (target.dataset.lightSlider) {
+        const key = target.dataset.lightSlider;
+        const val = Number(target.value);
+        dash.lights[key].level = val;
+        dash.lights[key].state = val > 0 ? 'on' : 'off';
+
+        const tile = target.closest('.ha-tile');
+        if (tile) {
+          const isLine = config.sliderStyle === 'line';
+          tile.classList.toggle('is-on', val > 0);
+          tile.querySelector('.ha-tile-icon-box').textContent = val > 0 ? '●' : '○';
+          tile.querySelector('.ha-tile-sub').textContent = val > 0 ? `${val}%` : 'Uit';
+          tile.querySelector('.ha-slider-fill').style.width = `${val}%`;
+          tile.querySelector('.ha-slider-thumb').style.left = `${val}%`;
+          tile.querySelector('.ha-slider-val').textContent = `${val}%`;
+          if (isLine) {
+            tile.querySelector('.ha-slider-thumb').style.background = '#eae7e3';
+          }
+        }
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
