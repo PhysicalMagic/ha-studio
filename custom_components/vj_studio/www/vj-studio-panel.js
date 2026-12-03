@@ -1,6 +1,6 @@
 /**
  * VJ Studio — Home Assistant Sidebar Theme & Layout Editor Panel (<vj-studio-panel>)
- * Versie: 2.0.2
+ * Versie: 2.0.3
  */
 (() => {
   if (customElements.get('vj-studio-panel')) return;
@@ -81,9 +81,12 @@
             builtIn: true,
             tokens: {
               borderRadius: 0, buttonRadius: 0, iconRadius: 0,
-              cardGap: 12, sectionGap: 28, sectionColumnGap: 28, sectionRowGap: 28, viewPadding: 28, cardPadding: 14, listGap: 6, cardMargin: 0,
+              cardGap: 12, cardInnerGap: 10, sectionGap: 28, sectionColumnGap: 28, sectionRowGap: 28, viewPadding: 28,
+              cardPadding: 14, cardPaddingX: 14, cardPaddingY: 14, listGap: 6, cardMargin: 0,
               borderWidth: 0, borderColor: '#2b2a28', dividerVisible: false,
+              headerBorderColor: '#242321', sidebarBorderColor: '#242321', sidebarItemGap: 0, sidebarItemBorderColor: '#191817',
               surfaceMode: 'grey', canvasBg: '#191817', cardBg: '#232220', cardHoverBg: '#2b2a27',
+              sidebarBg: '#191817', headerBg: '#191817',
               fontFamily: 'jetbrains', fontScale: 100, letterSpacing: 0,
               uppercaseHeaders: true, uppercaseTitles: false, headingWeight: 800, bodyWeight: 600,
               sliderStyle: 'bar', sliderHeight: 18, forceAccentSliders: true,
@@ -627,21 +630,28 @@
       const t = this._tokens();
 
       if (this._activeTab === 'geometrie') {
+        const cPadX = t.cardPaddingX ?? t.cardPadding ?? 14;
+        const cPadY = t.cardPaddingY ?? t.cardPadding ?? 14;
+        const sideItemBorderCol = t.sidebarItemBorderColor || t.canvasBg || '#191817';
+        const headBorderCol = t.headerBorderColor || '#242321';
+        const sideBorderCol = t.sidebarBorderColor || '#242321';
         body.innerHTML = `
           <div>
             <div class="sec-title">Hoeken &amp; Vorm</div>
             <div class="grid-2">
               ${this._rangeCard('Corner Radius (Kaarten)', 'borderRadius', 0, 24, 1, 'px', '0px = volledig strak en hoekig')}
-              ${this._rangeCard('Knop & Badge Radius', 'buttonRadius', 0, 24, 1, 'px', 'Geldt voor button-cards, knoppen en badges')}
-              ${this._rangeCard('Icoon-vak Radius', 'iconRadius', 0, 24, 1, 'px', 'Vierkant of rond voor lamp- en instellingen-iconen')}
+              ${this._rangeCard('Knop & Badge Radius', 'buttonRadius', 0, 24, 1, 'px', 'Geldt voor button-cards, knoppen en chips')}
+              ${this._rangeCard('Icoon-vak Radius', 'iconRadius', 0, 24, 1, 'px', 'Vierkant of rond voor lamp-, Mushroom- en instellingen-iconen')}
               ${this._rangeCard('Border Dikte', 'borderWidth', 0, 3, 1, 'px', '0px = strikt no-border beleid')}
             </div>
           </div>
           <div>
             <div class="sec-title">Ruimte, Padding &amp; Margin</div>
             <div class="grid-2">
-              ${this._rangeCard('Kaart Gap', 'cardGap', 2, 32, 1, 'px', 'Ruimte tussen losse tegels binnen één sectie')}
-              ${this._rangeCard('Kaart Binnen-Padding', 'cardPadding', 4, 32, 1, 'px', 'Binnenruimte in tegels, grafieken en kaarten')}
+              ${this._rangeCard('Kaart Gap (Tussen Kaarten)', 'cardGap', 2, 32, 1, 'px', 'Alleen ruimte tussen losse tegels/kaarten onderling')}
+              ${this._rangeCard('Kaart Element Gap (Binnenin)', 'cardInnerGap', 2, 24, 1, 'px', 'Ruimte binnen een kaart tussen icoon, tekst en slider', 10)}
+              ${this._rangeCard('Kaart Padding Horizontaal', 'cardPaddingX', 4, 36, 1, 'px', 'Links en rechts binnenruimte in kaarten', cPadX)}
+              ${this._rangeCard('Kaart Padding Verticaal', 'cardPaddingY', 4, 36, 1, 'px', 'Boven en onder binnenruimte in kaarten', cPadY)}
               ${this._rangeCard('Sectie Gap Breedte (Horizontaal)', 'sectionColumnGap', 8, 64, 1, 'px', 'Ruimte tussen kolommen naast elkaar', t.sectionGap)}
               ${this._rangeCard('Sectie Gap Hoogte (Verticaal)', 'sectionRowGap', 8, 64, 1, 'px', 'Verticale ruimte tussen secties onder elkaar', t.sectionGap)}
               ${this._rangeCard('Dashboard View Padding', 'viewPadding', 4, 56, 1, 'px', 'Buitenmarge van de hele pagina')}
@@ -650,9 +660,9 @@
             </div>
           </div>
           <div>
-            <div class="sec-title">Scheiding &amp; Randkleur</div>
+            <div class="sec-title">Scheiding, Sidebar Lijnen &amp; Randkleuren</div>
             <div class="grid-2">
-              ${this._toggleCard('Header &amp; Sidebar Lijn', 'dividerVisible', '1px Lijn', 'Geen Lijn', 'Enkele 1px scheidingslijn (geen dubbele lijn)')}
+              ${this._toggleCard('Header &amp; Sidebar Buitenlijn', 'dividerVisible', '1px Lijn', 'Geen Lijn', 'Enkele 1px scheidingslijn (geen dubbele lijn)')}
               <div class="ctrl-card">
                 <div class="ctrl-top">
                   <span class="ctrl-label">Kaart Border Kleur</span>
@@ -661,6 +671,40 @@
                 <div style="display:flex;align-items:center;gap:10px;">
                   <input type="color" value="${t.borderColor}" data-token-color="borderColor" />
                   <span class="ctrl-hint">Randkleur van kaarten &amp; badges bij Border Dikte &gt; 0px</span>
+                </div>
+              </div>
+              <div class="ctrl-card">
+                <div class="ctrl-top">
+                  <span class="ctrl-label">Header Lijn Kleur</span>
+                  <span class="ctrl-val" data-color-val="headerBorderColor">${headBorderCol}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <input type="color" value="${headBorderCol}" data-token-color="headerBorderColor" />
+                  <span class="ctrl-hint">Kleur van de 1px onderlijn onder de bovenbalk (bij 1px Lijn)</span>
+                </div>
+              </div>
+              <div class="ctrl-card">
+                <div class="ctrl-top">
+                  <span class="ctrl-label">Sidebar Buitenlijn Kleur</span>
+                  <span class="ctrl-val" data-color-val="sidebarBorderColor">${sideBorderCol}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <input type="color" value="${sideBorderCol}" data-token-color="sidebarBorderColor" />
+                  <span class="ctrl-hint">Kleur van de 1px lijn tussen sidebar en dashboard</span>
+                </div>
+              </div>
+              ${this._rangeCard('Sidebar Item Lijn / Gap', 'sidebarItemGap', 0, 4, 1, 'px', 'Volledige breedte lijn tussen sidebar-items (bijv. 1px)', 0)}
+              <div class="ctrl-card">
+                <div class="ctrl-top">
+                  <span class="ctrl-label">Sidebar Item Lijn Kleur</span>
+                  <span class="ctrl-val" data-color-val="sidebarItemBorderColor">${sideItemBorderCol}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;justify-content:space-between;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <input type="color" value="${sideItemBorderCol}" data-token-color="sidebarItemBorderColor" />
+                    <span class="ctrl-hint">Lijnkleur tussen items</span>
+                  </div>
+                  <button type="button" class="btn" data-match-canvas="sidebarItemBorderColor" style="padding:5px 8px;font-size:9px;">= Dashboard</button>
                 </div>
               </div>
             </div>
@@ -734,12 +778,26 @@
             </div>
             <div class="grid-2" style="margin-top:8px;">
               <div class="ctrl-card">
-                <div class="ctrl-top"><span class="ctrl-label">Canvas Achtergrond</span><span class="ctrl-val">${t.canvasBg}</span></div>
+                <div class="ctrl-top"><span class="ctrl-label">Dashboard Achtergrond</span><span class="ctrl-val" data-color-val="canvasBg">${t.canvasBg}</span></div>
                 <input type="color" value="${t.canvasBg}" data-token-color="canvasBg" />
               </div>
               <div class="ctrl-card">
-                <div class="ctrl-top"><span class="ctrl-label">Kaart Oppervlak</span><span class="ctrl-val">${t.cardBg}</span></div>
+                <div class="ctrl-top"><span class="ctrl-label">Kaart Oppervlak</span><span class="ctrl-val" data-color-val="cardBg">${t.cardBg}</span></div>
                 <input type="color" value="${t.cardBg}" data-token-color="cardBg" />
+              </div>
+              <div class="ctrl-card">
+                <div class="ctrl-top"><span class="ctrl-label">Sidebar Achtergrond</span><span class="ctrl-val" data-color-val="sidebarBg">${t.sidebarBg || t.canvasBg}</span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <input type="color" value="${t.sidebarBg || t.canvasBg}" data-token-color="sidebarBg" />
+                  <button type="button" class="btn" data-match-canvas="sidebarBg" style="padding:5px 8px;font-size:9px;">= Dashboard</button>
+                </div>
+              </div>
+              <div class="ctrl-card">
+                <div class="ctrl-top"><span class="ctrl-label">Header Achtergrond</span><span class="ctrl-val" data-color-val="headerBg">${t.headerBg || t.canvasBg}</span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <input type="color" value="${t.headerBg || t.canvasBg}" data-token-color="headerBg" />
+                  <button type="button" class="btn" data-match-canvas="headerBg" style="padding:5px 8px;font-size:9px;">= Dashboard</button>
+                </div>
               </div>
             </div>
           </div>
@@ -908,16 +966,25 @@
       const titleTransform = t.uppercaseTitles ? 'uppercase' : 'none';
       const pad = `${t.viewPadding}px`;
       const gap = `${t.cardGap}px`;
-      const cPad = `${t.cardPadding}px`;
+      const innerGap = `${t.cardInnerGap ?? 10}px`;
+      const cPadX = `${t.cardPaddingX ?? t.cardPadding ?? 14}px`;
+      const cPadY = `${t.cardPaddingY ?? t.cardPadding ?? 14}px`;
+      const cPad = `${cPadY} ${cPadX}`;
       const rad = `${t.borderRadius}px`;
       const bRad = `${t.buttonRadius ?? t.borderRadius}px`;
       const iRad = `${t.iconRadius ?? t.borderRadius}px`;
       const slH = Number(t.sliderHeight || 18);
       const isLine = t.sliderStyle === 'line';
       const isMin = t.sliderStyle === 'minimal';
+      const sidebarBg = t.sidebarBg || t.canvasBg;
+      const headerBg = t.headerBg || t.canvasBg;
+      const headLine = t.dividerVisible ? `1px solid ${t.headerBorderColor || '#242321'}` : 'none';
+      const sideLine = t.dividerVisible ? `1px solid ${t.sidebarBorderColor || '#242321'}` : 'none';
+      const sItemGap = Number(t.sidebarItemGap || 0);
+      const sItemLine = sItemGap > 0 ? `${sItemGap}px solid ${t.sidebarItemBorderColor || t.canvasBg}` : 'none';
 
       const secRow = `${t.sectionRowGap ?? t.sectionGap}px`;
-      const baseStyle = `background:${t.canvasBg};padding:${pad};font-family:${font};min-height:100%;display:flex;flex-direction:column;gap:${secRow};`;
+      const baseStyle = `background:${t.canvasBg};padding:${pad};font-family:${font};flex:1;display:flex;flex-direction:column;gap:${secRow};`;
 
       if (this._previewTab === 'settings') {
         const items = [
@@ -927,7 +994,7 @@
           { title: 'Systeem', sub: 'Updates, back-ups, netwerk en opslag', color: '#9a78e8' }
         ];
         stage.innerHTML = `
-          <div style="${baseStyle}">
+          <div style="${baseStyle};min-height:100%;">
             <div style="font-size:${11 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};letter-spacing:0.08em;color:#8a8680;">Instellingen</div>
             <div style="display:flex;flex-direction:column;gap:${t.listGap}px;">
               ${items.map((it) => `
@@ -947,9 +1014,9 @@
 
       if (this._previewTab === 'sensor') {
         stage.innerHTML = `
-          <div style="${baseStyle}">
+          <div style="${baseStyle};min-height:100%;">
             <div style="background:${t.cardBg};border:${border};border-radius:${rad};overflow:hidden;">
-              <div style="padding:${cPad};display:flex;justify-content:space-between;align-items:baseline;border-bottom:${t.dividerVisible ? '1px solid #1b1a18' : 'none'};">
+              <div style="padding:${cPadY} ${cPadX} 4px ${cPadX};display:flex;justify-content:space-between;align-items:baseline;border-bottom:${t.dividerVisible ? '1px solid #1b1a18' : 'none'};">
                 <span style="font-size:${10.5 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};color:${pal.a1};letter-spacing:0.07em;">Kamer Temperatuur</span>
                 <span style="font-size:${20 * scale}px;font-weight:${t.headingWeight};color:#fff;font-variant-numeric:tabular-nums;">20.4°C</span>
               </div>
@@ -969,37 +1036,52 @@
       const fillColor = t.forceAccentSliders ? (isLine ? pal.a1 : pal.a4) : '#d89b52';
 
       stage.innerHTML = `
-        <div style="${baseStyle}">
-          <div>
-            <div style="font-size:${10.5 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};letter-spacing:0.09em;color:${pal.a1};margin-bottom:8px;">Buttons</div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:${gap};">
-              <div style="background:${pal.a8};color:${pal.a1};border:${border};border-radius:${bRad};padding:12px 8px;text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">DAG STAND</div>
-              <div style="background:${t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:12px 8px;text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">NACHT</div>
-              <div style="background:${t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:12px 8px;text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">ALLES UIT</div>
-            </div>
+        <div style="display:grid;grid-template-columns:124px 1fr;min-height:100%;background:${t.canvasBg};font-family:${font};">
+          <div style="background:${sidebarBg};border-right:${sideLine};display:flex;flex-direction:column;">
+            <div style="background:${sidebarBg};border-bottom:${sItemGap > 0 ? sItemLine : (t.dividerVisible ? sideLine : 'none')};padding:11px 12px;font-size:10px;font-weight:${t.headingWeight};text-transform:${headTransform};color:#eae7e3;letter-spacing:0.06em;">HOME</div>
+            ${['Overview', 'Home', 'Map', 'Energy', 'Settings'].map((nav, idx) => `
+              <div style="background:${sidebarBg};border-bottom:${sItemLine};border-left:2px solid ${idx === 1 ? pal.a1 : 'transparent'};padding:9px 12px;font-size:10px;font-weight:700;text-transform:${headTransform};color:${idx === 1 ? pal.a1 : '#9d9891'};">${nav}</div>
+            `).join('')}
           </div>
-
-          <div>
-            <div style="font-size:${10.5 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};letter-spacing:0.09em;color:${pal.a1};margin-bottom:8px;">Midden</div>
-            <div style="display:flex;flex-direction:column;gap:${gap};">
-              ${[
-                { name: 'Jetstrom Achter', pct: 68 },
-                { name: 'Nok Voor', pct: 42 }
-              ].map((lt) => `
-                <div style="background:${t.cardBg};border:${border};border-radius:${rad};padding:${cPad};display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                  <div style="display:flex;align-items:center;gap:10px;">
-                    <div style="width:28px;height:28px;background:${pal.a8};color:${pal.a1};border-radius:${iRad};display:grid;place-items:center;font-size:12px;">●</div>
-                    <div>
-                      <div style="font-size:${12.5 * scale}px;font-weight:${t.bodyWeight};color:#eae7e3;text-transform:${titleTransform};">${lt.name}</div>
-                      <div style="font-size:${10 * scale}px;color:#8a8680;">${lt.pct}%</div>
-                    </div>
-                  </div>
-                  <div style="width:120px;height:${slH}px;background:${trackBg};border-radius:${slRad}px;position:relative;overflow:hidden;display:flex;align-items:center;">
-                    ${isLine ? '<div style="position:absolute;left:0;right:0;height:2px;background:#494642;"></div>' : ''}
-                    <div style="width:${lt.pct}%;height:${fillH}px;background:${fillColor};border-radius:${slRad}px;"></div>
-                  </div>
+          <div style="display:flex;flex-direction:column;min-width:0;">
+            <div style="background:${headerBg};border-bottom:${headLine};padding:11px 16px;display:flex;gap:14px;align-items:center;">
+              <span style="font-size:10px;font-weight:${t.headingWeight};color:${pal.a1};border-bottom:2px solid ${pal.a1};padding-bottom:2px;">HOME</span>
+              <span style="font-size:10px;font-weight:700;color:#8a8680;">TUIN</span>
+              <span style="font-size:10px;font-weight:700;color:#8a8680;">KLIMAAT</span>
+            </div>
+            <div style="${baseStyle}">
+              <div>
+                <div style="font-size:${10.5 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};letter-spacing:0.09em;color:${pal.a1};margin-bottom:8px;">Buttons</div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:${gap};">
+                  <div style="background:${pal.a8};color:${pal.a1};border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">DAG STAND</div>
+                  <div style="background:${t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">NACHT</div>
+                  <div style="background:${t.cardBg};color:#eae7e3;border:${border};border-radius:${bRad};padding:${cPad};text-align:center;font-size:${10 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};">ALLES UIT</div>
                 </div>
-              `).join('')}
+              </div>
+
+              <div>
+                <div style="font-size:${10.5 * scale}px;font-weight:${t.headingWeight};text-transform:${headTransform};letter-spacing:0.09em;color:${pal.a1};margin-bottom:8px;">Midden (Mushroom &amp; Tile)</div>
+                <div style="display:flex;flex-direction:column;gap:${gap};">
+                  ${[
+                    { name: 'Jetstrom Achter', pct: 68 },
+                    { name: 'Nok Voor', pct: 42 }
+                  ].map((lt) => `
+                    <div style="background:${t.cardBg};border:${border};border-radius:${rad};padding:${cPad};display:flex;align-items:center;justify-content:space-between;gap:${innerGap};">
+                      <div style="display:flex;align-items:center;gap:${innerGap};">
+                        <div style="width:28px;height:28px;background:${pal.a8};color:${pal.a1};border-radius:${iRad};display:grid;place-items:center;font-size:12px;">●</div>
+                        <div>
+                          <div style="font-size:${12.5 * scale}px;font-weight:${t.bodyWeight};color:#eae7e3;text-transform:${titleTransform};">${lt.name}</div>
+                          <div style="font-size:${10 * scale}px;color:#8a8680;">${lt.pct}%</div>
+                        </div>
+                      </div>
+                      <div style="width:110px;height:${slH}px;background:${trackBg};border-radius:${slRad}px;position:relative;overflow:hidden;display:flex;align-items:center;">
+                        ${isLine ? '<div style="position:absolute;left:0;right:0;height:2px;background:#494642;"></div>' : ''}
+                        <div style="width:${lt.pct}%;height:${fillH}px;background:${fillColor};border-radius:${slRad}px;"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1063,6 +1145,17 @@
           this._draft.mobileOverrides.enabled = mobBool.dataset.mobBool === '1';
           this._applyLivePreview();
           this._renderEditorBody();
+          return;
+        }
+
+        const matchBtn = target.closest('[data-match-canvas]');
+        if (matchBtn) {
+          const key = matchBtn.dataset.matchCanvas;
+          const t = this._tokens();
+          t[key] = t.canvasBg || '#191817';
+          this._applyLivePreview();
+          this._renderEditorBody();
+          this._showToast('Kleur gelijkgezet aan dashboard (' + t[key] + ')');
           return;
         }
 
@@ -1177,6 +1270,7 @@
           const val = Number(target.value);
           t[key] = val;
           if (key === 'sectionColumnGap') t.sectionGap = val;
+          if (key === 'cardPaddingX') t.cardPadding = val;
           const lbl = root.querySelector(`[data-val-for="${key}"]`);
           if (lbl) lbl.textContent = val + unit;
           const slider = target.closest('.vj-slider');
