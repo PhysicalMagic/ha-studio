@@ -1,52 +1,138 @@
-# VJ Studio — Home Assistant Theme, Sidebar Editor & Multi-Hue Engine (v2.0.5)
+<div align="center">
 
-Minimalistisch, volledig aanpasbaar **Flat & No-Border Design System** voor Home Assistant — werkt automatisch op **desktop, wandtablet én de iOS/Android Companion App**.
+<img src="assets/flhat-banner.svg" alt="FLHAT — Florian Home Assistant Theme" width="100%" />
 
-## Nieuw in v2.0.5
-- **Button-Card Eigen Padding & Hoogte Behouden**: `button-card` en `hui-button-card` behouden nu standaard hun eigen padding en ingestelde hoogte (bijv. `50px`) zonder onnodige ruimte onder de knoppenrij; met de nieuwe schakelaar *Button-Card Padding & Hoogte* (`Eigen Padding & Hoogte` / `Kaart Padding`) bepaal je zelf of `Kaart Padding` ze mag overriden. `Knop Radius` en `Kaart Gap` blijven altijd actief.
-- **Sidebar Item Lijn over Volle Breedte tussen Alle Items**: `Sidebar Item Lijn / Gap` tekent de scheidingslijn nu 100% van links naar rechts tussen **alle** menu-items (inclusief Overview, Home, Map, Energy, Settings, Notifications en Profiel/Florian) zonder ingekorte randjes.
+<br /><br />
 
-## Nieuw in v2.0.4
-- **4 Aparte Hoek-Radii (`0–24px`)**: `Knop Radius (Button-Cards)`, `Badge & Chip Radius`, `Kaart-Control Radius` (thermometer/kleur-knoppen in lampkaarten) en `Slider Corner Radius` zijn volledig gesplitst én losgekoppeld van de kaart `Corner Radius`.
-- **Slider Hoogte tot `48px`**: vergroot sliders tot exact dezelfde hoogte als de actieknoppen naast je sliders (`36–42px`), ook strak `0px` hoekig.
-- **Button-Card Eigen Kleuren Behouden**: nieuwe instelling (`Eigen Kleur` / `Forceer Grijs`) waarmee `button-card`s met eigen `background-color` of state-kleur (zoals oplopende helderheidstinten) hun kleur behouden en ongestylede knoppen netjes grijs blijven.
+<img src="assets/flhat-icon.svg" alt="FLHAT Flat Icon" width="76" height="76" />
 
-## Nieuw in v2.0.3
-- **Kaart Gap vs. Element Gap gesplitst**: `Kaart Gap` regelt nu **alleen** de ruimte *tussen* kaarten; met `Kaart Element Gap (Binnenin)` stel je de onderlinge ruimte *in* een kaart (icoon, tekst, slider) los in.
-- **Kaart Padding gesplitst in Horizontaal & Verticaal**: `Kaart Padding Horizontaal` en `Kaart Padding Verticaal` werken nu écht zowel verticaal als horizontaal op Tegels, Mushroom Cards, Grafieken (`mini-graph-card` / `hui-sensor-card`) en Knoppen (zonder vaste 56px rij-klemming).
-- **Sidebar & Header Kleuren + Lijnen**: eigen kleurpickers voor **Sidebar Achtergrond**, **Header Achtergrond**, **Header Lijn Kleur** en **Sidebar Buitenlijn Kleur**.
-- **Sidebar Item Lijn / Gap (`0–4px`)**: maak een lichter grijze sidebar met een strakke `1px` lijn over de volledige breedte in exact dezelfde kleur als je dashboard-achtergrond (inclusief `= Dashboard` knop).
+# **FLHAT** — **Fl**orian **H**ome **A**ssistant **T**heme
 
-## Nieuw in v2.0.2
-- **Volledige Mushroom Cards (`lovelace-mushroom`) ondersteuning**:
-  - `mushroom-light-card`, `mushroom-entity-card`, `mushroom-climate-card`, `mushroom-template-card` e.a. luisteren nu naar `Kaart Corner Radius`, `Kaart Binnen-Padding`, `Border Dikte`, `Border Kleur` en `Kaart Gap`.
-  - `mushroom-shape-icon` & `mushroom-shape-avatar` volgen nu **Icoon-vak Radius** (`0px` vierkant t/m `24px` rond).
-  - `mushroom-slider` (o.a. helderheidsbalken in Mushroom Light Cards) volgt nu **Slider Stijl** (`Volledige Balk`, `Dunne Lijn`, `Minimaal`), **Slider Hoogte** en **Forceer Accent Sliders**.
-  - `mushroom-chips-card` & `mushroom-*-chip` (zoals persoon-, temperatuur-, weer- en template-chips) volgen **Knop & Badge Radius**, oppervlakkleuren en border-instellingen.
-  - `mushroom-title-card`, `mushroom-button` en `mushroom-*-control` matchen strak met de VJ Studio typografie en hoekige knoppen.
+**A razor-sharp, strictly flat (`0px`), borderless design system, live Sidebar Editor, and deep Shadow DOM styling engine for Home Assistant & Mushroom Cards.**
 
-## Nieuw in v2.0.1
-- **Strakke VJ Studio Sliders** in het Sidebar-paneel en de Live Dock (geen standaard browser-rondjes meer).
-- **Knop & Badge Radius** werkt nu ook op `hui-button-card`, `button-card` en segmented controls (`ha-control-select`).
-- **Icoon-vak Radius** werkt nu op `ha-tile-icon`, `state-badge` en Instellingen-iconen (`0px` echt vierkant t/m `24px` rond).
-- **Sectie Gap gesplitst**: stel **Breedte (horizontaal)** en **Hoogte (verticaal)** los van elkaar in.
-- **Fixes**: werkende `Kaart Binnen-Padding`, werkende `Instellingen Rij-Gap`, echte `0px`/`1px` `Header & Sidebar Lijn` zonder dubbele lijnen, geen onbedoelde borders op topbar-iconen en zichtbare `Kaart Buiten-Inset`.
+<p>
+  <img src="https://img.shields.io/badge/Version-v2.0.6-c8a21a?style=flat-square&labelColor=191817" alt="Version v2.0.6" />
+  <img src="https://img.shields.io/badge/Style-0px%20Ultra--Flat-eae7e3?style=flat-square&labelColor=191817" alt="Zero-Radius Flat" />
+  <img src="https://img.shields.io/badge/Mushroom-100%25%20Supported-48c774?style=flat-square&labelColor=191817" alt="Mushroom Ready" />
+  <img src="https://img.shields.io/badge/HACS-Custom%20Integration-689ef2?style=flat-square&labelColor=191817" alt="HACS Ready" />
+  <img src="https://img.shields.io/badge/License-MIT-e86852?style=flat-square&labelColor=191817" alt="MIT License" />
+</p>
 
-## Nieuw in v2.0.0
-- **VJ Studio Sidebar Menu-item**: Eigen admin-only instellingenpagina in de Home Assistant sidebar.
-- **Volledige Live Visuele Editor**: Pas `corner radius`, `card gap`, `section gap`, `view padding`, `card padding`, `border dikte`, `lettertype`, `font schaal`, `slider hoogte` en `per-sectie OKLCH kleuren` direct live aan.
-- **Opslaan op Home Assistant Server**: Instellingen en presets worden opgeslagen in Home Assistant (`/config/.storage/vj_studio_config`) zodat alle apparaten en apps automatisch gesynchroniseerd blijven.
-- **Meerdere Presets + JSON Export/Import**: Inclusief 4 start-presets (*VJ Studio Flat Mono*, *Studio Luwte Ultra-Flat*, *Compact Wandtablet*, *Zacht Minimalistisch*) én eigen presets aanmaken.
-- **Live Overlay Dock (`Alt + Shift + V`) & Element Inspector**: Pin een compact mini-paneel op elk dashboard en klik op elementen om Shadow DOM tagnamen direct te inspecteren.
+</div>
 
 ---
 
-## Installatie via Home Assistant Marketplace (HACS)
+## Architectural Blueprint
 
-1. Open in Home Assistant de **Marketplace** (HACS).
-2. Klik op het menu rechtsboven (`⋮`) → **Add from a GitHub link** (of *Custom repositories*).
-3. Plak de URL van deze GitHub-repository en kies als categorie **Integration**.
-4. Klik op **Download** en **herstart Home Assistant** één keer.
-5. Ga naar **Instellingen → Apparaten en diensten → Integratie toevoegen → VJ Studio** en bevestig.
-6. Kies in je **Profiel** bij **Thema** voor **`VJ Studio`**.
-7. Open **VJ Studio** in de sidebar om het ontwerp naar wens af te stellen en op te slaan.
+**FLHAT** (*Florian Home Assistant Theme* — pronounced **FLAT**) eliminates rounded Material pills, blurred shadows, and noisy borders across Home Assistant desktop, wall tablets, and the iOS/Android Companion App — replacing them with calm tonal surfaces, Swiss tabular typography, and granular live geometry controls.
+
+```text
+ ███████╗██╗     ██╗  ██╗ █████╗ ████████╗     ┌───────────────────────────────────────────────┐
+ ██╔════╝██║     ██║  ██║██╔══██╗╚══██╔══╝     │ SIDEBAR  │  BUTTONS & SCENES                   │
+ █████╗  ██║     ███████║███████║   ██║        │──────────│  [  DAY  ]  [ NIGHT ]  [ ALL OFF ]   │
+ ██╔══╝  ██║     ██╔══██║██╔══██║   ██║        │ OVERVIEW │──────────────────────────────────────│
+ ██║     ███████╗██║  ██║██║  ██║   ██║        │ HOME   ▌ │  MUSHROOM LIGHTS      [OKLCH ACCENT] │
+ ╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝        │ MAP      │  [■] Ceiling Rear   █████░░░░  50%  │
+  Florian Home Assistant Theme  ·  v2.0.6      │ ENERGY   │  [■] Uplight Door   ███████░░  70%  │
+  Zero Shadows · 0px Geometry · Live Sidebar   │ FLHAT  ▌ │  [■] Room Climate   22.17°C  /╲/╲─── │
+                                               └───────────────────────────────────────────────┘
+```
+
+---
+
+## Design System Tokens
+
+| Token Layer | Default Value | Purpose | Live Adjustable? |
+| :--- | :--- | :--- | :--- |
+| **Dashboard Canvas** | `#191817` | Main dashboard & viewport background | Yes (Color picker + presets) |
+| **Card Surface** | `#232220` | Flat elevated tile, Mushroom & list strips | Yes (Neutral Grey / Tonal / Contrast) |
+| **Card Hover** | `#2b2a27` | Subtle hover step with zero drop shadow | Yes (Color picker) |
+| **Sidebar & Header** | `#191817` | Independent chrome surface + divider color | Yes (Separate pickers + `= Dashboard`) |
+| **Sidebar Seams** | `0px–4px` | Full-width divider line between **every** sidebar item | Yes (100% edge-to-edge width) |
+| **Geometry Radii** | `0px` (All 6) | Separate Card, Button-Card, Badge, Control, Slider & Icon radii | Yes (`0px–24px` each) |
+| **Typography** | `JetBrains Mono` | Tabular figures, scale (`85%–120%`), weights & casing | Yes (6 fonts + casing rules) |
+| **Per-Section OKLCH** | `10 Matchers` | Independent perceptual OKLCH hue per Lovelace section | Yes (Live slider + regex filter) |
+
+---
+
+## Style Engine Capabilities
+
+| Home Assistant Area | Coverage & Highlights | Key Elements Targeted |
+| :--- | :--- | :--- |
+| **Core Tile & Light Cards** | Split X/Y card padding, custom element gap, icon-box radius (`0–24px`), card outer margin & border rules | `hui-tile-card`, `ha-tile-icon`, `ha-tile-info` |
+| **Mushroom Cards** | Full `lovelace-mushroom` styling: card padding, icon shape radius, chips/badges radius, slider height & flat colors | `mushroom-light-card`, `mushroom-chips-card`, `mushroom-slider`, `mushroom-shape-icon` |
+| **Button Cards** | Preserves custom `button-card` background/state colors & explicit heights (e.g. `50px`) while applying corner radius & grid gaps | `button-card`, `hui-button-card`, `ha-control-select` |
+| **Precision Sliders** | Flat bar, hairline, or minimal slider mode; independent corner radius; height up to `48px` matching adjacent buttons | `ha-control-slider`, `mushroom-slider`, brightness bars |
+| **Sidebar & Top Header** | Independent background colors, 0px/1px hairline toggles, edge-to-edge sidebar item dividers across Overview → User | `ha-sidebar`, `app-header`, `ha-md-list-item`, `ha-tab` |
+| **Settings & System Lists** | Flat `#232220` rows with adjustable row gap (`listGap`) and optional monochrome system icons | `ha-config-dashboard`, `ha-navigation-list`, `ha-md-list-item` |
+| **Sensors & Sparklines** | Configurable graph line thickness (`1–5px`), fill opacity, and dynamic per-section OKLCH accent stroke | `hui-sensor-card`, `mini-graph-card`, `hui-graph-header-footer` |
+| **Live Overlay Dock & Inspector** | Press `Alt + Shift + F` anywhere in Home Assistant for a compact floating dock + click-to-inspect Shadow DOM tag viewer | `window.FLHAT`, WebSocket storage sync |
+
+---
+
+## Built-in Presets & Persistence
+
+Every setting inside the **FLHAT** sidebar panel (`flhat-panel.js`) persists directly on your Home Assistant server (`/config/.storage/flhat_config`), automatically synchronizing across browsers, wall tablets, and mobile Companion Apps.
+
+| Preset Name | Corner Radii | Borders | Slider Style | Font Stack | Ideal Use Case |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **FLHAT Flat Mono** | `0px` everywhere | `0px` borderless | `18px` Flat Bar | `JetBrains Mono` | Signature ultra-flat architectural setup |
+| **FLHAT Calm Ultra-Flat** | `0px` everywhere | `0px` borderless | `14px` Thin Line | `JetBrains Mono` | Deep `#161514` contrast with wider spacing |
+| **Compact Wall Tablet** | `0px` everywhere | `0px` borderless | `22px` Flat Bar | `JetBrains Mono` | Dense wall-mounted panels & touch accuracy |
+| **Soft Minimalist** | `10px` cards / `8px` controls | `1px` Hairline | `18px` Flat Bar | `Plus Jakarta Sans` | Subtle rounded geometry with crisp hairlines |
+
+> You can also **Create Custom Presets**, **Export JSON**, and **Import JSON** backups directly from the **Presets** tab in the FLHAT sidebar panel.
+
+---
+
+## Installation via HACS
+
+1. Open **HACS** inside Home Assistant.
+2. Click the top-right menu (`⋮`) → **Custom repositories**.
+3. Paste this repository URL (`https://github.com/PhysicalMagic/ha-studio`) and select category **Integration**.
+4. Click **Download**, then **restart Home Assistant**.
+5. Go to **Settings → Devices & Services → Add Integration → FLHAT — Florian Home Assistant Theme** and submit.
+6. Open your **Profile** (bottom-left user icon) and set **Theme** to **`FLHAT`** (or one of the 6 color variants).
+7. Click **FLHAT** in the Home Assistant sidebar to customize every visual token live and save across all devices.
+
+### Upgrading from VJ Studio (`<= v2.0.5`)
+
+- Your existing saved theme configuration in `/config/.storage/vj_studio_config` is **automatically migrated** to `/config/.storage/flhat_config` on first setup — none of your custom slider heights, padding tweaks, or color rules are lost.
+- After updating in HACS and restarting Home Assistant:
+  1. Add **FLHAT — Florian Home Assistant Theme** under **Settings → Devices & Services → Add Integration**.
+  2. Select **`FLHAT`** in your user **Profile → Theme**.
+  3. Optionally remove the old **VJ Studio** integration entry once you confirm your FLHAT sidebar panel shows your migrated settings.
+
+---
+
+## Changelog
+
+### v2.0.6 — FLHAT Rebrand & Full English Release
+- Rebranded the entire theme, HACS integration (`custom_components/flhat`), YAML themes (`FLHAT`, `FLHAT Gold`, `FLHAT Amber`, `FLHAT Green`, `FLHAT Blue`, `FLHAT Red`, `FLHAT Teal`), Shadow DOM engine (`flhat-ha.js`), Sidebar Editor (`flhat-panel.js`), and Control Hub (`100%` English).
+- Added flat architectural SVG icon (`assets/flhat-icon.svg`) and banner (`assets/flhat-banner.svg`).
+- Added automatic server-side migration from `.storage/vj_studio_config` to `.storage/flhat_config` plus legacy preset ID aliases.
+- Updated global keyboard shortcut to `Alt + Shift + F` (while keeping `Alt + Shift + V` active as fallback).
+
+### v2.0.5 — Button-Card Preservation & Full-Width Sidebar Dividers
+- Preserved native `button-card` / `hui-button-card` inner padding and explicit heights (e.g. `50px`) by default, with an explicit toggle to override button padding when desired.
+- Made **Sidebar Item Divider / Gap** span `100%` edge-to-edge across every sidebar item (Overview through Settings, Notifications, and User Profile).
+
+### v2.0.4 — Split Component Radii, 48px Sliders & Preserved Button Colors
+- Split **Button Radius**, **Badge & Chip Radius**, **Card-Control Radius**, and **Slider Corner Radius** independently from **Card Corner Radius**.
+- Raised max **Slider Height** to `48px` so sliders align flush with adjacent square or rectangular buttons.
+- Added **Button Color Mode** (`Keep Custom Colors` / `Force Neutral Grey`) so state-colored `button-card` tiles retain their dynamic backgrounds.
+
+### v2.0.3 — Split Card Padding (X/Y), Element Gap & Chrome Colors
+- Split **Card Gap** (between cards) from **Card Inner Element Gap** (inside cards).
+- Split **Card Inner Padding** into independent Horizontal (`X`) and Vertical (`Y`) tokens without fixed row-height clamping.
+- Added custom pickers for **Sidebar Background**, **Header Background**, **Header Border Color**, **Sidebar Outer Border Color**, and **Sidebar Item Divider**.
+
+### v2.0.2 — Complete Mushroom Cards Support (`lovelace-mushroom`)
+- Deep Shadow DOM injection and `--mush-*` token mapping for `mushroom-light-card`, `mushroom-chips-card`, `mushroom-slider`, `mushroom-shape-icon`, `mushroom-title-card`, and `mushroom-button`.
+
+### v2.0.1 — Split Section Gaps & UI Polish
+- Replaced browser-native range sliders inside the editor with custom flat sliders.
+- Split **Section Gap** into independent **Column Gap (X)** and **Row Gap (Y)** sliders.
+
+### v2.0.0 — Native Sidebar Editor & Server Persistence
+- Introduced the admin-only Home Assistant Sidebar Panel, server-side WebSocket persistence, multi-preset management, JSON import/export, and the `Alt + Shift + F` Live Overlay Dock.

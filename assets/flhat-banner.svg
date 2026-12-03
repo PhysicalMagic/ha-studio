@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" shape-rendering="geometricPrecision">
+  <rect width="1200" height="320" fill="#191817"/>
+  <!-- Outer 1px architectural frame -->
+  <rect x="16" y="16" width="1168" height="288" fill="#191817" stroke="#2b2a27" stroke-width="1"/>
+  <!-- Subtle horizontal and vertical Swiss grid seams -->
+  <line x1="16" y1="64" x2="1184" y2="64" stroke="#242321" stroke-width="1"/>
+  <line x1="16" y1="264" x2="1184" y2="264" stroke="#242321" stroke-width="1"/>
+  <line x1="690" y1="16" x2="690" y2="304" stroke="#242321" stroke-width="1"/>
+
+  <!-- Top meta strip -->
+  <rect x="36" y="32" width="10" height="16" fill="#c8a21a"/>
+  <text x="56" y="44" fill="#8a8680" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="2">FLORIAN HOME ASSISTANT THEME · ZERO-RADIUS ARCHITECTURE</text>
+  <text x="1164" y="44" text-anchor="end" fill="#c8a21a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.5">V2.0.6 · 0PX FLAT · OKLCH MULTI-HUE</text>
+
+  <!-- Large geometric FLHAT square emblem -->
+  <g transform="translate(36, 88)">
+    <rect width="144" height="144" fill="#232220"/>
+    <rect x="0" y="0" width="28" height="144" fill="#1f1e1d"/>
+    <rect x="28" y="0" width="3" height="144" fill="#191817"/>
+    <rect x="0" y="34" width="5" height="24" fill="#c8a21a"/>
+    <rect x="10" y="14" width="12" height="5" fill="#494642"/>
+    <rect x="10" y="42" width="12" height="8" fill="#c8a21a"/>
+    <rect x="10" y="68" width="12" height="5" fill="#494642"/>
+    <rect x="10" y="88" width="12" height="5" fill="#494642"/>
+    <rect x="10" y="118" width="12" height="12" fill="#c8a21a"/>
+
+    <rect x="42" y="14" width="88" height="20" fill="#c8a21a"/>
+    <rect x="42" y="40" width="24" height="90" fill="#eae7e3"/>
+    <rect x="66" y="58" width="46" height="18" fill="#eae7e3"/>
+
+    <rect x="74" y="88" width="56" height="12" fill="#2b2a27"/>
+    <rect x="74" y="88" width="38" height="12" fill="#48c774"/>
+    <rect x="74" y="106" width="56" height="12" fill="#2b2a27"/>
+    <rect x="74" y="106" width="28" height="12" fill="#689ef2"/>
+    <rect x="74" y="124" width="56" height="6" fill="#e86852"/>
+  </g>
+
+  <!-- Wordmark + copy -->
+  <text x="208" y="152" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="68" font-weight="800" letter-spacing="8">FLHAT</text>
+  <text x="210" y="186" fill="#eae7e3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1">Florian Home Assistant Theme</text>
+  <text x="210" y="214" fill="#8a8680" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="500">Borderless Flat Design System · Live Sidebar Editor · Mushroom Ready</text>
+
+  <!-- Bottom color swatch bar -->
+  <rect x="36" y="278" width="130" height="10" fill="#c8a21a"/>
+  <rect x="172" y="278" width="130" height="10" fill="#48c774"/>
+  <rect x="308" y="278" width="130" height="10" fill="#689ef2"/>
+  <rect x="444" y="278" width="130" height="10" fill="#e86852"/>
+  <rect x="580" y="278" width="84" height="10" fill="#3bc0c0"/>
+
+  <!-- Right architectural preview mockup (flat HA dashboard wireframe) -->
+  <g transform="translate(716, 82)">
+    <rect width="448" height="164" fill="#161514" stroke="#262523" stroke-width="1"/>
+    <!-- Mini HA sidebar -->
+    <rect x="0" y="0" width="92" height="164" fill="#1f1e1d"/>
+    <rect x="92" y="0" width="1" height="164" fill="#191817"/>
+    <rect x="0" y="22" width="92" height="1" fill="#191817"/>
+    <rect x="0" y="44" width="92" height="1" fill="#191817"/>
+    <rect x="0" y="66" width="92" height="1" fill="#191817"/>
+    <rect x="0" y="88" width="92" height="1" fill="#191817"/>
+    <rect x="0" y="138" width="92" height="1" fill="#191817"/>
+    <rect x="0" y="45" width="3" height="21" fill="#c8a21a"/>
+    <rect x="12" y="8" width="46" height="6" fill="#8a8680"/>
+    <rect x="12" y="30" width="54" height="6" fill="#5e5b56"/>
+    <rect x="12" y="52" width="44" height="6" fill="#c8a21a"/>
+    <rect x="12" y="74" width="50" height="6" fill="#5e5b56"/>
+    <rect x="12" y="96" width="42" height="6" fill="#5e5b56"/>
+    <rect x="12" y="146" width="10" height="10" fill="#c8a21a"/>
+    <rect x="28" y="148" width="40" height="6" fill="#bab6b0"/>
+
+    <!-- Chips row -->
+    <rect x="106" y="12" width="74" height="18" fill="#232220"/>
+    <rect x="112" y="18" width="6" height="6" fill="#689ef2"/>
+    <rect x="122" y="19" width="48" height="4" fill="#eae7e3"/>
+
+    <rect x="186" y="12" width="66" height="18" fill="#232220"/>
+    <rect x="192" y="18" width="6" height="6" fill="#48c774"/>
+    <rect x="202" y="19" width="40" height="4" fill="#eae7e3"/>
+
+    <rect x="258" y="12" width="76" height="18" fill="#232220"/>
+    <rect x="264" y="18" width="6" height="6" fill="#c8a21a"/>
+    <rect x="274" y="19" width="50" height="4" fill="#eae7e3"/>
+
+    <!-- Left column cards: Mushroom / Tile lights -->
+    <rect x="106" y="40" width="190" height="32" fill="#232220"/>
+    <rect x="114" y="48" width="16" height="16" fill="#282012"/>
+    <rect x="119" y="53" width="6" height="6" fill="#e0a836"/>
+    <rect x="138" y="50" width="54" height="5" fill="#eae7e3"/>
+    <rect x="138" y="59" width="24" height="4" fill="#8a8680"/>
+    <rect x="206" y="48" width="60" height="16" fill="#2b2a28"/>
+    <rect x="206" y="48" width="38" height="16" fill="#966b18"/>
+    <rect x="242" y="48" width="3" height="16" fill="#e0a836"/>
+    <rect x="272" y="48" width="16" height="16" fill="#2b2a28"/>
+
+    <rect x="106" y="78" width="190" height="32" fill="#232220"/>
+    <rect x="114" y="86" width="16" height="16" fill="#25200e"/>
+    <rect x="119" y="91" width="6" height="6" fill="#c8a21a"/>
+    <rect x="138" y="88" width="62" height="5" fill="#eae7e3"/>
+    <rect x="138" y="97" width="24" height="4" fill="#8a8680"/>
+    <rect x="206" y="86" width="60" height="16" fill="#2b2a28"/>
+    <rect x="206" y="86" width="46" height="16" fill="#8a6f10"/>
+    <rect x="250" y="86" width="3" height="16" fill="#c8a21a"/>
+    <rect x="272" y="86" width="16" height="16" fill="#2b2a28"/>
+
+    <!-- Button row -->
+    <rect x="106" y="118" width="60" height="32" fill="#25200e"/>
+    <rect x="120" y="131" width="32" height="5" fill="#c8a21a"/>
+    <rect x="171" y="118" width="60" height="32" fill="#232220"/>
+    <rect x="185" y="131" width="32" height="5" fill="#bab6b0"/>
+    <rect x="236" y="118" width="60" height="32" fill="#232220"/>
+    <rect x="250" y="131" width="32" height="5" fill="#bab6b0"/>
+
+    <!-- Right column: Climate graph + Doors -->
+    <rect x="306" y="40" width="130" height="70" fill="#232220"/>
+    <rect x="314" y="48" width="52" height="4" fill="#48c774"/>
+    <rect x="394" y="47" width="34" height="7" fill="#ffffff"/>
+    <polyline points="314,96 336,88 358,92 380,74 402,68 428,60" fill="none" stroke="#48c774" stroke-width="2"/>
+    <polygon points="314,96 336,88 358,92 380,74 402,68 428,60 428,104 314,104" fill="#48c774" fill-opacity="0.16"/>
+
+    <rect x="306" y="118" width="62" height="32" fill="#232220"/>
+    <rect x="331" y="124" width="12" height="12" fill="#689ef2"/>
+    <rect x="318" y="140" width="38" height="4" fill="#bab6b0"/>
+
+    <rect x="374" y="118" width="62" height="32" fill="#171f2e"/>
+    <rect x="399" y="124" width="12" height="12" fill="#689ef2"/>
+    <rect x="386" y="140" width="38" height="4" fill="#689ef2"/>
+  </g>
+
+  <text x="1164" y="287" text-anchor="end" fill="#8a8680" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">SHADOW DOM ENGINE · HACS INTEGRATION · DESKTOP &amp; COMPANION APP</text>
+</svg>

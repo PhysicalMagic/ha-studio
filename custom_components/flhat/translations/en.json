@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "FLHAT — Florian Home Assistant Theme",
+        "description": "Automatically installs the FLHAT YAML theme, adds the admin-only FLHAT sidebar editor panel, and loads the flat borderless Shadow DOM engine across desktop, wall tablets, and mobile."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "FLHAT is already configured."
+    }
+  }
+}
