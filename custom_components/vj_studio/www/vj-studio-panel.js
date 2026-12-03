@@ -1,6 +1,6 @@
 /**
  * VJ Studio — Home Assistant Sidebar Theme & Layout Editor Panel (<vj-studio-panel>)
- * Versie: 2.0.0
+ * Versie: 2.0.2
  */
 (() => {
   if (customElements.get('vj-studio-panel')) return;
@@ -81,7 +81,7 @@
             builtIn: true,
             tokens: {
               borderRadius: 0, buttonRadius: 0, iconRadius: 0,
-              cardGap: 12, sectionGap: 28, viewPadding: 28, cardPadding: 14, listGap: 6, cardMargin: 0,
+              cardGap: 12, sectionGap: 28, sectionColumnGap: 28, sectionRowGap: 28, viewPadding: 28, cardPadding: 14, listGap: 6, cardMargin: 0,
               borderWidth: 0, borderColor: '#2b2a28', dividerVisible: false,
               surfaceMode: 'grey', canvasBg: '#191817', cardBg: '#232220', cardHoverBg: '#2b2a27',
               fontFamily: 'jetbrains', fontScale: 100, letterSpacing: 0,
@@ -371,11 +371,39 @@
           .ctrl-label { color: #eae7e3; }
           .ctrl-val { color: var(--vj-p-a1); font-variant-numeric: tabular-nums; font-size: 11px; }
           .ctrl-hint { font-size: 10px; color: #8a8680; line-height: 1.4; }
-          input[type="range"] {
-            width: 100%;
-            accent-color: var(--vj-p-a1);
-            cursor: pointer;
+          .vj-slider {
+            position: relative;
+            height: 20px;
+            background: #171615;
+            overflow: hidden;
+            cursor: ew-resize;
             margin: 2px 0;
+          }
+          .vj-slider-fill {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            background: var(--vj-p-a4);
+            pointer-events: none;
+          }
+          .vj-slider-thumb {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--vj-p-a1);
+            transform: translateX(-50%);
+            pointer-events: none;
+          }
+          .vj-slider input[type="range"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: ew-resize;
           }
           input[type="color"] {
             width: 34px;
@@ -461,12 +489,12 @@
             bottom: 18px;
             left: 50%;
             transform: translateX(-50%) translateY(14px);
-            background: #232220;
-            color: #ffffff;
-            border-left: 3px solid var(--vj-p-a1);
+            background: #2a2618;
+            color: var(--vj-p-a1);
             padding: 10px 16px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: 0.04em;
             opacity: 0;
             pointer-events: none;
             transition: opacity 150ms ease, transform 150ms ease;
@@ -548,16 +576,28 @@
       `).join('');
     }
 
-    _rangeCard(label, key, min, max, step, unit, hint = '') {
+    _sliderMarkup(attrs, val, min, max, step, fillBg = '', thumbBg = '') {
+      const span = Math.max(0.0001, Number(max) - Number(min));
+      const pct = Math.max(0, Math.min(100, ((Number(val) - Number(min)) / span) * 100));
+      return `
+        <div class="vj-slider">
+          <div class="vj-slider-fill" style="width:${pct}%;${fillBg ? 'background:' + fillBg + ';' : ''}"></div>
+          <div class="vj-slider-thumb" style="left:${pct}%;${thumbBg ? 'background:' + thumbBg + ';' : ''}"></div>
+          <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" ${attrs} />
+        </div>
+      `;
+    }
+
+    _rangeCard(label, key, min, max, step, unit, hint = '', fallback = 0) {
       const t = this._tokens();
-      const val = Number(t[key] ?? 0);
+      const val = Number(t[key] ?? fallback);
       return `
         <div class="ctrl-card">
           <div class="ctrl-top">
             <span class="ctrl-label">${label}</span>
             <span class="ctrl-val" data-val-for="${key}">${val}${unit}</span>
           </div>
-          <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-token-range="${key}" data-unit="${unit}" />
+          ${this._sliderMarkup(`data-token-range="${key}" data-unit="${unit}"`, val, min, max, step)}
           ${hint ? `<div class="ctrl-hint">${hint}</div>` : ''}
         </div>
       `;
@@ -592,34 +632,35 @@
             <div class="sec-title">Hoeken &amp; Vorm</div>
             <div class="grid-2">
               ${this._rangeCard('Corner Radius (Kaarten)', 'borderRadius', 0, 24, 1, 'px', '0px = volledig strak en hoekig')}
-              ${this._rangeCard('Knop & Badge Radius', 'buttonRadius', 0, 24, 1, 'px')}
-              ${this._rangeCard('Icoon-vak Radius', 'iconRadius', 0, 16, 1, 'px')}
+              ${this._rangeCard('Knop & Badge Radius', 'buttonRadius', 0, 24, 1, 'px', 'Geldt voor button-cards, knoppen en badges')}
+              ${this._rangeCard('Icoon-vak Radius', 'iconRadius', 0, 24, 1, 'px', 'Vierkant of rond voor lamp- en instellingen-iconen')}
               ${this._rangeCard('Border Dikte', 'borderWidth', 0, 3, 1, 'px', '0px = strikt no-border beleid')}
             </div>
           </div>
           <div>
             <div class="sec-title">Ruimte, Padding &amp; Margin</div>
             <div class="grid-2">
-              ${this._rangeCard('Kaart Gap', 'cardGap', 2, 32, 1, 'px', 'Ruimte tussen losse tegels')}
-              ${this._rangeCard('Sectie Gap', 'sectionGap', 8, 48, 1, 'px', 'Ruimte tussen kolommen en blokken')}
+              ${this._rangeCard('Kaart Gap', 'cardGap', 2, 32, 1, 'px', 'Ruimte tussen losse tegels binnen één sectie')}
+              ${this._rangeCard('Kaart Binnen-Padding', 'cardPadding', 4, 32, 1, 'px', 'Binnenruimte in tegels, grafieken en kaarten')}
+              ${this._rangeCard('Sectie Gap Breedte (Horizontaal)', 'sectionColumnGap', 8, 64, 1, 'px', 'Ruimte tussen kolommen naast elkaar', t.sectionGap)}
+              ${this._rangeCard('Sectie Gap Hoogte (Verticaal)', 'sectionRowGap', 8, 64, 1, 'px', 'Verticale ruimte tussen secties onder elkaar', t.sectionGap)}
               ${this._rangeCard('Dashboard View Padding', 'viewPadding', 4, 56, 1, 'px', 'Buitenmarge van de hele pagina')}
-              ${this._rangeCard('Kaart Binnen-Padding', 'cardPadding', 4, 32, 1, 'px')}
               ${this._rangeCard('Instellingen Rij-Gap', 'listGap', 0, 20, 1, 'px', 'Ruimte tussen losse Instellingen-strips')}
-              ${this._rangeCard('Extra Kaart Margin', 'cardMargin', 0, 20, 1, 'px')}
+              ${this._rangeCard('Kaart Buiten-Inset (Margin)', 'cardMargin', 0, 20, 1, 'px', 'Extra inspringing rond elke individuele kaart')}
             </div>
           </div>
           <div>
             <div class="sec-title">Scheiding &amp; Randkleur</div>
             <div class="grid-2">
-              ${this._toggleCard('Header &amp; Sidebar Lijn', 'dividerVisible', '1px Lijn', 'Geen Lijn')}
+              ${this._toggleCard('Header &amp; Sidebar Lijn', 'dividerVisible', '1px Lijn', 'Geen Lijn', 'Enkele 1px scheidingslijn (geen dubbele lijn)')}
               <div class="ctrl-card">
                 <div class="ctrl-top">
-                  <span class="ctrl-label">Border Kleur</span>
-                  <span class="ctrl-val">${t.borderColor}</span>
+                  <span class="ctrl-label">Kaart Border Kleur</span>
+                  <span class="ctrl-val" data-color-val="borderColor">${t.borderColor}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;">
                   <input type="color" value="${t.borderColor}" data-token-color="borderColor" />
-                  <span class="ctrl-hint">Alleen zichtbaar als Border Dikte &gt; 0px is</span>
+                  <span class="ctrl-hint">Randkleur van kaarten &amp; badges bij Border Dikte &gt; 0px</span>
                 </div>
               </div>
             </div>
@@ -721,7 +762,7 @@
                       <span class="ctrl-val" id="vj-rdeg-${idx}">${r.hue}°</span>
                       <button type="button" class="btn is-danger" data-del-rule="${idx}" style="padding:5px 8px;">×</button>
                     </div>
-                    <input type="range" min="0" max="360" value="${r.hue}" data-rule-hue="${idx}" />
+                    ${this._sliderMarkup(`data-rule-hue="${idx}"`, r.hue, 0, 360, 1, rp.a4, rp.a1)}
                     <input type="text" value="${r.match}" data-rule-match="${idx}" placeholder="Regex filter op sectietitel (bijv. tuin|buiten)" />
                   </div>
                 `;
@@ -817,16 +858,16 @@
                 </div>
               </div>
               <div class="ctrl-card">
-                <div class="ctrl-top"><span class="ctrl-label">Breekpunt Breedte</span><span class="ctrl-val">${mob.breakpointPx || 640}px</span></div>
-                <input type="range" min="380" max="1024" step="10" value="${mob.breakpointPx || 640}" data-mob-range="breakpointPx" />
+                <div class="ctrl-top"><span class="ctrl-label">Breekpunt Breedte</span><span class="ctrl-val" data-mob-val="breakpointPx">${mob.breakpointPx || 640}px</span></div>
+                ${this._sliderMarkup('data-mob-range="breakpointPx"', mob.breakpointPx || 640, 380, 1024, 10)}
               </div>
               <div class="ctrl-card">
-                <div class="ctrl-top"><span class="ctrl-label">Mobiele Kaart Gap</span><span class="ctrl-val">${mob.cardGap ?? 8}px</span></div>
-                <input type="range" min="2" max="24" step="1" value="${mob.cardGap ?? 8}" data-mob-range="cardGap" />
+                <div class="ctrl-top"><span class="ctrl-label">Mobiele Kaart Gap</span><span class="ctrl-val" data-mob-val="cardGap">${mob.cardGap ?? 8}px</span></div>
+                ${this._sliderMarkup('data-mob-range="cardGap"', mob.cardGap ?? 8, 2, 24, 1)}
               </div>
               <div class="ctrl-card">
-                <div class="ctrl-top"><span class="ctrl-label">Mobiele View Padding</span><span class="ctrl-val">${mob.viewPadding ?? 12}px</span></div>
-                <input type="range" min="2" max="32" step="1" value="${mob.viewPadding ?? 12}" data-mob-range="viewPadding" />
+                <div class="ctrl-top"><span class="ctrl-label">Mobiele View Padding</span><span class="ctrl-val" data-mob-val="viewPadding">${mob.viewPadding ?? 12}px</span></div>
+                ${this._sliderMarkup('data-mob-range="viewPadding"', mob.viewPadding ?? 12, 2, 32, 1)}
               </div>
             </div>
           </div>
@@ -875,7 +916,8 @@
       const isLine = t.sliderStyle === 'line';
       const isMin = t.sliderStyle === 'minimal';
 
-      const baseStyle = `background:${t.canvasBg};padding:${pad};font-family:${font};min-height:100%;display:flex;flex-direction:column;gap:${t.sectionGap}px;`;
+      const secRow = `${t.sectionRowGap ?? t.sectionGap}px`;
+      const baseStyle = `background:${t.canvasBg};padding:${pad};font-family:${font};min-height:100%;display:flex;flex-direction:column;gap:${secRow};`;
 
       if (this._previewTab === 'settings') {
         const items = [
@@ -1134,8 +1176,18 @@
           const unit = target.dataset.unit || '';
           const val = Number(target.value);
           t[key] = val;
+          if (key === 'sectionColumnGap') t.sectionGap = val;
           const lbl = root.querySelector(`[data-val-for="${key}"]`);
           if (lbl) lbl.textContent = val + unit;
+          const slider = target.closest('.vj-slider');
+          if (slider) {
+            const span = Math.max(0.0001, Number(target.max) - Number(target.min));
+            const pct = Math.max(0, Math.min(100, ((val - Number(target.min)) / span) * 100));
+            const fill = slider.querySelector('.vj-slider-fill');
+            const thumb = slider.querySelector('.vj-slider-thumb');
+            if (fill) fill.style.width = pct + '%';
+            if (thumb) thumb.style.left = pct + '%';
+          }
           this._applyLivePreview();
           return;
         }
@@ -1143,6 +1195,8 @@
         if (target.dataset.tokenColor) {
           const key = target.dataset.tokenColor;
           t[key] = target.value;
+          const cLbl = root.querySelector(`[data-color-val="${key}"]`);
+          if (cLbl) cLbl.textContent = target.value;
           this._applyLivePreview();
           return;
         }
@@ -1152,10 +1206,19 @@
           const rule = t.sectionRules[idx];
           if (rule) {
             rule.hue = Number(target.value);
+            const rp = this._palette(rule.hue, t.accentSaturation);
             const degEl = root.getElementById('vj-rdeg-' + idx);
             const swEl = root.getElementById('vj-rsw-' + idx);
             if (degEl) degEl.textContent = rule.hue + '°';
-            if (swEl) swEl.style.background = this._palette(rule.hue, t.accentSaturation).a1;
+            if (swEl) swEl.style.background = rp.a1;
+            const slider = target.closest('.vj-slider');
+            if (slider) {
+              const pct = Math.max(0, Math.min(100, (rule.hue / 360) * 100));
+              const fill = slider.querySelector('.vj-slider-fill');
+              const thumb = slider.querySelector('.vj-slider-thumb');
+              if (fill) { fill.style.width = pct + '%'; fill.style.background = rp.a4; }
+              if (thumb) { thumb.style.left = pct + '%'; thumb.style.background = rp.a1; }
+            }
             this._applyLivePreview();
           }
           return;
@@ -1181,9 +1244,20 @@
 
         if (target.dataset.mobRange) {
           const key = target.dataset.mobRange;
-          this._draft.mobileOverrides[key] = Number(target.value);
+          const val = Number(target.value);
+          this._draft.mobileOverrides[key] = val;
+          const lbl = root.querySelector(`[data-mob-val="${key}"]`);
+          if (lbl) lbl.textContent = val + 'px';
+          const slider = target.closest('.vj-slider');
+          if (slider) {
+            const span = Math.max(0.0001, Number(target.max) - Number(target.min));
+            const pct = Math.max(0, Math.min(100, ((val - Number(target.min)) / span) * 100));
+            const fill = slider.querySelector('.vj-slider-fill');
+            const thumb = slider.querySelector('.vj-slider-thumb');
+            if (fill) fill.style.width = pct + '%';
+            if (thumb) thumb.style.left = pct + '%';
+          }
           this._applyLivePreview();
-          this._renderEditorBody();
           return;
         }
 

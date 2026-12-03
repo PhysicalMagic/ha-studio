@@ -1,5 +1,5 @@
 # ============================================================================
-# VJ Studio — Home Assistant Theme (v2.0.0)
+# VJ Studio — Home Assistant Theme (v2.0.2)
 # Plaats dit bestand in: /config/themes/vj_studio.yaml
 # De VJ Studio Sidebar Editor past alle tokens live aan in de browser & backend.
 # ============================================================================
@@ -117,7 +117,8 @@ VJ Studio:
   app-header-text-color: "#eae7e3"
   app-header-border-bottom: "none"
   app-header-selection-bar-color: "#d59d00"
-  divider-color: "rgba(255, 255, 255, 0.04)"
+  mdc-drawer-border-color: "transparent"
+  divider-color: "transparent"
   outline-color: "transparent"
 
   # Controls, Sliders & Inputs
@@ -141,6 +142,29 @@ VJ Studio:
   success-color: "#48c774"
   info-color: "#689ef2"
   rgb-state-default-color: "234, 231, 227"
+
+  # Mushroom Cards (lovelace-mushroom)
+  mush-spacing: "12px"
+  mush-border-radius: "0px"
+  mush-card-border-radius: "0px"
+  mush-card-border-width: "0px"
+  mush-card-border-color: "transparent"
+  mush-card-box-shadow: "none"
+  mush-card-primary-font-size: "13px"
+  mush-card-secondary-font-size: "11px"
+  mush-card-primary-font-weight: "600"
+  mush-card-secondary-font-weight: "400"
+  mush-title-font-size: "11px"
+  mush-title-font-weight: "800"
+  mush-icon-border-radius: "0px"
+  mush-control-border-radius: "0px"
+  mush-chip-border-radius: "0px"
+  mush-chip-background: "#232220"
+  mush-chip-border-width: "0px"
+  mush-chip-border-color: "transparent"
+  mush-chip-box-shadow: "none"
+  mush-chip-spacing: "12px"
+  mush-rgb-accent: "213, 157, 0"
   modes:
     dark:
       primary-background-color: "#191817"
@@ -259,7 +283,8 @@ VJ Studio Gold:
   app-header-text-color: "#eae7e3"
   app-header-border-bottom: "none"
   app-header-selection-bar-color: "#d59d00"
-  divider-color: "rgba(255, 255, 255, 0.04)"
+  mdc-drawer-border-color: "transparent"
+  divider-color: "transparent"
   outline-color: "transparent"
 
   # Controls, Sliders & Inputs
@@ -283,6 +308,29 @@ VJ Studio Gold:
   success-color: "#48c774"
   info-color: "#689ef2"
   rgb-state-default-color: "234, 231, 227"
+
+  # Mushroom Cards (lovelace-mushroom)
+  mush-spacing: "12px"
+  mush-border-radius: "0px"
+  mush-card-border-radius: "0px"
+  mush-card-border-width: "0px"
+  mush-card-border-color: "transparent"
+  mush-card-box-shadow: "none"
+  mush-card-primary-font-size: "13px"
+  mush-card-secondary-font-size: "11px"
+  mush-card-primary-font-weight: "600"
+  mush-card-secondary-font-weight: "400"
+  mush-title-font-size: "11px"
+  mush-title-font-weight: "800"
+  mush-icon-border-radius: "0px"
+  mush-control-border-radius: "0px"
+  mush-chip-border-radius: "0px"
+  mush-chip-background: "#232220"
+  mush-chip-border-width: "0px"
+  mush-chip-border-color: "transparent"
+  mush-chip-box-shadow: "none"
+  mush-chip-spacing: "12px"
+  mush-rgb-accent: "213, 157, 0"
   modes:
     dark:
       primary-background-color: "#191817"
@@ -401,7 +449,8 @@ VJ Studio Amber:
   app-header-text-color: "#eae7e3"
   app-header-border-bottom: "none"
   app-header-selection-bar-color: "#f78354"
-  divider-color: "rgba(255, 255, 255, 0.04)"
+  mdc-drawer-border-color: "transparent"
+  divider-color: "transparent"
   outline-color: "transparent"
 
   # Controls, Sliders & Inputs
@@ -425,6 +474,29 @@ VJ Studio Amber:
   success-color: "#48c774"
   info-color: "#689ef2"
   rgb-state-default-color: "234, 231, 227"
+
+  # Mushroom Cards (lovelace-mushroom)
+  mush-spacing: "12px"
+  mush-border-radius: "0px"
+  mush-card-border-radius: "0px"
+  mush-card-border-width: "0px"
+  mush-card-border-color: "transparent"
+  mush-card-box-shadow: "none"
+  mush-card-primary-font-size: "13px"
+  mush-card-secondary-font-size: "11px"
+  mush-card-primary-font-weight: "600"
+  mush-card-secondary-font-weight: "400"
+  mush-title-font-size: "11px"
+  mush-title-font-weight: "800"
+  mush-icon-border-radius: "0px"
+  mush-control-border-radius: "0px"
+  mush-chip-border-radius: "0px"
+  mush-chip-background: "#232220"
+  mush-chip-border-width: "0px"
+  mush-chip-border-color: "transparent"
+  mush-chip-box-shadow: "none"
+  mush-chip-spacing: "12px"
+  mush-rgb-accent: "247, 131, 84"
   modes:
     dark:
       primary-background-color: "#191817"
@@ -543,7 +615,8 @@ VJ Studio Groen:
   app-header-text-color: "#eae7e3"
   app-header-border-bottom: "none"
   app-header-selection-bar-color: "#58c26d"
-  divider-color: "rgba(255, 255, 255, 0.04)"
+  mdc-drawer-border-color: "transparent"
+  divider-color: "transparent"
   outline-color: "transparent"
 
   # Controls, Sliders & Inputs
@@ -567,6 +640,29 @@ VJ Studio Groen:
   success-color: "#48c774"
   info-color: "#689ef2"
   rgb-state-default-color: "234, 231, 227"
+
+  # Mushroom Cards (lovelace-mushroom)
+  mush-spacing: "12px"
+  mush-border-radius: "0px"
+  mush-card-border-radius: "0px"
+  mush-card-border-width: "0px"
+  mush-card-border-color: "transparent"
+  mush-card-box-shadow: "none"
+  mush-card-primary-font-size: "13px"
+  mush-card-secondary-font-size: "11px"
+  mush-card-primary-font-weight: "600"
+  mush-card-secondary-font-weight: "400"
+  mush-title-font-size: "11px"
+  mush-title-font-weight: "800"
+  mush-icon-border-radius: "0px"
+  mush-control-border-radius: "0px"
+  mush-chip-border-radius: "0px"
+  mush-chip-background: "#232220"
+  mush-chip-border-width: "0px"
+  mush-chip-border-color: "transparent"
+  mush-chip-box-shadow: "none"
+  mush-chip-spacing: "12px"
+  mush-rgb-accent: "88, 194, 109"
   modes:
     dark:
       primary-background-color: "#191817"
@@ -685,7 +781,8 @@ VJ Studio Blauw:
   app-header-text-color: "#eae7e3"
   app-header-border-bottom: "none"
   app-header-selection-bar-color: "#35b1ff"
-  divider-color: "rgba(255, 255, 255, 0.04)"
+  mdc-drawer-border-color: "transparent"
+  divider-color: "transparent"
   outline-color: "transparent"
 
   # Controls, Sliders & Inputs
@@ -709,6 +806,29 @@ VJ Studio Blauw:
   success-color: "#48c774"
   info-color: "#689ef2"
   rgb-state-default-color: "234, 231, 227"
+
+  # Mushroom Cards (lovelace-mushroom)
+  mush-spacing: "12px"
+  mush-border-radius: "0px"
+  mush-card-border-radius: "0px"
+  mush-card-border-width: "0px"
+  mush-card-border-color: "transparent"
+  mush-card-box-shadow: "none"
+  mush-card-primary-font-size: "13px"
+  mush-card-secondary-font-size: "11px"
+  mush-card-primary-font-weight: "600"
+  mush-card-secondary-font-weight: "400"
+  mush-title-font-size: "11px"
+  mush-title-font-weight: "800"
+  mush-icon-border-radius: "0px"
+  mush-control-border-radius: "0px"
+  mush-chip-border-radius: "0px"
+  mush-chip-background: "#232220"
+  mush-chip-border-width: "0px"
+  mush-chip-border-color: "transparent"
+  mush-chip-box-shadow: "none"
+  mush-chip-spacing: "12px"
+  mush-rgb-accent: "53, 177, 255"
   modes:
     dark:
       primary-background-color: "#191817"
@@ -827,7 +947,8 @@ VJ Studio Rood:
   app-header-text-color: "#eae7e3"
   app-header-border-bottom: "none"
   app-header-selection-bar-color: "#fa7c75"
-  divider-color: "rgba(255, 255, 255, 0.04)"
+  mdc-drawer-border-color: "transparent"
+  divider-color: "transparent"
   outline-color: "transparent"
 
   # Controls, Sliders & Inputs
@@ -851,6 +972,29 @@ VJ Studio Rood:
   success-color: "#48c774"
   info-color: "#689ef2"
   rgb-state-default-color: "234, 231, 227"
+
+  # Mushroom Cards (lovelace-mushroom)
+  mush-spacing: "12px"
+  mush-border-radius: "0px"
+  mush-card-border-radius: "0px"
+  mush-card-border-width: "0px"
+  mush-card-border-color: "transparent"
+  mush-card-box-shadow: "none"
+  mush-card-primary-font-size: "13px"
+  mush-card-secondary-font-size: "11px"
+  mush-card-primary-font-weight: "600"
+  mush-card-secondary-font-weight: "400"
+  mush-title-font-size: "11px"
+  mush-title-font-weight: "800"
+  mush-icon-border-radius: "0px"
+  mush-control-border-radius: "0px"
+  mush-chip-border-radius: "0px"
+  mush-chip-background: "#232220"
+  mush-chip-border-width: "0px"
+  mush-chip-border-color: "transparent"
+  mush-chip-box-shadow: "none"
+  mush-chip-spacing: "12px"
+  mush-rgb-accent: "250, 124, 117"
   modes:
     dark:
       primary-background-color: "#191817"
@@ -969,7 +1113,8 @@ VJ Studio Teal:
   app-header-text-color: "#eae7e3"
   app-header-border-bottom: "none"
   app-header-selection-bar-color: "#00c5bd"
-  divider-color: "rgba(255, 255, 255, 0.04)"
+  mdc-drawer-border-color: "transparent"
+  divider-color: "transparent"
   outline-color: "transparent"
 
   # Controls, Sliders & Inputs
@@ -993,6 +1138,29 @@ VJ Studio Teal:
   success-color: "#48c774"
   info-color: "#689ef2"
   rgb-state-default-color: "234, 231, 227"
+
+  # Mushroom Cards (lovelace-mushroom)
+  mush-spacing: "12px"
+  mush-border-radius: "0px"
+  mush-card-border-radius: "0px"
+  mush-card-border-width: "0px"
+  mush-card-border-color: "transparent"
+  mush-card-box-shadow: "none"
+  mush-card-primary-font-size: "13px"
+  mush-card-secondary-font-size: "11px"
+  mush-card-primary-font-weight: "600"
+  mush-card-secondary-font-weight: "400"
+  mush-title-font-size: "11px"
+  mush-title-font-weight: "800"
+  mush-icon-border-radius: "0px"
+  mush-control-border-radius: "0px"
+  mush-chip-border-radius: "0px"
+  mush-chip-background: "#232220"
+  mush-chip-border-width: "0px"
+  mush-chip-border-color: "transparent"
+  mush-chip-box-shadow: "none"
+  mush-chip-spacing: "12px"
+  mush-rgb-accent: "0, 197, 189"
   modes:
     dark:
       primary-background-color: "#191817"

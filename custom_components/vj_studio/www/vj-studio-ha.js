@@ -1,9 +1,10 @@
 /**
  * VJ Studio — Home Assistant Theme & Live Layout Engine
- * Versie: 2.0.0
+ * Versie: 2.0.2
  *
  * Ondersteunt:
- * - Volledige live instelbare tokens (radius, gaps, paddings, margins, borders, fonts)
+ * - Volledige live instelbare tokens (radius, gesplitste sectie-gaps, paddings, margins, borders, fonts)
+ * - Home Assistant + Mushroom Cards (lovelace-mushroom) volledige Shadow DOM styling
  * - Home Assistant Server Opslag via WebSocket (vj_studio/get_config & save_config)
  * - Meerdere presets + Mobiel/Tablet breakpoint overrides
  * - Zwevende Overlay Dock (Alt+Shift+V) + Element Inspector (Click-to-Inspect)
@@ -13,8 +14,8 @@
   window.__VJ_STUDIO_HA_LOADED__ = true;
 
   const FONT_OPTIONS = [{"id":"jetbrains","label":"JetBrains Mono","stack":"'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace","googleQuery":"JetBrains+Mono:wght@400;500;600;700;800"},{"id":"ibm","label":"IBM Plex Mono","stack":"'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace","googleQuery":"IBM+Plex+Mono:wght@400;500;600;700"},{"id":"space","label":"Space Mono","stack":"'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace","googleQuery":"Space+Mono:wght@400;700"},{"id":"jakarta","label":"Plus Jakarta Sans","stack":"'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif","googleQuery":"Plus+Jakarta+Sans:wght@400;500;600;700;800"},{"id":"dm","label":"DM Sans","stack":"'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif","googleQuery":"DM+Sans:wght@400;500;600;700;800"},{"id":"system","label":"Systeem Sans","stack":"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif","googleQuery":""}];
-  const BUILTIN_PRESETS = [{"id":"vj-flat-mono","name":"VJ Studio Flat Mono","description":"0px hoeken, geen randen, 100% JetBrains Mono & losse grijze vlakken.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":12,"sectionGap":28,"viewPadding":28,"cardPadding":14,"listGap":6,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"studio-luwte","name":"Studio Luwte Ultra-Flat","description":"Extra ruime marges, dunne lijn-sliders en diep contrasterende grijze strips.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":16,"sectionGap":34,"viewPadding":34,"cardPadding":14,"listGap":8,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"contrast","canvasBg":"#161514","cardBg":"#21201e","cardHoverBg":"#2a2826","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"line","sliderHeight":14,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"compact-tablet","name":"Compact Wandtablet","description":"Strakkere marges en hogere sliders voor snelle bediening op tablet of touch.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":8,"sectionGap":18,"viewPadding":14,"cardPadding":10,"listGap":4,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jetbrains","fontScale":95,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":22,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"soft-minimal","name":"Zacht Minimalistisch","description":"Subtiele afgeronde hoeken (10px), 1px hairlines en Plus Jakarta Sans.","builtIn":true,"tokens":{"borderRadius":10,"buttonRadius":8,"iconRadius":8,"cardGap":12,"sectionGap":26,"viewPadding":24,"cardPadding":14,"listGap":6,"cardMargin":0,"borderWidth":1,"borderColor":"#2f2d2a","dividerVisible":true,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jakarta","fontScale":100,"letterSpacing":0,"uppercaseHeaders":false,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"monochromeSettingsIcons":false,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}}];
-  const DEFAULT_TOKENS = {"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":12,"sectionGap":28,"viewPadding":28,"cardPadding":14,"listGap":6,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]};
+  const BUILTIN_PRESETS = [{"id":"vj-flat-mono","name":"VJ Studio Flat Mono","description":"0px hoeken, geen randen, 100% JetBrains Mono & losse grijze vlakken.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":12,"sectionGap":28,"sectionColumnGap":28,"sectionRowGap":28,"viewPadding":28,"cardPadding":14,"listGap":6,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"studio-luwte","name":"Studio Luwte Ultra-Flat","description":"Extra ruime marges, dunne lijn-sliders en diep contrasterende grijze strips.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":16,"sectionGap":34,"sectionColumnGap":34,"sectionRowGap":34,"viewPadding":34,"cardPadding":14,"listGap":8,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"contrast","canvasBg":"#161514","cardBg":"#21201e","cardHoverBg":"#2a2826","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"line","sliderHeight":14,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"compact-tablet","name":"Compact Wandtablet","description":"Strakkere marges en hogere sliders voor snelle bediening op tablet of touch.","builtIn":true,"tokens":{"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":8,"sectionGap":18,"sectionColumnGap":18,"sectionRowGap":18,"viewPadding":14,"cardPadding":10,"listGap":4,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jetbrains","fontScale":95,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":22,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}},{"id":"soft-minimal","name":"Zacht Minimalistisch","description":"Subtiele afgeronde hoeken (10px), 1px hairlines en Plus Jakarta Sans.","builtIn":true,"tokens":{"borderRadius":10,"buttonRadius":8,"iconRadius":8,"cardGap":12,"sectionGap":26,"sectionColumnGap":26,"sectionRowGap":26,"viewPadding":24,"cardPadding":14,"listGap":6,"cardMargin":0,"borderWidth":1,"borderColor":"#2f2d2a","dividerVisible":true,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jakarta","fontScale":100,"letterSpacing":0,"uppercaseHeaders":false,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"monochromeSettingsIcons":false,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]}}];
+  const DEFAULT_TOKENS = {"borderRadius":0,"buttonRadius":0,"iconRadius":0,"cardGap":12,"sectionGap":28,"sectionColumnGap":28,"sectionRowGap":28,"viewPadding":28,"cardPadding":14,"listGap":6,"cardMargin":0,"borderWidth":0,"borderColor":"#2b2a28","dividerVisible":false,"surfaceMode":"grey","canvasBg":"#191817","cardBg":"#232220","cardHoverBg":"#2b2a27","fontFamily":"jetbrains","fontScale":100,"letterSpacing":0,"uppercaseHeaders":true,"uppercaseTitles":false,"headingWeight":800,"bodyWeight":600,"sliderStyle":"bar","sliderHeight":18,"forceAccentSliders":true,"monochromeSettingsIcons":true,"graphLineWidth":2,"graphFillOpacity":0.14,"baseHue":84,"accentSaturation":100,"multiSectionColors":true,"sectionRules":[{"id":"buttons","label":"Buttons / Scènes","match":"button|scene|snel|actie","hue":84},{"id":"achter","label":"Achter (Verlichting)","match":"achter","hue":42},{"id":"midden","label":"Midden (Verlichting)","match":"midden(?!.*uplight)","hue":42},{"id":"uplight","label":"Midden Uplight","match":"uplight","hue":84},{"id":"voor","label":"Voor & Voorzolder","match":"voor|zolder","hue":72},{"id":"kerst","label":"Kerst / Schakelaars","match":"kerst|plug|switch","hue":25},{"id":"maan","label":"Maan / Astronomie","match":"maan|moon|zon|sun","hue":265},{"id":"klimaat","label":"Klimaat & Grafieken","match":"temperatuur|luchtvochtigheid|klimaat|climate|temp|energy","hue":148},{"id":"openingen","label":"Ramen & Deuren","match":"raam|ramen|deur|deuren|window|door|alarm|security","hue":242},{"id":"hvac","label":"Airco & Ventilator","match":"airco|ventilator|fan|hvac","hue":190}]};
   const DEFAULT_STUDIO_CONFIG = {
   "activePresetId": "vj-flat-mono",
   "presets": [
@@ -29,6 +30,8 @@
         "iconRadius": 0,
         "cardGap": 12,
         "sectionGap": 28,
+        "sectionColumnGap": 28,
+        "sectionRowGap": 28,
         "viewPadding": 28,
         "cardPadding": 14,
         "listGap": 6,
@@ -131,6 +134,8 @@
         "iconRadius": 0,
         "cardGap": 16,
         "sectionGap": 34,
+        "sectionColumnGap": 34,
+        "sectionRowGap": 34,
         "viewPadding": 34,
         "cardPadding": 14,
         "listGap": 8,
@@ -233,6 +238,8 @@
         "iconRadius": 0,
         "cardGap": 8,
         "sectionGap": 18,
+        "sectionColumnGap": 18,
+        "sectionRowGap": 18,
         "viewPadding": 14,
         "cardPadding": 10,
         "listGap": 4,
@@ -335,6 +342,8 @@
         "iconRadius": 8,
         "cardGap": 12,
         "sectionGap": 26,
+        "sectionColumnGap": 26,
+        "sectionRowGap": 26,
         "viewPadding": 24,
         "cardPadding": 14,
         "listGap": 6,
@@ -442,6 +451,13 @@
 
   function cloneTokens(tokens) {
     const t = Object.assign({}, DEFAULT_TOKENS, tokens || {});
+    if (tokens && tokens.sectionColumnGap === undefined && tokens.sectionGap !== undefined) {
+      t.sectionColumnGap = Number(tokens.sectionGap);
+    }
+    if (tokens && tokens.sectionRowGap === undefined && tokens.sectionGap !== undefined) {
+      t.sectionRowGap = Number(tokens.sectionGap);
+    }
+    t.sectionGap = Number(t.sectionColumnGap ?? t.sectionGap);
     t.sectionRules = Array.isArray(tokens && tokens.sectionRules) && tokens.sectionRules.length
       ? tokens.sectionRules.map((r) => ({ id: r.id, label: r.label, match: r.match, hue: Number(r.hue) }))
       : DEFAULT_TOKENS.sectionRules.map((r) => Object.assign({}, r));
@@ -536,6 +552,8 @@
     if (mob && mob.enabled && window.innerWidth <= Number(mob.breakpointPx || 640)) {
       t.cardGap = Number(mob.cardGap ?? t.cardGap);
       t.sectionGap = Number(mob.sectionGap ?? t.sectionGap);
+      t.sectionColumnGap = Number(mob.sectionColumnGap ?? mob.sectionGap ?? t.sectionColumnGap);
+      t.sectionRowGap = Number(mob.sectionRowGap ?? mob.sectionGap ?? t.sectionRowGap);
       t.viewPadding = Number(mob.viewPadding ?? t.viewPadding);
       t.cardPadding = Number(mob.cardPadding ?? t.cardPadding);
       t.fontScale = Number(mob.fontScale ?? t.fontScale);
@@ -648,15 +666,26 @@
     return '#' + toSrgb(rLin) + toSrgb(gLin) + toSrgb(bLin);
   }
 
+  function hexToRgbTriplet(hex) {
+    const clean = String(hex || '#c8a21a').replace('#', '');
+    if (clean.length !== 6) return '200, 162, 26';
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    return r + ', ' + g + ', ' + b;
+  }
+
   function paletteForHue(hue, satPct) {
     const h = ((Number(hue) % 360) + 360) % 360;
     const k = Math.max(0.2, Math.min(1.4, Number(satPct ?? 100) / 100));
+    const a1 = oklchToHex(0.730, 0.155 * k, h);
     return {
       hue: h,
-      a1: oklchToHex(0.730, 0.155 * k, h),
+      a1,
       a2: oklchToHex(0.620, 0.135 * k, h),
       a4: oklchToHex(0.470, 0.105 * k, h),
-      a8: oklchToHex(0.240, 0.032 * k, h)
+      a8: oklchToHex(0.240, 0.032 * k, h),
+      rgb1: hexToRgbTriplet(a1)
     };
   }
 
@@ -713,8 +742,11 @@
     const pal = paletteForHue(t.baseHue, t.accentSaturation);
     const fontStack = getFontMetaById(t.fontFamily).stack;
     const gap = Number(t.cardGap) + 'px';
-    const secGap = Number(t.sectionGap) + 'px';
+    const secColGap = Number(t.sectionColumnGap ?? t.sectionGap) + 'px';
+    const secRowGap = Number(t.sectionRowGap ?? t.sectionGap) + 'px';
     const radius = Number(t.borderRadius) + 'px';
+    const btnRadius = Number(t.buttonRadius ?? t.borderRadius) + 'px';
+    const iconRadius = Number(t.iconRadius ?? t.borderRadius) + 'px';
     const borderW = Number(t.borderWidth) + 'px';
     const borderCol = Number(t.borderWidth) > 0 ? t.borderColor : 'transparent';
 
@@ -732,6 +764,9 @@
     root.style.setProperty('--ha-card-background', t.cardBg);
     root.style.setProperty('--sidebar-background-color', t.canvasBg);
     root.style.setProperty('--app-header-background-color', t.canvasBg);
+    root.style.setProperty('--app-header-border-bottom', t.dividerVisible ? '1px solid #242321' : 'none');
+    root.style.setProperty('--mdc-drawer-border-color', t.dividerVisible ? '#242321' : 'transparent');
+    root.style.setProperty('--divider-color', t.dividerVisible ? 'rgba(255, 255, 255, 0.06)' : 'transparent');
     root.style.setProperty('--vj-theme-hue', String(pal.hue));
     root.style.setProperty('--vj-card-gap', gap);
     root.style.setProperty('--vj-accent-1', pal.a1);
@@ -761,8 +796,8 @@
     root.style.setProperty('--switch-checked-button-color', pal.a1);
     root.style.setProperty('--switch-checked-track-color', pal.a4);
     root.style.setProperty('--grid-card-gap', gap);
-    root.style.setProperty('--ha-view-sections-column-gap', secGap);
-    root.style.setProperty('--ha-view-sections-row-gap', secGap);
+    root.style.setProperty('--ha-view-sections-column-gap', secColGap);
+    root.style.setProperty('--ha-view-sections-row-gap', secRowGap);
     root.style.setProperty('--ha-section-grid-row-gap', gap);
     root.style.setProperty('--ha-section-grid-column-gap', gap);
     root.style.setProperty('--row-gap', gap);
@@ -775,6 +810,29 @@
     root.style.setProperty('--ha-border-radius-md', radius);
     root.style.setProperty('--ha-border-radius-lg', radius);
     root.style.setProperty('--ha-card-box-shadow', 'none');
+    // Mushroom Cards global tokens
+    root.style.setProperty('--mush-spacing', gap);
+    root.style.setProperty('--mush-border-radius', radius);
+    root.style.setProperty('--mush-card-border-radius', radius);
+    root.style.setProperty('--mush-card-border-width', borderW);
+    root.style.setProperty('--mush-card-border-color', borderCol);
+    root.style.setProperty('--mush-card-box-shadow', 'none');
+    root.style.setProperty('--mush-card-primary-font-size', pxScaled(12.5, t.fontScale));
+    root.style.setProperty('--mush-card-secondary-font-size', pxScaled(10.5, t.fontScale));
+    root.style.setProperty('--mush-card-primary-font-weight', String(t.bodyWeight || 600));
+    root.style.setProperty('--mush-title-font-size', pxScaled(10.5, t.fontScale));
+    root.style.setProperty('--mush-title-font-weight', String(t.headingWeight || 800));
+    root.style.setProperty('--mush-icon-border-radius', iconRadius);
+    root.style.setProperty('--mush-control-border-radius', btnRadius);
+    root.style.setProperty('--mush-chip-border-radius', btnRadius);
+    root.style.setProperty('--mush-chip-background', t.cardBg);
+    root.style.setProperty('--mush-chip-border-width', borderW);
+    root.style.setProperty('--mush-chip-border-color', borderCol);
+    root.style.setProperty('--mush-chip-box-shadow', 'none');
+    root.style.setProperty('--mush-chip-spacing', gap);
+    root.style.setProperty('--mush-chip-font-size', pxScaled(11, t.fontScale));
+    root.style.setProperty('--mush-chip-font-weight', String(t.bodyWeight || 600));
+    root.style.setProperty('--mush-rgb-accent', pal.rgb1);
   }
 
   function pxScaled(basePx, scalePct) {
@@ -785,7 +843,8 @@
     const t = getEffectiveTokens();
     const scale = Number(t.fontScale || 100);
     const gap = Number(t.cardGap) + 'px';
-    const secGap = Number(t.sectionGap) + 'px';
+    const secColGap = Number(t.sectionColumnGap ?? t.sectionGap) + 'px';
+    const secRowGap = Number(t.sectionRowGap ?? t.sectionGap) + 'px';
     const viewPad = Number(t.viewPadding) + 'px ' + (Number(t.viewPadding) + 6) + 'px';
     const cardPad = Number(t.cardPadding) + 'px';
     const listGap = Number(t.listGap) + 'px';
@@ -827,11 +886,25 @@
       *::-webkit-scrollbar-thumb:hover { background: var(--vj-accent-4, #8a6f10); }
     `;
 
+    if (tagName === 'HA-DRAWER' || tagName === 'HOME-ASSISTANT-MAIN') {
+      css += `
+        :host {
+          --divider-color: ${t.dividerVisible ? '#242321' : 'transparent'} !important;
+          --mdc-drawer-border-color: ${t.dividerVisible ? '#242321' : 'transparent'} !important;
+        }
+        .mdc-drawer, aside.mdc-drawer {
+          border-right: ${dividerLine} !important;
+          border-right-color: ${t.dividerVisible ? '#242321' : 'transparent'} !important;
+        }
+      `;
+    }
+
     if (tagName === 'HA-SIDEBAR') {
       css += `
         :host {
           background-color: ${canvasBg} !important;
-          border-right: ${dividerLine} !important;
+          border-right: none !important;
+          --divider-color: transparent !important;
           --ha-sidebar-selected-background-color: transparent !important;
           --sidebar-selected-background-color: transparent !important;
           --md-list-item-container-color: transparent !important;
@@ -873,7 +946,11 @@
           border-left: 2px solid var(--vj-accent-1, #c8a21a) !important;
           --mdc-theme-text-primary-on-background: var(--vj-accent-1, #c8a21a);
         }
-        .notifications, .notification-badge, .badge, span.badge {
+        .notifications {
+          background: transparent !important;
+          background-color: transparent !important;
+        }
+        .notification-badge, .badge, span.badge {
           background: #262523 !important;
           background-color: #262523 !important;
           color: #bab6b0 !important;
@@ -896,6 +973,10 @@
 
     if (tagName === 'HUI-ROOT') {
       css += `
+        :host {
+          --app-header-border-bottom: ${dividerLine} !important;
+          --divider-color: ${t.dividerVisible ? '#242321' : 'transparent'} !important;
+        }
         .header, app-header, .toolbar {
           background-color: ${canvasBg} !important;
           border-bottom: ${dividerLine} !important;
@@ -918,13 +999,22 @@
       css += `
         :host {
           background-color: ${canvasBg} !important;
+          --ha-view-sections-column-gap: ${secColGap} !important;
+          --ha-view-sections-row-gap: ${secRowGap} !important;
+          --column-gap: ${secColGap} !important;
+          --row-gap: ${secRowGap} !important;
         }
         .container, .wrapper {
-          gap: ${secGap} !important;
-          column-gap: ${secGap} !important;
-          row-gap: ${secGap} !important;
+          column-gap: ${secColGap} !important;
+          row-gap: ${secRowGap} !important;
           background-color: ${canvasBg} !important;
           padding: ${viewPad} !important;
+        }
+        .column, .section-column {
+          display: flex !important;
+          flex-direction: column !important;
+          row-gap: ${secRowGap} !important;
+          gap: ${secRowGap} !important;
         }
       `;
     }
@@ -1007,13 +1097,17 @@
     }
 
     if (tagName === 'HUI-CARD') {
+      const hasBtn = host && host.querySelector && Boolean(host.querySelector('hui-button-card, button-card, mushroom-chips-card'));
       css += `
         :host {
+          display: block !important;
+          box-sizing: border-box !important;
           border: none !important;
           outline: none !important;
-          margin: ${cardMargin} 0 !important;
+          padding: ${cardMargin} !important;
           --ha-card-border-width: ${Number(t.borderWidth)}px !important;
-          --ha-card-border-radius: ${radius} !important;
+          --ha-card-border-color: ${Number(t.borderWidth) > 0 ? t.borderColor : 'transparent'} !important;
+          --ha-card-border-radius: ${hasBtn ? btnRadius : radius} !important;
         }
       `;
     }
@@ -1031,8 +1125,9 @@
 
     if (tagName === 'HA-CARD') {
       const parentHost = host && host.getRootNode && host.getRootNode().host;
-      const insideHeading = parentHost && parentHost.tagName === 'HUI-HEADING-CARD';
-      const insideConfigList = parentHost && [
+      const pTag = parentHost ? parentHost.tagName : '';
+      const insideHeading = pTag === 'HUI-HEADING-CARD' || pTag === 'MUSHROOM-TITLE-CARD';
+      const insideConfigList = [
         'HA-CONFIG-DASHBOARD',
         'HA-CONFIG-SYSTEM',
         'HA-CONFIG-SECTIONS',
@@ -1040,9 +1135,27 @@
         'HA-NAVIGATION-LIST',
         'HA-CONFIG-INTEGRATIONS',
         'HA-CONFIG-INFO',
-        'HA-CONFIG-CLOUD'
-      ].includes(parentHost.tagName);
-      const insideButtonCard = parentHost && parentHost.tagName === 'BUTTON-CARD';
+        'HA-CONFIG-CLOUD',
+        'HA-CONFIG-GENERAL',
+        'HA-CONFIG-AREAS-DASHBOARD',
+        'HA-CONFIG-USERS',
+        'HA-CONFIG-BACKUP'
+      ].includes(pTag);
+      const insideButtonCard = pTag === 'BUTTON-CARD' || pTag === 'HUI-BUTTON-CARD';
+      const insideBadge = pTag === 'HUI-ENTITY-BADGE' || pTag === 'HUI-BADGE' || pTag === 'HA-BADGE' || (pTag.startsWith('MUSHROOM-') && pTag.endsWith('-CHIP'));
+      const selfPaddedCard = [
+        'HUI-TILE-CARD',
+        'HUI-ENTITY-CARD',
+        'HUI-ENTITIES-CARD',
+        'HUI-SENSOR-CARD',
+        'MINI-GRAPH-CARD',
+        'HUI-GRAPH-HEADER-FOOTER',
+        'HUI-AREA-CARD',
+        'BUTTON-CARD',
+        'HUI-BUTTON-CARD',
+        'MUSHROOM-CHIPS-CARD'
+      ].includes(pTag) || pTag.startsWith('MUSHROOM-');
+
       if (insideHeading || insideConfigList) {
         css += `
           :host, :host(:hover) {
@@ -1051,21 +1164,34 @@
             border: none !important;
             outline: none !important;
             box-shadow: none !important;
+            padding: 0 !important;
           }
         `;
       } else if (insideButtonCard) {
         css += `
           :host {
-            background-color: var(--ha-card-background, ${t.cardBg});
+            background-color: ${cardBg} !important;
             border: ${borderRule} !important;
             outline: none !important;
-            border-radius: ${radius} !important;
+            border-radius: ${btnRadius} !important;
+            padding: ${cardPad} !important;
+            overflow: hidden !important;
             box-shadow: none !important;
             color: #eae7e3;
             transition: background-color 90ms linear;
           }
           :host(:hover) {
-            filter: brightness(1.08);
+            background-color: ${hoverBg} !important;
+          }
+        `;
+      } else if (insideBadge) {
+        css += `
+          :host {
+            background-color: ${cardBg} !important;
+            border: ${borderRule} !important;
+            border-radius: ${btnRadius} !important;
+            outline: none !important;
+            box-shadow: none !important;
           }
         `;
       } else {
@@ -1077,6 +1203,8 @@
             border-radius: ${radius} !important;
             box-shadow: none !important;
             color: #eae7e3 !important;
+            --ha-card-padding: ${cardPad} !important;
+            ${selfPaddedCard ? '' : 'padding: ' + cardPad + ' !important;'}
             transition: background-color 90ms linear;
           }
           :host(:hover) {
@@ -1089,10 +1217,10 @@
             letter-spacing: ${letterSp} !important;
             text-transform: ${headTransform} !important;
             color: var(--vj-accent-1, #bab6b0) !important;
-            padding: ${cardPad} !important;
+            padding: ${selfPaddedCard ? cardPad : '0 0 ' + cardPad + ' 0'} !important;
           }
           .card-content {
-            padding: ${cardPad} !important;
+            padding: ${selfPaddedCard ? cardPad : '0'} !important;
           }
         `;
       }
@@ -1100,11 +1228,21 @@
 
     if (tagName === 'BUTTON-CARD') {
       css += `
+        :host {
+          --ha-card-border-radius: ${btnRadius} !important;
+          --ha-card-border-width: ${Number(t.borderWidth)}px !important;
+        }
         ha-card, #card {
+          background-color: ${cardBg} !important;
           border: ${borderRule} !important;
           outline: none !important;
           border-radius: ${btnRadius} !important;
+          padding: ${cardPad} !important;
+          overflow: hidden !important;
           box-shadow: none !important;
+        }
+        ha-card:hover, #card:hover {
+          background-color: ${hoverBg} !important;
         }
         #name {
           font-family: ${font} !important;
@@ -1118,17 +1256,67 @@
       `;
     }
 
-    if (tagName === 'HUI-TILE-CARD' || tagName === 'HUI-BUTTON-CARD' || tagName === 'HUI-ENTITY-CARD') {
+    if (tagName === 'HUI-BUTTON-CARD') {
       css += `
+        :host {
+          --ha-card-border-radius: ${btnRadius} !important;
+          --ha-card-border-width: ${Number(t.borderWidth)}px !important;
+          --ha-card-border-color: ${Number(t.borderWidth) > 0 ? t.borderColor : 'transparent'} !important;
+        }
+        ha-card, #card, button, ha-ripple {
+          background-color: ${cardBg} !important;
+          border: ${borderRule} !important;
+          border-radius: ${btnRadius} !important;
+          outline: none !important;
+          overflow: hidden !important;
+          color: #eae7e3;
+        }
+        ha-card, #card {
+          padding: ${cardPad} !important;
+        }
+        ha-card:hover, #card:hover {
+          background-color: ${hoverBg} !important;
+        }
+        .name, span {
+          font-family: ${font} !important;
+          font-weight: ${bodyWeight} !important;
+          text-transform: ${titleTransform} !important;
+          color: #eae7e3;
+        }
+      `;
+    }
+
+    if (tagName === 'HUI-TILE-CARD' || tagName === 'HUI-ENTITY-CARD' || tagName === 'HUI-ENTITIES-CARD') {
+      css += `
+        :host {
+          --ha-card-border-radius: ${radius} !important;
+          --tile-icon-border-radius: ${iconRadius} !important;
+          --ha-tile-icon-border-radius: ${iconRadius} !important;
+        }
         ha-card, #card {
           background-color: ${cardBg} !important;
           border: ${borderRule} !important;
           border-radius: ${radius} !important;
+          padding: 0 !important;
           outline: none !important;
           color: #eae7e3;
         }
-        .content {
+        .container, ha-card > .tile, #states {
           padding: ${cardPad} !important;
+        }
+        .container {
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 10px !important;
+        }
+        .container > .content {
+          padding: 0 !important;
+        }
+        .card-header {
+          padding: ${cardPad} ${cardPad} 0 ${cardPad} !important;
+        }
+        hui-card-features {
+          padding: 0 !important;
         }
         .info .primary, .name, .header .name {
           font-family: ${font} !important;
@@ -1140,8 +1328,9 @@
           font-family: ${font} !important;
           font-variant-numeric: tabular-nums !important;
         }
-        ha-tile-icon, .icon-container, .icon {
+        ha-tile-icon, ha-tile-image, state-badge, .icon-container, .icon {
           border-radius: ${iconRadius} !important;
+          --tile-icon-border-radius: ${iconRadius} !important;
         }
       `;
     }
@@ -1170,8 +1359,11 @@
       css += `
         :host {
           --tile-icon-border-radius: ${iconRadius} !important;
+          --ha-tile-icon-border-radius: ${iconRadius} !important;
+          --state-badge-border-radius: ${iconRadius} !important;
+          border-radius: ${iconRadius} !important;
         }
-        .container, .shape {
+        .container, .container::before, .shape, .shape::before, .background, state-badge, ha-state-icon, .icon {
           border-radius: ${iconRadius} !important;
         }
         .badge {
@@ -1180,6 +1372,18 @@
           color: #f08a82 !important;
           width: 14px !important;
           height: 14px !important;
+        }
+      `;
+    }
+
+    if (tagName === 'STATE-BADGE') {
+      css += `
+        :host {
+          --state-badge-border-radius: ${iconRadius} !important;
+          border-radius: ${iconRadius} !important;
+        }
+        .icon, img {
+          border-radius: ${iconRadius} !important;
         }
       `;
     }
@@ -1212,10 +1416,15 @@
           background-color: ${cardBg} !important;
           border: ${borderRule} !important;
           border-radius: ${radius} !important;
+          padding: 0 !important;
+          overflow: hidden !important;
         }
         .header {
           border-bottom: ${dividerLine} !important;
-          padding-bottom: 10px !important;
+          padding: ${cardPad} ${cardPad} 4px ${cardPad} !important;
+        }
+        .info {
+          padding: 4px ${cardPad} ${cardPad} ${cardPad} !important;
         }
         .header .name, .name {
           font-family: ${font} !important;
@@ -1324,24 +1533,72 @@
       }
     }
 
-    if (tagName === 'HA-CONTROL-BUTTON' || tagName === 'HA-BUTTON' || tagName === 'WA-BUTTON' || tagName === 'MD-OUTLINED-BUTTON' || tagName === 'HA-CHIP' || tagName === 'HA-ASSIST-CHIP') {
+    if (tagName === 'HA-CONTROL-SELECT' || tagName === 'HA-CONTROL-SELECT-MENU') {
+      css += `
+        :host {
+          --control-select-border-radius: ${btnRadius} !important;
+          border-radius: ${btnRadius} !important;
+        }
+        .container, .option, button {
+          border-radius: ${btnRadius} !important;
+          font-family: ${font} !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HA-CONTROL-BUTTON') {
       css += `
         :host {
           --control-button-border-radius: ${btnRadius} !important;
           --control-button-background-color: #2b2a28 !important;
-          --ha-button-border-radius: ${btnRadius} !important;
-          --wa-border-radius-m: ${btnRadius} !important;
           color: #bab6b0 !important;
         }
         .button, button, .container {
           border-radius: ${btnRadius} !important;
-          border: ${borderRule} !important;
+          border: none !important;
           outline: none !important;
           font-family: ${font} !important;
           font-variant-numeric: tabular-nums !important;
         }
         .button:hover, button:hover {
           color: #ffffff !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HA-BUTTON' || tagName === 'WA-BUTTON' || tagName === 'MD-OUTLINED-BUTTON' || tagName === 'HA-CHIP' || tagName === 'HA-ASSIST-CHIP') {
+      const parentHost = host && host.getRootNode && host.getRootNode().host;
+      const pTag = parentHost ? parentHost.tagName : '';
+      const insideHeaderNav = ['HUI-ROOT', 'HA-SIDEBAR', 'HA-ICON-BUTTON', 'HA-MENU-BUTTON', 'HA-TOP-APP-BAR-FIXED'].includes(pTag);
+      const isPlain = insideHeaderNav || (host && host.getAttribute && (host.getAttribute('variant') === 'plain' || host.getAttribute('appearance') === 'plain'));
+      css += `
+        :host {
+          --ha-button-border-radius: ${btnRadius} !important;
+          --wa-border-radius-m: ${btnRadius} !important;
+          color: #bab6b0 !important;
+        }
+        .button, button, .container {
+          border-radius: ${btnRadius} !important;
+          border: ${isPlain ? 'none' : borderRule} !important;
+          outline: none !important;
+          font-family: ${font} !important;
+          font-variant-numeric: tabular-nums !important;
+        }
+        .button:hover, button:hover {
+          color: #ffffff !important;
+        }
+      `;
+    }
+
+    if (tagName === 'HA-ICON-BUTTON') {
+      css += `
+        :host {
+          border: none !important;
+          outline: none !important;
+        }
+        button, mwc-icon-button, ha-icon-button-prev, .mdc-icon-button {
+          border: none !important;
+          outline: none !important;
         }
       `;
     }
@@ -1470,7 +1727,11 @@
       tagName === 'HA-NAVIGATION-LIST' ||
       tagName === 'HA-CONFIG-INTEGRATIONS' ||
       tagName === 'HA-CONFIG-INFO' ||
-      tagName === 'HA-CONFIG-CLOUD'
+      tagName === 'HA-CONFIG-CLOUD' ||
+      tagName === 'HA-CONFIG-GENERAL' ||
+      tagName === 'HA-CONFIG-AREAS-DASHBOARD' ||
+      tagName === 'HA-CONFIG-USERS' ||
+      tagName === 'HA-CONFIG-BACKUP'
     ) {
       css += `
         :host {
@@ -1490,24 +1751,29 @@
         ha-divider, hr, .divider {
           display: none !important;
         }
-        ha-md-list {
-          display: flex !important;
-          flex-direction: column !important;
-          gap: ${listGap} !important;
+        ha-md-list, md-list, .list {
+          display: block !important;
           background: transparent !important;
           background-color: transparent !important;
           padding: 0 !important;
         }
-        ha-md-list-item, a[role="listitem"] {
+        ha-md-list-item, ha-clickable-list-item, a[role="listitem"] {
+          display: block !important;
           background: ${t.cardBg} !important;
           background-color: ${t.cardBg} !important;
           border: ${borderRule} !important;
           border-radius: ${radius} !important;
-          margin: 0 !important;
+          margin-top: 0 !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+          margin-bottom: ${listGap} !important;
           min-height: 54px !important;
           transition: background-color 90ms linear;
         }
-        ha-md-list-item:hover, a[role="listitem"]:hover {
+        ha-md-list-item:last-child, ha-clickable-list-item:last-child, a[role="listitem"]:last-child {
+          margin-bottom: 0 !important;
+        }
+        ha-md-list-item:hover, ha-clickable-list-item:hover, a[role="listitem"]:hover {
           background: ${hoverBg} !important;
           background-color: ${hoverBg} !important;
         }
@@ -1540,7 +1806,26 @@
       `;
     }
 
-    if (tagName === 'HA-MD-LIST-ITEM') {
+    if (tagName === 'HA-MD-LIST' || tagName === 'MD-LIST') {
+      const parentRootHost = host && host.getRootNode && host.getRootNode().host;
+      const insideSidebar = parentRootHost && parentRootHost.tagName === 'HA-SIDEBAR';
+      if (!insideSidebar) {
+        css += `
+          :host {
+            display: block !important;
+            gap: 0 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+          }
+          .list {
+            display: block !important;
+            gap: 0 !important;
+          }
+        `;
+      }
+    }
+
+    if (tagName === 'HA-MD-LIST-ITEM' || tagName === 'HA-CLICKABLE-LIST-ITEM') {
       const parentRootHost = host && host.getRootNode && host.getRootNode().host;
       const insideSidebar = parentRootHost && parentRootHost.tagName === 'HA-SIDEBAR';
       if (!insideSidebar) {
@@ -1550,6 +1835,11 @@
             --md-list-item-leading-icon-color: #bab6b0 !important;
             --md-list-item-label-text-font: ${font} !important;
             --md-list-item-supporting-text-font: ${font} !important;
+            border-radius: ${radius} !important;
+          }
+          .list-item {
+            padding-top: ${Math.max(4, Math.floor(Number(t.cardPadding) * 0.5))}px !important;
+            padding-bottom: ${Math.max(4, Math.floor(Number(t.cardPadding) * 0.5))}px !important;
             border-radius: ${radius} !important;
           }
           .headline, [slot="headline"], ::slotted([slot="headline"]) {
@@ -1581,7 +1871,8 @@
         }
         .container, .content {
           padding: ${viewPad} !important;
-          gap: ${secGap} !important;
+          column-gap: ${secColGap} !important;
+          row-gap: ${secRowGap} !important;
         }
         .areas, .grid {
           gap: ${gap} !important;
@@ -1601,10 +1892,14 @@
 
     if (tagName === 'HUI-AREA-CARD') {
       css += `
-        ha-card, .container {
+        ha-card {
           background-color: ${cardBg} !important;
           border: ${borderRule} !important;
           border-radius: ${radius} !important;
+          padding: 0 !important;
+        }
+        .container, .navigate {
+          padding: ${cardPad} !important;
         }
         ha-card:hover {
           background-color: ${hoverBg} !important;
@@ -1626,6 +1921,227 @@
           color: #bab6b0 !important;
           background: transparent !important;
           border-radius: ${iconRadius} !important;
+        }
+      `;
+    }
+
+    if (tagName === 'MUSHROOM-SHAPE-ICON' || tagName === 'MUSHROOM-SHAPE-AVATAR') {
+      css += `
+        :host {
+          --icon-border-radius: ${iconRadius} !important;
+          --mush-icon-border-radius: ${iconRadius} !important;
+          border-radius: ${iconRadius} !important;
+        }
+        .shape, img {
+          border-radius: ${iconRadius} !important;
+        }
+      `;
+    }
+
+    if (tagName === 'MUSHROOM-STATE-INFO') {
+      css += `
+        .primary {
+          font-family: ${font} !important;
+          font-size: ${pxScaled(12.5, scale)} !important;
+          font-weight: ${bodyWeight} !important;
+          letter-spacing: ${baseLetterSp} !important;
+          text-transform: ${titleTransform} !important;
+          color: #eae7e3 !important;
+        }
+        .secondary {
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10.5, scale)} !important;
+          font-weight: 400 !important;
+          font-variant-numeric: tabular-nums !important;
+          color: #8a8680 !important;
+        }
+      `;
+    }
+
+    if (tagName === 'MUSHROOM-SLIDER') {
+      const slRad = Math.min(Number(t.borderRadius), Math.floor(sliderH / 2)) + 'px';
+      const forcedMushBg = isLine
+        ? 'var(--vj-accent-1, #c8a21a)'
+        : 'var(--vj-accent-4, #8a6f10)';
+      const trackH = isLine ? '2px' : (isMinimal ? '6px' : '100%');
+      const trackTop = isLine
+        ? Math.max(0, Math.floor((sliderH - 2) / 2)) + 'px'
+        : (isMinimal ? Math.max(0, Math.floor((sliderH - 6) / 2)) + 'px' : '0');
+      css += `
+        :host {
+          --mush-control-height: ${sliderH}px !important;
+          --mush-control-border-radius: ${slRad} !important;
+          height: ${sliderH}px !important;
+          display: block !important;
+        }
+        .container {
+          height: ${sliderH}px !important;
+          border-radius: ${slRad} !important;
+          overflow: hidden !important;
+          background: transparent !important;
+        }
+        .slider {
+          height: ${sliderH}px !important;
+          border-radius: ${slRad} !important;
+          overflow: hidden !important;
+        }
+        .slider-track-background {
+          height: ${trackH} !important;
+          top: ${trackTop} !important;
+          background: ${isLine ? '#494642' : '#2b2a28'} !important;
+          opacity: 1 !important;
+          border-radius: ${slRad} !important;
+        }
+        .slider-track-active {
+          height: ${trackH} !important;
+          top: ${trackTop} !important;
+          ${t.forceAccentSliders ? 'background: ' + forcedMushBg + ' !important; background-color: ' + forcedMushBg + ' !important;' : ''}
+          border-radius: ${slRad} !important;
+        }
+        .slider-track-indicator::after {
+          width: ${isLine ? '6px' : '4px'} !important;
+          height: ${isLine ? '10px' : sliderH + 'px'} !important;
+          top: ${isLine ? Math.max(0, Math.floor((sliderH - 10) / 2)) + 'px' : '0'} !important;
+          border-radius: ${slRad} !important;
+          background: ${isLine ? '#eae7e3' : 'var(--vj-accent-1, #c8a21a)'} !important;
+        }
+      `;
+    }
+
+    if (tagName === 'MUSHROOM-CHIPS-CARD') {
+      css += `
+        :host {
+          --mush-chip-spacing: ${gap} !important;
+          --mush-chip-border-radius: ${btnRadius} !important;
+          --mush-chip-background: ${cardBg} !important;
+          --mush-chip-border-width: ${Number(t.borderWidth)}px !important;
+          --mush-chip-border-color: ${Number(t.borderWidth) > 0 ? t.borderColor : 'transparent'} !important;
+          --mush-chip-box-shadow: none !important;
+        }
+        ha-card, .chip-container {
+          background: transparent !important;
+          background-color: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+          padding: 0 !important;
+          gap: ${gap} !important;
+        }
+      `;
+    }
+
+    if (tagName === 'MUSHROOM-TITLE-CARD') {
+      css += `
+        :host {
+          --mush-title-font-size: ${pxScaled(10.5, scale)} !important;
+          --mush-title-font-weight: ${headWeight} !important;
+          --mush-title-letter-spacing: ${letterSp} !important;
+        }
+        ha-card, .header {
+          background: transparent !important;
+          background-color: transparent !important;
+          border: none !important;
+          padding: 8px 0 4px 0 !important;
+        }
+        .title {
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10.5, scale)} !important;
+          font-weight: ${headWeight} !important;
+          letter-spacing: ${letterSp} !important;
+          text-transform: ${headTransform} !important;
+          color: var(--vj-accent-1, #eae7e3) !important;
+        }
+        .subtitle {
+          font-family: ${font} !important;
+          font-size: ${pxScaled(10.5, scale)} !important;
+          color: #8a8680 !important;
+        }
+      `;
+    }
+
+    if (tagName.startsWith('MUSHROOM-') && tagName.endsWith('-CHIP')) {
+      css += `
+        :host {
+          --mush-chip-border-radius: ${btnRadius} !important;
+          --mush-chip-background: ${cardBg} !important;
+          --mush-chip-border-width: ${Number(t.borderWidth)}px !important;
+          --mush-chip-border-color: ${Number(t.borderWidth) > 0 ? t.borderColor : 'transparent'} !important;
+          --mush-chip-box-shadow: none !important;
+        }
+        ha-card, .chip, a {
+          background: ${cardBg} !important;
+          background-color: ${cardBg} !important;
+          border: ${borderRule} !important;
+          border-radius: ${btnRadius} !important;
+          box-shadow: none !important;
+          font-family: ${font} !important;
+          font-variant-numeric: tabular-nums !important;
+        }
+        ha-card:hover, .chip:hover {
+          background: ${hoverBg} !important;
+          background-color: ${hoverBg} !important;
+        }
+        .content, span {
+          font-family: ${font} !important;
+          font-variant-numeric: tabular-nums !important;
+          font-size: ${pxScaled(11, scale)} !important;
+        }
+      `;
+    }
+
+    if (tagName === 'MUSHROOM-BUTTON' || (tagName.startsWith('MUSHROOM-') && tagName.endsWith('-CONTROL'))) {
+      css += `
+        :host {
+          --mush-control-border-radius: ${btnRadius} !important;
+        }
+        .button, button {
+          border-radius: ${btnRadius} !important;
+          border: none !important;
+          background-color: #2b2a28 !important;
+          font-family: ${font} !important;
+        }
+        .button:hover, button:hover {
+          background-color: #363431 !important;
+        }
+      `;
+    }
+
+    if (
+      tagName.startsWith('MUSHROOM-') &&
+      tagName !== 'MUSHROOM-CHIPS-CARD' &&
+      tagName !== 'MUSHROOM-TITLE-CARD' &&
+      tagName !== 'MUSHROOM-SLIDER' &&
+      tagName !== 'MUSHROOM-SHAPE-ICON' &&
+      tagName !== 'MUSHROOM-SHAPE-AVATAR' &&
+      tagName !== 'MUSHROOM-STATE-INFO' &&
+      tagName !== 'MUSHROOM-BUTTON' &&
+      !tagName.endsWith('-CHIP') &&
+      !tagName.endsWith('-CONTROL')
+    ) {
+      css += `
+        :host {
+          --mush-spacing: ${gap} !important;
+          --mush-card-border-radius: ${radius} !important;
+          --mush-icon-border-radius: ${iconRadius} !important;
+          --mush-control-border-radius: ${btnRadius} !important;
+          --mush-card-primary-font-size: ${pxScaled(12.5, scale)} !important;
+          --mush-card-secondary-font-size: ${pxScaled(10.5, scale)} !important;
+          --mush-card-primary-font-weight: ${bodyWeight} !important;
+        }
+        ha-card {
+          background-color: ${cardBg} !important;
+          border: ${borderRule} !important;
+          border-radius: ${radius} !important;
+          padding: ${cardPad} !important;
+          box-shadow: none !important;
+        }
+        ha-card:hover {
+          background-color: ${hoverBg} !important;
+        }
+        .container {
+          gap: ${gap} !important;
+        }
+        .actions {
+          gap: ${Math.min(12, Math.max(4, Number(t.cardGap)))}px !important;
         }
       `;
     }
@@ -1711,6 +2227,9 @@
     el.style.setProperty('--state-binary_sensor-active-color', pal.a1);
     el.style.setProperty('--slider-color', pal.a1);
     el.style.setProperty('--tile-color', pal.a1);
+    if (pal.rgb1) {
+      el.style.setProperty('--mush-rgb-accent', pal.rgb1);
+    }
   }
 
   function applySectionPalette(sectionEl) {
@@ -1883,23 +2402,35 @@
 
     function addRange(label, key, min, max, unit) {
       const wrap = document.createElement('div');
-      wrap.style.cssText = 'background:#232220;padding:8px 10px;display:flex;flex-direction:column;gap:5px;';
+      wrap.style.cssText = 'background:#232220;padding:8px 10px;display:flex;flex-direction:column;gap:6px;';
       const top = document.createElement('div');
       top.style.cssText = 'display:flex;justify-content:space-between;font-size:10px;color:#bab6b0;';
       const vSpan = document.createElement('span');
-      vSpan.style.color = '#fff';
+      vSpan.style.color = 'var(--vj-accent-1,#c8a21a)';
       vSpan.textContent = t[key] + unit;
       top.innerHTML = '<span>' + label + '</span>';
       top.appendChild(vSpan);
+
+      const bar = document.createElement('div');
+      bar.style.cssText = 'position:relative;height:18px;background:#191817;overflow:hidden;';
+      const fill = document.createElement('div');
+      const pct0 = ((Number(t[key]) - min) / (max - min)) * 100;
+      fill.style.cssText = 'position:absolute;left:0;top:0;bottom:0;width:' + pct0 + '%;background:var(--vj-accent-4,#8a6f10);pointer-events:none;';
+      const thumb = document.createElement('div');
+      thumb.style.cssText = 'position:absolute;top:0;bottom:0;width:5px;left:' + pct0 + '%;transform:translateX(-50%);background:var(--vj-accent-1,#c8a21a);pointer-events:none;';
+
       const inp = document.createElement('input');
       inp.type = 'range';
       inp.min = String(min);
       inp.max = String(max);
       inp.value = String(t[key]);
-      inp.style.cssText = 'width:100%;accent-color:var(--vj-accent-1,#c8a21a);';
+      inp.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;';
       inp.oninput = () => {
         const val = Number(inp.value);
+        const pct = ((val - min) / (max - min)) * 100;
         vSpan.textContent = val + unit;
+        fill.style.width = pct + '%';
+        thumb.style.left = pct + '%';
         const next = getConfig();
         const ap = next.presets.find((p) => p.id === next.activePresetId);
         if (ap) {
@@ -1907,8 +2438,11 @@
           previewConfig(next);
         }
       };
+      bar.appendChild(fill);
+      bar.appendChild(thumb);
+      bar.appendChild(inp);
       wrap.appendChild(top);
-      wrap.appendChild(inp);
+      wrap.appendChild(bar);
       body.appendChild(wrap);
     }
 
@@ -2042,7 +2576,7 @@
   });
 
   window.VJStudioHA = {
-    version: '2.0.0',
+    version: '2.0.2',
     fontOptions: FONT_OPTIONS,
     builtInPresets: BUILTIN_PRESETS,
     defaultTokens: DEFAULT_TOKENS,
